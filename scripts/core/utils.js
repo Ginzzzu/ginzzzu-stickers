@@ -347,15 +347,15 @@ export function buildChecklistHTML(items) {
 
 export function getStickerTemplateDefinitions() {
   const specs = [
-    { key: "blank", icon: "fa-solid fa-note-sticky", color: null, labels: [] },
-    { key: "important", icon: "fa-solid fa-star", color: "rose", labels: ["important"] },
-    { key: "tasks", icon: "fa-solid fa-list-check", color: "sage", labels: ["task"] },
+    { key: "location", icon: "fa-solid fa-location-dot", color: "sage", labels: ["location"] },
     { key: "npc", icon: "fa-solid fa-user", color: "blue", labels: ["npc"] },
-    { key: "clues", icon: "fa-solid fa-magnifying-glass", color: "rose", labels: ["clue"] },
-    { key: "scene", icon: "fa-solid fa-clapperboard", color: "lavender", labels: ["scene"] },
-    { key: "session", icon: "fa-solid fa-calendar-day", color: "graphite", labels: ["session"] },
     { key: "combat", icon: "fa-solid fa-shield-halved", color: "graphite", labels: ["combat"] },
-    { key: "location", icon: "fa-solid fa-location-dot", color: "sage", labels: ["location"] }
+    { key: "session", icon: "fa-solid fa-calendar-day", color: "graphite", labels: ["session"] },
+    { key: "blank", icon: "fa-solid fa-note-sticky", color: null, labels: [] },
+    { key: "scene", icon: "fa-solid fa-clapperboard", color: "lavender", labels: ["scene"] },
+    { key: "clues", icon: "fa-solid fa-magnifying-glass", color: "rose", labels: ["clue"] },
+    { key: "tasks", icon: "fa-solid fa-list-check", color: "sage", labels: ["task"] },
+    { key: "important", icon: "fa-solid fa-star", color: "rose", labels: ["important"] }
   ];
 
   return specs
@@ -369,8 +369,10 @@ export function getStickerTemplateDefinitions() {
 }
 
 export function getStickerTemplate(templateKey) {
-  return getStickerTemplateDefinitions().find(template => template.key === templateKey)
-    || getStickerTemplateDefinitions()[0];
+  const templates = getStickerTemplateDefinitions();
+  return templates.find(template => template.key === templateKey)
+    || templates.find(template => template.key === "blank")
+    || templates[0];
 }
 
 export function getLayoutAnchorState(layout) {

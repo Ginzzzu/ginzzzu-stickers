@@ -22,11 +22,11 @@ export function createStickerDialogs({
 }) {
   async function chooseStickerTemplate() {
     const templates = getStickerTemplateDefinitions();
-    const buttons = templates.map((template, index) => ({
+    const buttons = templates.map(template => ({
       action: template.key,
       label: template.label,
       icon: template.icon,
-      default: index === 0
+      default: template.key === "blank"
     }));
     buttons.push({
       action: "cancel",
