@@ -1,0 +1,59 @@
+/* Быстрое управление частичным раскрытием на стикере мастера */
+
+.threeo-content-visibility__host {
+  position: relative;
+  padding-right: 25px !important;
+}
+
+.threeo-content-visibility__quick {
+  position: absolute;
+  top: 50%;
+  right: 2px;
+  z-index: 2;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  margin: 0;
+  padding: 0;
+  color: color-mix(in srgb, var(--threeo-sticker-ink) 58%, transparent);
+  background: rgba(255, 255, 255, 0.13);
+  border: 0;
+  border-radius: 3px;
+  box-shadow: none;
+  transform: translateY(-50%);
+  font-size: 10px;
+  line-height: 1;
+  opacity: 0.72;
+}
+
+.threeo-content-visibility__quick:hover,
+.threeo-content-visibility__quick:focus-visible {
+  color: var(--threeo-sticker-ink);
+  background: rgba(255, 255, 255, 0.24);
+  outline: none;
+  opacity: 1;
+}
+
+.threeo-content-visibility__quick.is-public {
+  color: var(--threeo-sticker-highlight-ink);
+  background: linear-gradient(
+    178deg,
+    transparent 0 7%,
+    var(--threeo-sticker-highlight) 8% 92%,
+    transparent 93% 100%
+  );
+  box-shadow: inset 0 -1px 0 var(--threeo-sticker-highlight-edge);
+  opacity: 1;
+}
+
+.threeo-content-visibility__quick:disabled {
+  cursor: default;
+  opacity: 0.72;
+}
+
+.threeo-sticker.is-editing .threeo-content-visibility__quick {
+  display: none;
+}

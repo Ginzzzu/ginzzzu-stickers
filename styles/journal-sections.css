@@ -1,0 +1,64 @@
+/* Служебные разделы стикеров в штатном журнале Foundry */
+
+.ginzzzu-sticker-journal-section-title {
+  min-width: 0;
+  display: flex !important;
+  align-items: center;
+  column-gap: 0.35em;
+}
+
+.ginzzzu-sticker-journal-section-icon-slot {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  flex: 0 0 1.2em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.2em;
+  min-width: 1.2em;
+  height: 1em;
+  margin: 0;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.ginzzzu-sticker-journal-section-icon-slot.is-placeholder {
+  visibility: hidden;
+}
+
+.ginzzzu-sticker-journal-section-icon {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  flex: 0 0 auto;
+  display: inline-block;
+  width: 1em;
+  margin: 0 !important;
+  line-height: 1;
+  text-align: center;
+  opacity: 0.82;
+}
+
+.journal-sidebar .ginzzzu-sticker-journal-section-icon,
+[data-application-part="sidebar"] .ginzzzu-sticker-journal-section-icon {
+  font-size: 0.9em;
+}
+
+.journal-page-header .ginzzzu-sticker-journal-section-title,
+header.page-header .ginzzzu-sticker-journal-section-title {
+  column-gap: 0.45em;
+}
+
+.journal-page-header .ginzzzu-sticker-journal-section-icon-slot,
+header.page-header .ginzzzu-sticker-journal-section-icon-slot {
+  width: 1.35em;
+  min-width: 1.35em;
+  flex-basis: 1.35em;
+  vertical-align: 0.08em;
+}
+
+.journal-page-header .ginzzzu-sticker-journal-section-icon,
+header.page-header .ginzzzu-sticker-journal-section-icon {
+  font-size: 0.82em;
+}

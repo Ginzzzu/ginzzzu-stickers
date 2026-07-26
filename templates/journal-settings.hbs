@@ -1,0 +1,95 @@
+<form class="ginzzzu-stickers-settings" autocomplete="off">
+  <section class="ginzzzu-stickers-settings__intro">
+    <i class="fa-solid fa-book-open"></i>
+    <p>{{localize "GINZZU_STICKERS.STICKERS.JOURNAL_SETTINGS.INTRO"}}</p>
+  </section>
+
+  <section class="ginzzzu-stickers-settings__card">
+    <header class="ginzzzu-stickers-settings__card-header">
+      <span>{{localize "GINZZU_STICKERS.STICKERS.JOURNAL_SETTINGS.CURRENT"}}</span>
+      <strong>{{currentName}}</strong>
+    </header>
+
+    <div class="ginzzzu-stickers-settings__field">
+      <label for="ginzzzu-stickers-journal-select">
+        {{localize "GINZZU_STICKERS.STICKERS.JOURNAL_SETTINGS.SELECT"}}
+      </label>
+      <div class="ginzzzu-stickers-settings__select-row">
+        <select id="ginzzzu-stickers-journal-select" name="journalId">
+          {{#unless hasJournals}}
+            <option value="">{{localize "GINZZU_STICKERS.STICKERS.JOURNAL_SETTINGS.NO_JOURNALS"}}</option>
+          {{/unless}}
+          {{#each journals}}
+            <option value="{{id}}" data-organization-mode="{{organizationMode}}" {{#if selected}}selected{{/if}}>{{name}}</option>
+          {{/each}}
+        </select>
+        <button class="ginzzzu-stickers-settings__icon-button" type="button" data-action="open"
+                title="{{localize "GINZZU_STICKERS.STICKERS.JOURNAL_SETTINGS.OPEN"}}">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </button>
+      </div>
+      <p class="hint">{{localize "GINZZU_STICKERS.STICKERS.JOURNAL_SETTINGS.SELECT_HINT"}}</p>
+    </div>
+  </section>
+
+  <section class="ginzzzu-stickers-settings__card">
+    <header class="ginzzzu-stickers-settings__card-header">
+      <span>{{localize "GINZZU_STICKERS.STICKERS.JOURNAL_SETTINGS.ORGANIZATION.TITLE"}}</span>
+      <strong>{{localize "GINZZU_STICKERS.STICKERS.JOURNAL_SETTINGS.ORGANIZATION.SUBTITLE"}}</strong>
+    </header>
+
+    <div class="ginzzzu-stickers-settings__field">
+      <label for="ginzzzu-stickers-organization-mode">
+        {{localize "GINZZU_STICKERS.STICKERS.JOURNAL_SETTINGS.ORGANIZATION.MODE"}}
+      </label>
+      <select id="ginzzzu-stickers-organization-mode" name="organizationMode">
+        {{#each organizationModes}}
+          <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+        {{/each}}
+      </select>
+      <p class="hint">{{localize "GINZZU_STICKERS.STICKERS.JOURNAL_SETTINGS.ORGANIZATION.MODE_HINT"}}</p>
+    </div>
+
+    <div class="ginzzzu-stickers-settings__field">
+      <label for="ginzzzu-stickers-redistribution">
+        {{localize "GINZZU_STICKERS.STICKERS.JOURNAL_SETTINGS.ORGANIZATION.EXISTING"}}
+      </label>
+      <select id="ginzzzu-stickers-redistribution" name="redistribution">
+        {{#each redistributionModes}}
+          <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+        {{/each}}
+      </select>
+      <p class="hint">{{localize "GINZZU_STICKERS.STICKERS.JOURNAL_SETTINGS.ORGANIZATION.EXISTING_HINT"}}</p>
+    </div>
+
+    <div class="ginzzzu-stickers-settings__field">
+      <label for="ginzzzu-stickers-switch-mode">
+        {{localize "GINZZU_STICKERS.STICKERS.JOURNAL_SETTINGS.SWITCH.TITLE"}}
+      </label>
+      <select id="ginzzzu-stickers-switch-mode" name="switchMode">
+        {{#each switchModes}}
+          <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+        {{/each}}
+      </select>
+      <p class="hint">{{localize "GINZZU_STICKERS.STICKERS.JOURNAL_SETTINGS.SWITCH.HINT"}}</p>
+    </div>
+  </section>
+
+  <section class="ginzzzu-stickers-settings__card ginzzzu-stickers-settings__create-card">
+    <div class="ginzzzu-stickers-settings__create-copy">
+      <strong>{{localize "GINZZU_STICKERS.STICKERS.JOURNAL_SETTINGS.CREATE"}}</strong>
+      <p class="hint">{{localize "GINZZU_STICKERS.STICKERS.JOURNAL_SETTINGS.CREATE_HINT"}}</p>
+    </div>
+    <button class="ginzzzu-stickers-settings__create-button" type="button" data-action="create">
+      <i class="fa-solid fa-plus"></i>
+      <span>{{localize "GINZZU_STICKERS.STICKERS.JOURNAL_SETTINGS.CREATE_BUTTON"}}</span>
+    </button>
+  </section>
+
+  <footer class="ginzzzu-stickers-settings__footer">
+    <button class="ginzzzu-stickers-settings__save-button" type="submit">
+      <i class="fa-solid fa-floppy-disk"></i>
+      <span>{{localize "GINZZU_STICKERS.STICKERS.JOURNAL_SETTINGS.SAVE"}}</span>
+    </button>
+  </footer>
+</form>

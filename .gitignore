@@ -1,0 +1,14 @@
+# Release artifacts
+*.zip
+dist/
+release/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local dependencies and logs
+node_modules/
+*.log

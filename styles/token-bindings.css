@@ -1,0 +1,475 @@
+/* Привязки к токенам и выбор токенов Ginzzzu's Stickers */
+
+.threeo-token-binding-dialog,
+.threeo-token-navigate-dialog {
+  --gs-token-paper: rgba(38, 33, 44, 0.985);
+  --gs-token-paper-raised: rgba(47, 41, 54, 0.96);
+  --gs-token-paper-soft: rgba(29, 25, 34, 0.86);
+  --gs-token-ink: rgba(244, 239, 247, 0.96);
+  --gs-token-muted: rgba(224, 214, 230, 0.64);
+  --gs-token-border: rgba(224, 207, 235, 0.17);
+  --gs-token-border-strong: rgba(219, 185, 241, 0.34);
+}
+
+.threeo-token-binding-dialog .window-content,
+.threeo-token-binding-dialog .dialog-content,
+.threeo-token-navigate-dialog .window-content,
+.threeo-token-navigate-dialog .dialog-content {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  color: var(--gs-token-ink);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.035), transparent 38%),
+    linear-gradient(12deg, transparent 0 72%, rgba(255, 255, 255, 0.018) 72% 100%),
+    var(--gs-token-paper);
+}
+
+.threeo-token-binding-dialog .window-content::after,
+.threeo-token-navigate-dialog .window-content::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    transparent 0 47%,
+    rgba(12, 9, 15, 0.38) 48% 52%,
+    rgba(76, 65, 85, 0.96) 53% 100%
+  );
+  filter: drop-shadow(-1px -1px 1px rgba(0, 0, 0, 0.24));
+}
+
+.threeo-token-binding-dialog .dialog-buttons,
+.threeo-token-binding-dialog footer,
+.threeo-token-navigate-dialog .dialog-buttons,
+.threeo-token-navigate-dialog footer {
+  gap: 7px;
+  padding: 10px 14px 14px;
+  background: rgba(19, 15, 23, 0.14);
+  border-top: 1px solid rgba(232, 219, 240, 0.1);
+}
+
+.threeo-token-binding-dialog .dialog-buttons button,
+.threeo-token-binding-dialog footer button,
+.threeo-token-navigate-dialog .dialog-buttons button,
+.threeo-token-navigate-dialog footer button,
+.threeo-token-binding__toolbar button {
+  margin: 0;
+  color: var(--gs-token-ink);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--gs-token-border);
+  border-radius: 3px;
+  box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.16);
+}
+
+.threeo-token-binding-dialog .dialog-buttons button:hover,
+.threeo-token-binding-dialog footer button:hover,
+.threeo-token-navigate-dialog .dialog-buttons button:hover,
+.threeo-token-navigate-dialog footer button:hover,
+.threeo-token-binding__toolbar button:hover {
+  color: #fff;
+  background: rgba(176, 120, 211, 0.16);
+  border-color: rgba(219, 185, 241, 0.38);
+  transform: translateY(-1px);
+}
+
+.threeo-token-binding {
+  display: grid;
+  gap: 10px;
+  width: min(820px, 82vw);
+  padding: 14px;
+  color: var(--gs-token-ink);
+}
+
+.threeo-token-binding__hint,
+.threeo-token-binding__column > p {
+  margin: 0;
+  color: var(--gs-token-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.threeo-token-binding__modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.threeo-token-binding__mode,
+.threeo-token-binding__target,
+.threeo-token-navigate__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.threeo-token-binding__mode {
+  min-height: 36px;
+  padding: 7px 9px;
+  background: var(--gs-token-paper-raised);
+  border: 1px solid var(--gs-token-border);
+  border-radius: 3px;
+  box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.14);
+}
+
+.threeo-token-binding__mode:hover,
+.threeo-token-binding__target:hover,
+.threeo-token-navigate__row:hover {
+  background: rgba(176, 120, 211, 0.12);
+  border-color: rgba(219, 185, 241, 0.24);
+}
+
+.threeo-token-binding__mode > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-size: 12px;
+}
+
+.threeo-token-binding__mode i {
+  width: 15px;
+  color: rgba(211, 176, 232, 0.86);
+  text-align: center;
+}
+
+.threeo-token-binding input[type="radio"],
+.threeo-token-binding input[type="checkbox"],
+.threeo-token-navigate input[type="radio"] {
+  flex: 0 0 auto;
+  margin: 0;
+  accent-color: #9d68bb;
+}
+
+.threeo-token-binding__toolbar {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) auto auto auto;
+  gap: 7px;
+}
+
+.threeo-token-binding__toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 0 9px;
+  background: rgba(18, 15, 21, 0.52);
+  border: 1px solid var(--gs-token-border);
+  border-radius: 3px;
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+.threeo-token-binding__toolbar label:focus-within {
+  border-color: rgba(205, 163, 232, 0.58);
+  box-shadow: 0 0 0 2px rgba(156, 100, 191, 0.18);
+}
+
+.threeo-token-binding__toolbar input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 30px;
+  padding: 0;
+  color: var(--gs-token-ink);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.threeo-token-binding__toolbar input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.threeo-token-binding__toolbar button {
+  min-height: 34px;
+  padding: 0 10px;
+  font-size: 11.5px;
+}
+
+.threeo-token-binding__columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.threeo-token-binding__column {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 6px;
+  min-width: 0;
+}
+
+.threeo-token-binding__column > h2,
+.threeo-token-binding__group > h3 {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 1px 4px 2px;
+  color: #fff;
+  background: linear-gradient(
+    178deg,
+    transparent 0 24%,
+    rgba(168, 112, 202, 0.42) 25% 84%,
+    rgba(113, 68, 139, 0.54) 85% 91%,
+    transparent 92% 100%
+  );
+  border: 0;
+  font-weight: 600;
+}
+
+.threeo-token-binding__column > h2 {
+  font-size: 13px;
+}
+
+.threeo-token-binding__group > h3 {
+  margin: 5px 7px 3px;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.threeo-token-binding__list {
+  min-height: 180px;
+  max-height: min(390px, 46vh);
+  padding: 5px;
+  overflow-y: auto;
+  background: rgba(18, 15, 21, 0.52);
+  border: 1px solid var(--gs-token-border);
+  border-radius: 3px;
+  scrollbar-width: thin;
+}
+
+.threeo-token-binding__target {
+  min-height: 31px;
+  padding: 5px 7px;
+  background: rgba(255, 255, 255, 0.022);
+  border: 1px solid transparent;
+  border-radius: 3px;
+  font-size: 11.5px;
+}
+
+.threeo-token-binding__target > i {
+  width: 14px;
+  color: rgba(207, 180, 223, 0.68);
+  text-align: center;
+}
+
+.threeo-token-binding__target > span {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.threeo-token-binding__empty {
+  padding: 24px 10px;
+  color: rgba(224, 214, 230, 0.48);
+  font-size: 12px;
+  text-align: center;
+}
+
+.threeo-token-navigate {
+  display: grid;
+  gap: 4px;
+  min-width: min(430px, 70vw);
+  max-height: min(420px, 56vh);
+  padding: 10px;
+  overflow-y: auto;
+}
+
+.threeo-token-navigate__row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  min-height: 34px;
+  padding: 6px 8px;
+  background: var(--gs-token-paper-raised);
+  border: 1px solid var(--gs-token-border);
+  border-radius: 3px;
+  box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.12);
+}
+
+.threeo-token-navigate__row small {
+  color: var(--gs-token-muted);
+  font-size: 10px;
+}
+
+/* Выбор токенов непосредственно на сцене */
+.ginzzzu-scene-token-picker {
+  position: fixed;
+  z-index: 100500;
+  top: 14px;
+  left: 50%;
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  width: min(920px, calc(100vw - 28px));
+  padding: 10px 12px;
+  color: rgba(248, 242, 251, 0.96);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.035), transparent 38%),
+    rgba(38, 33, 44, 0.985);
+  border: 1px solid rgba(224, 207, 235, 0.2);
+  border-radius: 3px;
+  box-shadow:
+    8px 12px 24px rgba(0, 0, 0, 0.38),
+    2px 3px 7px rgba(0, 0, 0, 0.24);
+  transform: translateX(-50%);
+}
+
+.ginzzzu-scene-token-picker::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    transparent 0 47%,
+    rgba(12, 9, 15, 0.38) 48% 52%,
+    rgba(76, 65, 85, 0.96) 53% 100%
+  );
+}
+
+.ginzzzu-scene-token-picker__copy {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ginzzzu-scene-token-picker__copy > i {
+  color: rgba(207, 168, 231, 0.96);
+  font-size: 20px;
+}
+
+.ginzzzu-scene-token-picker__copy > div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ginzzzu-scene-token-picker__copy strong {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  padding: 1px 4px 2px;
+  color: #fff;
+  background: linear-gradient(
+    178deg,
+    transparent 0 24%,
+    rgba(168, 112, 202, 0.42) 25% 84%,
+    rgba(113, 68, 139, 0.54) 85% 91%,
+    transparent 92% 100%
+  );
+  font-weight: 600;
+}
+
+.ginzzzu-scene-token-picker__copy span {
+  overflow: hidden;
+  color: rgba(225, 214, 232, 0.7);
+  font-size: 11.5px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ginzzzu-scene-token-picker__count {
+  min-width: 132px;
+  color: rgba(231, 210, 243, 0.9);
+  font-size: 12px;
+  text-align: center;
+}
+
+.ginzzzu-scene-token-picker__actions {
+  display: flex;
+  gap: 7px;
+}
+
+.ginzzzu-scene-token-picker button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 94px;
+  min-height: 36px;
+  margin: 0;
+  padding: 7px 11px;
+  color: rgba(245, 239, 248, 0.94);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(224, 207, 235, 0.17);
+  border-radius: 3px;
+  box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.16);
+  white-space: nowrap;
+}
+
+.ginzzzu-scene-token-picker button:hover {
+  color: #fff;
+  background: rgba(176, 120, 211, 0.16);
+  border-color: rgba(219, 185, 241, 0.38);
+  transform: translateY(-1px);
+}
+
+.ginzzzu-scene-token-picker button.is-primary {
+  background: linear-gradient(
+    178deg,
+    rgba(150, 91, 184, 0.72) 0 80%,
+    rgba(92, 50, 117, 0.78) 81% 100%
+  );
+}
+
+body.ginzzzu-scene-token-picking,
+body.ginzzzu-scene-token-picking #canvas {
+  cursor: crosshair;
+}
+
+@media (max-width: 860px) {
+  .ginzzzu-scene-token-picker {
+    grid-template-columns: 1fr;
+  }
+
+  .ginzzzu-scene-token-picker__count {
+    text-align: left;
+  }
+
+  .ginzzzu-scene-token-picker__actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ginzzzu-scene-token-picker button {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .threeo-token-binding {
+    width: min(560px, 92vw);
+  }
+
+  .threeo-token-binding__modes,
+  .threeo-token-binding__columns,
+  .threeo-token-binding__toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .threeo-token-binding__list {
+    min-height: 130px;
+    max-height: 30vh;
+  }
+}
+
+/* Скрытая кнопка завершает модальный диалог перед выбором на сцене. */
+.threeo-token-binding-dialog button[data-action="scene-pick-submit"],
+.threeo-token-binding-dialog button[data-button="scene-pick-submit"] {
+  display: none !important;
+}

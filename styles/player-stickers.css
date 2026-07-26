@@ -1,0 +1,250 @@
+/* Ginzzzu's Stickers — стикеры игроков */
+
+:is(#threeo-shared-stickers-layer, #threeo-shared-canvas-stickers-layer) {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#threeo-shared-canvas-stickers-layer {
+  z-index: 87;
+}
+
+#threeo-shared-stickers-layer {
+  z-index: 88;
+}
+
+
+:is(#threeo-shared-stickers-layer, #threeo-shared-canvas-stickers-layer).is-hidden {
+  display: none;
+}
+
+.threeo-player-sticker {
+  --threeo-sticker-bg: rgba(220, 204, 161, 0.98);
+  --threeo-sticker-border: rgba(91, 73, 47, 0.24);
+  --threeo-sticker-ink: #29231d;
+  --threeo-sticker-link: #4b3165;
+
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  min-width: min(240px, calc(100vw - 24px));
+  max-width: min(460px, calc(100vw - 24px));
+  max-height: min(460px, calc(100vh - 24px));
+  overflow: hidden;
+  pointer-events: auto;
+  color: var(--threeo-sticker-ink);
+  background: var(--threeo-sticker-bg);
+  border: 1px solid var(--threeo-sticker-border);
+  border-radius: 3px;
+  box-shadow: 4px 7px 12px rgba(0, 0, 0, 0.23), 1px 2px 3px rgba(0, 0, 0, 0.12);
+  isolation: isolate;
+  transition: height 200ms ease, box-shadow 150ms ease;
+}
+
+.threeo-player-sticker[data-color="lavender"] { --threeo-sticker-bg: rgba(202,187,215,.97); --threeo-sticker-border: rgba(78,61,94,.22); --threeo-sticker-ink:#28202f; --threeo-sticker-link:#553477; }
+.threeo-player-sticker[data-color="blue"] { --threeo-sticker-bg: rgba(179,202,215,.97); --threeo-sticker-border: rgba(50,70,82,.22); --threeo-sticker-ink:#1f2a31; --threeo-sticker-link:#245b78; }
+.threeo-player-sticker[data-color="sage"] { --threeo-sticker-bg: rgba(190,207,183,.97); --threeo-sticker-border: rgba(57,76,52,.22); --threeo-sticker-ink:#253027; --threeo-sticker-link:#35613d; }
+.threeo-player-sticker[data-color="rose"] { --threeo-sticker-bg: rgba(216,185,190,.97); --threeo-sticker-border: rgba(87,57,64,.22); --threeo-sticker-ink:#342329; --threeo-sticker-link:#74364b; }
+.threeo-player-sticker[data-color="graphite"] { --threeo-sticker-bg: rgba(47,45,52,.97); --threeo-sticker-border: rgba(229,218,239,.18); --threeo-sticker-ink:#ece8ef; --threeo-sticker-link:#d7b7f0; }
+
+.threeo-player-sticker.is-canvas-anchored {
+  min-width: 0;
+  max-width: none;
+  max-height: none;
+  transform-origin: 0 0;
+  will-change: left, top, transform;
+  transition: box-shadow 150ms ease;
+}
+
+.threeo-player-sticker.is-canvas-anchored .threeo-player-sticker__header {
+  cursor: default;
+}
+
+.threeo-player-sticker__header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 6px 8px 5px;
+  color: var(--threeo-sticker-ink);
+  background: transparent;
+  border-bottom: 1px solid color-mix(in srgb, var(--threeo-sticker-ink) 15%, transparent);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.threeo-player-sticker.is-moving .threeo-player-sticker__header { cursor: grabbing; }
+
+.threeo-player-sticker__header > strong {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.threeo-player-sticker__labels {
+  display: inline-flex;
+  gap: 3px;
+  color: color-mix(in srgb, var(--threeo-sticker-ink) 80%, transparent);
+  font-size: 9px;
+}
+
+.threeo-player-sticker__readonly {
+  flex: 0 0 auto;
+  padding: 2px 6px;
+  color: color-mix(in srgb, var(--threeo-sticker-ink) 72%, transparent);
+  background: color-mix(in srgb, var(--threeo-sticker-ink) 8%, transparent);
+  border-radius: 999px;
+  font-size: 9px;
+}
+
+.threeo-player-sticker__header button {
+  flex: 0 0 auto;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  color: color-mix(in srgb, var(--threeo-sticker-ink) 78%, transparent);
+  background: transparent;
+  border: 0;
+  border-radius: 3px;
+}
+
+.threeo-player-sticker__header button:hover {
+  color: var(--threeo-sticker-ink);
+  background: color-mix(in srgb, var(--threeo-sticker-ink) 10%, transparent);
+  border-color: transparent;
+}
+
+.threeo-player-sticker__dismiss:hover {
+  color: #ffd9de !important;
+  background: rgba(146, 45, 62, .42) !important;
+  border-color: rgba(255, 184, 194, .4) !important;
+}
+
+.threeo-player-sticker__content {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 410px;
+  padding: 9px 13px 15px;
+  overflow: auto;
+  color: var(--threeo-sticker-ink);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.42;
+  user-select: text;
+}
+
+.threeo-player-sticker[data-font-size="small"] .threeo-player-sticker__content { font-size: 11.5px; }
+.threeo-player-sticker[data-font-size="large"] .threeo-player-sticker__content { font-size: 15px; }
+
+.threeo-player-sticker__content > :first-child {
+  margin-top: 0;
+}
+
+.threeo-player-sticker__content > :last-child {
+  margin-bottom: 0;
+}
+
+.threeo-player-sticker__content p,
+.threeo-player-sticker__content ul,
+.threeo-player-sticker__content ol,
+.threeo-player-sticker__content blockquote {
+  margin: 0 0 0.65em;
+}
+
+.threeo-player-sticker__content h1,
+.threeo-player-sticker__content h2,
+.threeo-player-sticker__content h3,
+.threeo-player-sticker__content h4 {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.35em 0 0.45em;
+  color: var(--threeo-sticker-highlight-ink);
+  border: 0;
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  text-shadow: none;
+}
+
+.threeo-player-sticker__content h1 { font-size: 1.35em; }
+.threeo-player-sticker__content h2 { font-size: 1.22em; }
+.threeo-player-sticker__content h3 { font-size: 1.1em; }
+
+.threeo-player-sticker__content a {
+  color: var(--threeo-sticker-link);
+  font-weight: 500;
+}
+
+.threeo-player-sticker__content a.content-link,
+.threeo-player-sticker__content a.inline-roll {
+  color: var(--threeo-sticker-link);
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(34, 25, 42, 0.18);
+}
+
+.threeo-player-sticker.is-collapsed .threeo-player-sticker__content {
+  display: none;
+}
+
+.threeo-player-sticker.is-canvas-anchored.is-collapsed {
+  min-height: 36px;
+  height: 36px !important;
+  max-height: 36px;
+}
+
+@media (max-width: 720px) {
+  .threeo-player-sticker { max-width: calc(100vw - 24px); }
+}
+
+.threeo-player-sticker.is-entering {
+  animation: threeo-sticker-enter 240ms cubic-bezier(0.2, 0.82, 0.3, 1) both;
+  animation-delay: var(--threeo-sticker-enter-delay, 0ms);
+}
+
+.threeo-player-sticker__content .threeo-checklist {
+  display: grid;
+  gap: 5px;
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.threeo-player-sticker__content .threeo-checklist > li {
+  position: relative;
+  cursor: default;
+  min-height: 20px;
+  padding: 2px 3px 2px 25px;
+  list-style: none;
+}
+
+.threeo-player-sticker__content .threeo-checklist > li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 4px;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border: 1px solid color-mix(in srgb, currentColor 48%, transparent);
+  border-radius: 4px;
+  font-size: 10px;
+}
+
+.threeo-player-sticker__content .threeo-checklist > li.is-checked {
+  opacity: 0.62;
+  text-decoration: line-through;
+}
+
+.threeo-player-sticker__content .threeo-checklist > li.is-checked::before {
+  content: "✓";
+  color: currentColor;
+}

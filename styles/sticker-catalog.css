@@ -1,0 +1,611 @@
+/* Ginzzzu's Stickers — каталог стикеров */
+
+.threeo-sticker-catalog {
+  --threeo-catalog-paper: rgba(38, 33, 44, 0.985);
+  --threeo-catalog-paper-raised: rgba(47, 41, 54, 0.96);
+  --threeo-catalog-ink: rgba(244, 239, 247, 0.96);
+  --threeo-catalog-muted: rgba(224, 214, 230, 0.62);
+  --threeo-catalog-border: rgba(224, 207, 235, 0.17);
+  --threeo-catalog-marker: rgba(168, 112, 202, 0.42);
+  --threeo-catalog-marker-edge: rgba(113, 68, 139, 0.54);
+
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+}
+
+.threeo-sticker-catalog__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 6, 12, 0.26);
+}
+
+.threeo-sticker-catalog__window {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(940px, calc(100vw - 48px));
+  max-height: min(760px, calc(100vh - 48px));
+  overflow: hidden;
+  color: var(--threeo-catalog-ink);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.035), transparent 38%),
+    linear-gradient(12deg, transparent 0 72%, rgba(255, 255, 255, 0.018) 72% 100%),
+    var(--threeo-catalog-paper);
+  border: 1px solid var(--threeo-catalog-border);
+  border-radius: 3px;
+  box-shadow:
+    8px 12px 24px rgba(0, 0, 0, 0.38),
+    2px 3px 7px rgba(0, 0, 0, 0.24);
+  isolation: isolate;
+}
+
+.threeo-sticker-catalog__window::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    transparent 0 47%,
+    rgba(12, 9, 15, 0.38) 48% 52%,
+    rgba(76, 65, 85, 0.96) 53% 100%
+  );
+  filter: drop-shadow(-1px -1px 1px rgba(0, 0, 0, 0.24));
+}
+
+.threeo-sticker-catalog.is-positioned {
+  display: block;
+}
+
+.threeo-sticker-catalog.is-positioned .threeo-sticker-catalog__window {
+  position: absolute;
+  margin: 0;
+}
+
+.threeo-sticker-catalog__window.is-moving {
+  transition: none;
+  box-shadow:
+    10px 16px 30px rgba(0, 0, 0, 0.46),
+    0 0 0 1px rgba(217, 190, 238, 0.14);
+}
+
+.threeo-sticker-catalog__header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 62px;
+  padding: 12px 15px 10px;
+  background: rgba(255, 255, 255, 0.022);
+  border-bottom: 1px solid rgba(232, 219, 240, 0.13);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.threeo-sticker-catalog__window.is-moving .threeo-sticker-catalog__header {
+  cursor: grabbing;
+}
+
+.threeo-sticker-catalog__header h2 {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 3px;
+  padding: 1px 4px 2px;
+  overflow: hidden;
+  color: #fff;
+  background:
+    linear-gradient(
+      178deg,
+      transparent 0 24%,
+      var(--threeo-catalog-marker) 25% 84%,
+      var(--threeo-catalog-marker-edge) 85% 91%,
+      transparent 92% 100%
+    );
+  border: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.threeo-sticker-catalog__header [data-role="count"] {
+  color: var(--threeo-catalog-muted);
+  font-size: 11px;
+}
+
+.threeo-sticker-catalog__header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.threeo-sticker-catalog__header-actions > button:not(.threeo-sticker-catalog__create),
+.threeo-sticker-catalog__actions button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+  color: rgba(240, 233, 245, 0.78);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(231, 216, 240, 0.14);
+  border-radius: 3px;
+  box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.16);
+}
+
+.threeo-sticker-catalog__header-actions > button:not(.threeo-sticker-catalog__create):hover,
+.threeo-sticker-catalog__actions button:hover {
+  color: #fff;
+  background: rgba(176, 120, 211, 0.16);
+  border-color: rgba(219, 185, 241, 0.3);
+  transform: translateY(-1px);
+}
+
+.threeo-sticker-catalog__header-actions > button:not(.threeo-sticker-catalog__create):focus-visible,
+.threeo-sticker-catalog__actions button:focus-visible {
+  outline: none;
+  border-color: rgba(219, 185, 241, 0.48);
+  box-shadow: 0 0 0 2px rgba(156, 100, 191, 0.18);
+}
+
+.threeo-sticker-catalog__toolbar {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(210px, 1fr) auto repeat(3, minmax(135px, 165px));
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: rgba(19, 15, 23, 0.16);
+  border-bottom: 1px solid rgba(232, 219, 240, 0.1);
+}
+
+.threeo-sticker-catalog__search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 34px;
+  padding: 0 10px;
+  color: rgba(232, 223, 238, 0.52);
+  background: rgba(15, 12, 18, 0.38);
+  border: 1px solid rgba(226, 208, 238, 0.14);
+  border-radius: 3px;
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+.threeo-sticker-catalog__search:focus-within {
+  border-color: rgba(205, 163, 232, 0.54);
+  box-shadow: 0 0 0 2px rgba(156, 100, 191, 0.16);
+}
+
+.threeo-sticker-catalog__search input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  color: #fff;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  font-size: 13px;
+}
+
+.threeo-sticker-catalog__search input:focus {
+  box-shadow: none;
+  outline: 0;
+}
+
+.threeo-sticker-catalog__placement {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 3px;
+  background: rgba(15, 12, 18, 0.32);
+  border: 1px solid rgba(226, 208, 238, 0.14);
+  border-radius: 3px;
+}
+
+.threeo-sticker-catalog__toolbar select,
+.threeo-sticker-catalog__create,
+.threeo-sticker-catalog__placement-button {
+  height: 34px;
+  margin: 0;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.threeo-sticker-catalog__toolbar select {
+  min-width: 170px;
+  padding: 0 34px 0 10px;
+  color: rgba(247, 242, 250, 0.94);
+  color-scheme: dark;
+  appearance: none;
+  background-color: rgba(31, 26, 36, 0.96);
+  background-image:
+    linear-gradient(45deg, transparent 50%, rgba(232, 215, 242, 0.78) 50%),
+    linear-gradient(135deg, rgba(232, 215, 242, 0.78) 50%, transparent 50%);
+  background-position:
+    calc(100% - 15px) 14px,
+    calc(100% - 10px) 14px;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  border: 1px solid rgba(226, 208, 238, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.025),
+    1px 2px 3px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+}
+
+.threeo-sticker-catalog__toolbar select:hover {
+  background-color: rgba(42, 35, 48, 0.98);
+  border-color: rgba(218, 183, 239, 0.3);
+}
+
+.threeo-sticker-catalog__toolbar select:focus {
+  outline: none;
+  border-color: rgba(205, 163, 232, 0.58);
+  box-shadow: 0 0 0 2px rgba(156, 100, 191, 0.18);
+}
+
+.threeo-sticker-catalog__toolbar select option {
+  color: rgba(248, 243, 251, 0.96);
+  background: #2a2230;
+}
+
+.threeo-sticker-catalog__toolbar select option:checked {
+  color: #fff;
+  background: #64417a;
+}
+
+.threeo-sticker-catalog__placement-button {
+  min-width: 34px;
+  padding: 0 10px;
+  color: rgba(247, 242, 250, 0.78);
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+}
+
+.threeo-sticker-catalog__placement-button:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(218, 183, 239, 0.18);
+}
+
+.threeo-sticker-catalog__placement-button:focus {
+  outline: none;
+  border-color: rgba(205, 163, 232, 0.48);
+  box-shadow: 0 0 0 2px rgba(156, 100, 191, 0.16);
+}
+
+.threeo-sticker-catalog__placement-button.is-selected,
+.threeo-sticker-catalog__placement-button[aria-pressed="true"] {
+  color: #fff;
+  background:
+    linear-gradient(
+      178deg,
+      transparent 0 12%,
+      rgba(164, 105, 199, 0.5) 13% 83%,
+      rgba(104, 59, 132, 0.55) 84% 91%,
+      transparent 92% 100%
+    );
+  border-color: transparent;
+}
+
+.threeo-sticker-catalog__create {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 12px;
+  color: #fff;
+  background:
+    linear-gradient(
+      178deg,
+      rgba(150, 91, 184, 0.68) 0 80%,
+      rgba(91, 50, 116, 0.72) 81% 100%
+    );
+  border: 1px solid rgba(220, 185, 241, 0.28);
+  box-shadow: 2px 3px 5px rgba(0, 0, 0, 0.2);
+  white-space: nowrap;
+}
+
+.threeo-sticker-catalog__create:hover {
+  background:
+    linear-gradient(
+      178deg,
+      rgba(164, 101, 201, 0.78) 0 80%,
+      rgba(101, 55, 128, 0.8) 81% 100%
+    );
+  border-color: rgba(228, 200, 245, 0.42);
+  transform: translateY(-1px);
+}
+
+.threeo-sticker-catalog__list {
+  flex: 1 1 auto;
+  min-height: 180px;
+  padding: 9px 10px 22px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.threeo-sticker-catalog__row {
+  --threeo-catalog-note: rgba(215, 197, 154, 0.84);
+  --threeo-catalog-note-edge: rgba(143, 118, 67, 0.56);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 70px;
+  padding: 9px 10px;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.028), transparent 40%),
+    var(--threeo-catalog-paper-raised);
+  border: 1px solid rgba(229, 215, 238, 0.1);
+  border-radius: 3px;
+  box-shadow:
+    2px 3px 6px rgba(0, 0, 0, 0.18),
+    1px 1px 2px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    transform 140ms ease;
+}
+
+.threeo-sticker-catalog__row::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    transparent 0 47%,
+    rgba(10, 8, 12, 0.32) 48% 52%,
+    rgba(76, 66, 84, 0.88) 53% 100%
+  );
+}
+
+.threeo-sticker-catalog__row + .threeo-sticker-catalog__row {
+  margin-top: 6px;
+}
+
+.threeo-sticker-catalog__row:hover {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.045), transparent 42%),
+    rgba(52, 45, 59, 0.98);
+  border-color: rgba(221, 199, 236, 0.18);
+  box-shadow:
+    3px 5px 9px rgba(0, 0, 0, 0.22),
+    1px 1px 2px rgba(0, 0, 0, 0.12);
+  transform: translateY(-1px);
+}
+
+
+.threeo-sticker-catalog__row.is-catalog-focus {
+  border-color: color-mix(in srgb, var(--threeo-catalog-note) 74%, white 26%);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--threeo-catalog-note) 42%, transparent),
+    4px 6px 12px rgba(0, 0, 0, 0.26);
+  animation: threeo-catalog-row-focus 720ms ease both;
+}
+
+@keyframes threeo-catalog-row-focus {
+  0%, 100% { transform: translateY(0); }
+  35%, 65% { transform: translateY(-1px) scale(1.006); }
+}
+
+.threeo-sticker-catalog__color {
+  width: 7px;
+  height: 50px;
+  border-radius: 2px;
+  background: var(--threeo-catalog-note);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+    1px 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+.threeo-sticker-catalog__row[data-color="lavender"] {
+  --threeo-catalog-note: rgba(185, 164, 201, 0.88);
+  --threeo-catalog-note-edge: rgba(105, 78, 125, 0.58);
+}
+
+.threeo-sticker-catalog__row[data-color="blue"] {
+  --threeo-catalog-note: rgba(157, 185, 200, 0.88);
+  --threeo-catalog-note-edge: rgba(70, 104, 121, 0.58);
+}
+
+.threeo-sticker-catalog__row[data-color="sage"] {
+  --threeo-catalog-note: rgba(169, 190, 162, 0.88);
+  --threeo-catalog-note-edge: rgba(80, 112, 73, 0.58);
+}
+
+.threeo-sticker-catalog__row[data-color="rose"] {
+  --threeo-catalog-note: rgba(193, 157, 164, 0.88);
+  --threeo-catalog-note-edge: rgba(118, 72, 82, 0.58);
+}
+
+.threeo-sticker-catalog__row[data-color="graphite"] {
+  --threeo-catalog-note: rgba(118, 112, 125, 0.88);
+  --threeo-catalog-note-edge: rgba(48, 43, 53, 0.7);
+}
+
+.threeo-sticker-catalog__body {
+  min-width: 0;
+}
+
+.threeo-sticker-catalog__title {
+  width: fit-content;
+  max-width: 100%;
+  padding: 0 3px 1px;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.96);
+  background:
+    linear-gradient(
+      178deg,
+      transparent 0 42%,
+      color-mix(in srgb, var(--threeo-catalog-note) 36%, transparent) 43% 86%,
+      color-mix(in srgb, var(--threeo-catalog-note-edge) 48%, transparent) 87% 92%,
+      transparent 93% 100%
+    );
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.threeo-sticker-catalog__excerpt {
+  margin-top: 4px;
+  overflow: hidden;
+  color: rgba(231, 224, 235, 0.64);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 11.5px;
+}
+
+.threeo-sticker-catalog__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  color: rgba(219, 208, 225, 0.48);
+  font-size: 10.5px;
+}
+
+.threeo-sticker-catalog__badge {
+  padding: 2px 5px;
+  color: rgba(235, 220, 244, 0.74);
+  background: rgba(152, 102, 184, 0.12);
+  border: 1px solid rgba(207, 175, 228, 0.14);
+  border-radius: 3px;
+}
+
+.threeo-sticker-catalog__badge--label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: rgba(244, 231, 251, 0.84);
+  background:
+    linear-gradient(
+      178deg,
+      transparent 0 12%,
+      rgba(119, 72, 148, 0.26) 13% 85%,
+      rgba(83, 45, 105, 0.3) 86% 92%,
+      transparent 93% 100%
+    );
+  border-color: transparent;
+}
+
+.threeo-sticker-catalog__badge--label i {
+  font-size: 8px;
+  opacity: 0.8;
+}
+
+.threeo-sticker-catalog__actions {
+  display: flex;
+  gap: 5px;
+}
+
+.threeo-sticker-catalog__empty {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  margin: 8px;
+  padding: 20px;
+  color: rgba(230, 220, 236, 0.5);
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px dashed rgba(225, 207, 236, 0.14);
+  border-radius: 3px;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Состояния показа игрокам в каталоге */
+
+.threeo-sticker-catalog__badge--shared {
+  color: rgba(255, 231, 174, 0.92);
+  background: rgba(160, 111, 28, 0.2);
+  border-color: rgba(233, 189, 92, 0.24);
+}
+
+.threeo-sticker-catalog__badge--dismissed {
+  color: rgba(255, 216, 156, 0.94);
+  background: rgba(133, 82, 26, 0.22);
+  border-color: rgba(240, 177, 94, 0.26);
+}
+
+.threeo-sticker-catalog__badge--tokens {
+  color: rgba(224, 203, 240, 0.9);
+  background: rgba(101, 62, 128, 0.22);
+  border-color: rgba(195, 156, 220, 0.22);
+}
+
+@media (max-width: 980px) {
+  .threeo-sticker-catalog__toolbar {
+    grid-template-columns: minmax(190px, 1fr) auto repeat(2, minmax(140px, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .threeo-sticker-catalog__window {
+    width: calc(100vw - 20px);
+    max-height: calc(100vh - 20px);
+  }
+
+  .threeo-sticker-catalog__header {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .threeo-sticker-catalog__header-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .threeo-sticker-catalog__toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .threeo-sticker-catalog__toolbar select,
+  .threeo-sticker-catalog__placement {
+    width: 100%;
+  }
+
+  .threeo-sticker-catalog__placement-button {
+    flex: 1 1 0;
+  }
+
+  .threeo-sticker-catalog__row {
+    grid-template-columns: 7px minmax(0, 1fr);
+  }
+
+  .threeo-sticker-catalog__actions {
+    grid-column: 2;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    margin-top: 4px;
+  }
+}

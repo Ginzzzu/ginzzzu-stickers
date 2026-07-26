@@ -1,0 +1,142 @@
+/* Линии между стикерами и связанными токенами */
+
+#ginzzzu-token-connectors-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 88;
+  width: 100vw;
+  height: 100vh;
+  overflow: visible;
+  pointer-events: none;
+}
+
+#ginzzzu-token-connectors-layer.is-hidden {
+  display: none;
+}
+
+.ginzzzu-token-connector {
+  --ginzzzu-token-connector-color: rgba(255, 215, 82, 0.94);
+  opacity: var(--ginzzzu-token-connector-opacity, 0.85);
+}
+
+.ginzzzu-token-connector__shadow,
+.ginzzzu-token-connector__line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.ginzzzu-token-connector__shadow {
+  stroke: rgba(15, 12, 18, 0.72);
+  stroke-width: calc(var(--ginzzzu-token-connector-width, 2px) + 2px);
+}
+
+.ginzzzu-token-connector__line {
+  stroke: var(--ginzzzu-token-connector-color);
+  stroke-width: var(--ginzzzu-token-connector-width, 2px);
+  stroke-dasharray: 8 7;
+}
+
+.ginzzzu-token-connector__endpoint {
+  fill: rgba(24, 19, 28, 0.76);
+  stroke: var(--ginzzzu-token-connector-color);
+  stroke-width: var(--ginzzzu-token-connector-width, 2px);
+  vector-effect: non-scaling-stroke;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ginzzzu-token-connector__offscreen-control {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.ginzzzu-token-connector__offscreen-hit {
+  fill: transparent;
+  stroke: none;
+  pointer-events: all;
+}
+
+.ginzzzu-token-connector__offscreen {
+  fill: var(--ginzzzu-token-connector-color);
+  stroke: rgba(15, 12, 18, 0.86);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+  filter:
+    drop-shadow(0 2px 3px rgba(0, 0, 0, 0.48))
+    drop-shadow(0 0 5px color-mix(in srgb, var(--ginzzzu-token-connector-color) 56%, transparent));
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ginzzzu-token-connector-offscreen-pulse 1.55s ease-in-out infinite;
+}
+
+.ginzzzu-token-connector__offscreen-control:hover .ginzzzu-token-connector__offscreen {
+  animation-play-state: paused;
+  transform: scale(1.08);
+  filter:
+    drop-shadow(0 2px 4px rgba(0, 0, 0, 0.52))
+    drop-shadow(0 0 8px color-mix(in srgb, var(--ginzzzu-token-connector-color) 72%, transparent));
+}
+
+.ginzzzu-token-connector.is-entering .ginzzzu-token-connector__line {
+  animation: ginzzzu-token-connector-enter 520ms ease-out both;
+}
+
+.ginzzzu-token-connector.is-entering .ginzzzu-token-connector__endpoint {
+  animation: ginzzzu-token-connector-endpoint-enter 320ms ease-out both;
+}
+
+.ginzzzu-token-connector.is-entering .ginzzzu-token-connector__offscreen {
+  animation:
+    ginzzzu-token-connector-offscreen-enter 260ms ease-out both,
+    ginzzzu-token-connector-offscreen-pulse 1.55s 260ms ease-in-out infinite;
+}
+
+@keyframes ginzzzu-token-connector-enter {
+  from {
+    opacity: 0;
+    stroke-dashoffset: 30;
+  }
+  to {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ginzzzu-token-connector-endpoint-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ginzzzu-token-connector-offscreen-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ginzzzu-token-connector-offscreen-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.88;
+  }
+  50% {
+    transform: scale(1.13);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ginzzzu-token-connector.is-entering .ginzzzu-token-connector__line,
+  .ginzzzu-token-connector.is-entering .ginzzzu-token-connector__endpoint,
+  .ginzzzu-token-connector.is-entering .ginzzzu-token-connector__offscreen,
+  .ginzzzu-token-connector__offscreen {
+    animation: none !important;
+  }
+}

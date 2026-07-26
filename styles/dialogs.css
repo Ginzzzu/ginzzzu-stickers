@@ -1,0 +1,912 @@
+/* Диалоги и выборы Ginzzzu's Stickers */
+
+.ginzzzu-sticker-choice-dialog,
+.ginzzzu-sticker-delete-dialog,
+.ginzzzu-sticker-confirm-dialog,
+.threeo-sticker-scenes-dialog,
+.threeo-sticker-share-dialog {
+  --gs-dialog-paper: rgba(38, 33, 44, 0.985);
+  --gs-dialog-paper-raised: rgba(47, 41, 54, 0.96);
+  --gs-dialog-paper-soft: rgba(29, 25, 34, 0.86);
+  --gs-dialog-ink: rgba(244, 239, 247, 0.96);
+  --gs-dialog-muted: rgba(224, 214, 230, 0.64);
+  --gs-dialog-border: rgba(224, 207, 235, 0.17);
+  --gs-dialog-border-strong: rgba(219, 185, 241, 0.34);
+  --gs-dialog-marker: rgba(168, 112, 202, 0.42);
+  --gs-dialog-marker-edge: rgba(113, 68, 139, 0.54);
+}
+
+.ginzzzu-sticker-choice-dialog .window-content,
+.ginzzzu-sticker-choice-dialog .dialog-content,
+.ginzzzu-sticker-delete-dialog .window-content,
+.ginzzzu-sticker-delete-dialog .dialog-content,
+.ginzzzu-sticker-confirm-dialog .window-content,
+.ginzzzu-sticker-confirm-dialog .dialog-content,
+.threeo-sticker-scenes-dialog .window-content,
+.threeo-sticker-scenes-dialog .dialog-content,
+.threeo-sticker-share-dialog .window-content,
+.threeo-sticker-share-dialog .dialog-content {
+  position: relative;
+  color: var(--gs-dialog-ink);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.035), transparent 38%),
+    linear-gradient(12deg, transparent 0 72%, rgba(255, 255, 255, 0.018) 72% 100%),
+    var(--gs-dialog-paper);
+}
+
+.ginzzzu-sticker-choice-dialog .window-content,
+.ginzzzu-sticker-delete-dialog .window-content,
+.ginzzzu-sticker-confirm-dialog .window-content,
+.threeo-sticker-scenes-dialog .window-content,
+.threeo-sticker-share-dialog .window-content {
+  padding: 0;
+  overflow: hidden;
+}
+
+.ginzzzu-sticker-choice-dialog .window-content::after,
+.ginzzzu-sticker-delete-dialog .window-content::after,
+.ginzzzu-sticker-confirm-dialog .window-content::after,
+.threeo-sticker-scenes-dialog .window-content::after,
+.threeo-sticker-share-dialog .window-content::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    transparent 0 47%,
+    rgba(12, 9, 15, 0.38) 48% 52%,
+    rgba(76, 65, 85, 0.96) 53% 100%
+  );
+  filter: drop-shadow(-1px -1px 1px rgba(0, 0, 0, 0.24));
+}
+
+.ginzzzu-sticker-choice-dialog .dialog-buttons,
+.ginzzzu-sticker-choice-dialog footer,
+.ginzzzu-sticker-delete-dialog .dialog-buttons,
+.ginzzzu-sticker-delete-dialog footer,
+.ginzzzu-sticker-confirm-dialog .dialog-buttons,
+.ginzzzu-sticker-confirm-dialog footer,
+.threeo-sticker-scenes-dialog .dialog-buttons,
+.threeo-sticker-scenes-dialog footer,
+.threeo-sticker-share-dialog .dialog-buttons,
+.threeo-sticker-share-dialog footer {
+  gap: 7px;
+  padding: 8px 14px 14px;
+  background: rgba(19, 15, 23, 0.14);
+  border-top: 1px solid rgba(232, 219, 240, 0.1);
+}
+
+.ginzzzu-sticker-choice-dialog .dialog-buttons button,
+.ginzzzu-sticker-choice-dialog footer button,
+.ginzzzu-sticker-delete-dialog .dialog-buttons button,
+.ginzzzu-sticker-delete-dialog footer button,
+.ginzzzu-sticker-confirm-dialog .dialog-buttons button,
+.ginzzzu-sticker-confirm-dialog footer button,
+.threeo-sticker-scenes-dialog .dialog-buttons button,
+.threeo-sticker-scenes-dialog footer button,
+.threeo-sticker-share-dialog .dialog-buttons button,
+.threeo-sticker-share-dialog footer button {
+  margin: 0;
+  color: var(--gs-dialog-ink);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--gs-dialog-border);
+  border-radius: 3px;
+  box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.16);
+}
+
+.ginzzzu-sticker-choice-dialog .dialog-buttons button:hover,
+.ginzzzu-sticker-choice-dialog footer button:hover,
+.ginzzzu-sticker-delete-dialog .dialog-buttons button:hover,
+.ginzzzu-sticker-delete-dialog footer button:hover,
+.ginzzzu-sticker-confirm-dialog .dialog-buttons button:hover,
+.ginzzzu-sticker-confirm-dialog footer button:hover,
+.threeo-sticker-scenes-dialog .dialog-buttons button:hover,
+.threeo-sticker-scenes-dialog footer button:hover,
+.threeo-sticker-share-dialog .dialog-buttons button:hover,
+.threeo-sticker-share-dialog footer button:hover {
+  color: #fff;
+  background: rgba(176, 120, 211, 0.16);
+  border-color: rgba(219, 185, 241, 0.38);
+  transform: translateY(-1px);
+}
+
+.ginzzzu-sticker-choice-dialog .dialog-buttons button:focus-visible,
+.ginzzzu-sticker-choice-dialog footer button:focus-visible,
+.ginzzzu-sticker-delete-dialog .dialog-buttons button:focus-visible,
+.ginzzzu-sticker-delete-dialog footer button:focus-visible,
+.ginzzzu-sticker-confirm-dialog .dialog-buttons button:focus-visible,
+.ginzzzu-sticker-confirm-dialog footer button:focus-visible,
+.threeo-sticker-scenes-dialog .dialog-buttons button:focus-visible,
+.threeo-sticker-scenes-dialog footer button:focus-visible,
+.threeo-sticker-share-dialog .dialog-buttons button:focus-visible,
+.threeo-sticker-share-dialog footer button:focus-visible {
+  outline: none;
+  border-color: rgba(219, 185, 241, 0.52);
+  box-shadow: 0 0 0 2px rgba(156, 100, 191, 0.18);
+}
+
+
+/* Подтверждение удаления стикера */
+.ginzzzu-sticker-delete-dialog,
+.ginzzzu-sticker-confirm-dialog {
+  width: min(400px, calc(100vw - 24px)) !important;
+  max-width: min(400px, calc(100vw - 24px)) !important;
+  min-width: 0 !important;
+}
+
+.ginzzzu-sticker-delete-dialog {
+  --gs-confirm-ink: rgba(91, 40, 43, 0.94);
+  --gs-confirm-paper: rgba(224, 174, 177, 0.98);
+  --gs-confirm-border: rgba(114, 55, 59, 0.24);
+  --gs-confirm-fold-shadow: rgba(77, 33, 36, 0.16);
+  --gs-confirm-fold-paper: rgba(255, 240, 241, 0.78);
+  --gs-confirm-hover-paper: rgba(235, 183, 187, 1);
+  --gs-confirm-hover-border: rgba(137, 62, 68, 0.46);
+}
+
+.ginzzzu-sticker-confirm-dialog {
+  --gs-confirm-ink: rgba(67, 43, 82, 0.98);
+  --gs-confirm-paper: rgba(202, 173, 220, 0.98);
+  --gs-confirm-border: rgba(106, 73, 126, 0.28);
+  --gs-confirm-fold-shadow: rgba(66, 43, 79, 0.16);
+  --gs-confirm-fold-paper: rgba(251, 242, 255, 0.8);
+  --gs-confirm-hover-paper: rgba(214, 184, 233, 1);
+  --gs-confirm-hover-border: rgba(119, 79, 143, 0.48);
+}
+
+.ginzzzu-sticker-delete-dialog__body {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: center;
+  gap: 11px;
+  padding: 12px 14px;
+}
+
+.ginzzzu-sticker-delete-dialog__symbol {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--gs-confirm-ink);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.28), transparent 42%),
+    var(--gs-confirm-paper);
+  border: 1px solid var(--gs-confirm-border);
+  border-radius: 4px;
+  box-shadow: 0 7px 14px rgba(0, 0, 0, 0.2);
+  font-size: 17px;
+}
+
+.ginzzzu-sticker-delete-dialog__symbol::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 10px;
+  height: 10px;
+  background: linear-gradient(
+    135deg,
+    transparent 0 47%,
+    var(--gs-confirm-fold-shadow) 48% 51%,
+    var(--gs-confirm-fold-paper) 52% 100%
+  );
+}
+
+.ginzzzu-sticker-delete-dialog__copy {
+  min-width: 0;
+  color: var(--gs-dialog-ink, rgba(244, 239, 247, 0.96));
+}
+
+.ginzzzu-sticker-delete-dialog__copy p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.ginzzzu-sticker-delete-dialog__copy p + p {
+  margin-top: 4px;
+}
+
+.ginzzzu-sticker-delete-dialog__copy strong {
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+
+.ginzzzu-sticker-delete-dialog__copy .hint {
+  color: var(--gs-dialog-muted, rgba(224, 214, 230, 0.64));
+  font-size: 11px;
+}
+
+.ginzzzu-sticker-delete-dialog .dialog-buttons,
+.ginzzzu-sticker-delete-dialog footer,
+.ginzzzu-sticker-confirm-dialog .dialog-buttons,
+.ginzzzu-sticker-confirm-dialog footer {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  padding: 8px 10px 10px;
+}
+
+.ginzzzu-sticker-delete-dialog .dialog-buttons button,
+.ginzzzu-sticker-delete-dialog footer button,
+.ginzzzu-sticker-confirm-dialog .dialog-buttons button,
+.ginzzzu-sticker-confirm-dialog footer button {
+  min-height: 36px;
+  padding: 6px 10px;
+  font-weight: 600;
+}
+
+.ginzzzu-sticker-delete-dialog button[data-action="yes"],
+.ginzzzu-sticker-delete-dialog button[data-action="delete"],
+.ginzzzu-sticker-delete-dialog button[data-button="delete"],
+.ginzzzu-sticker-confirm-dialog button[data-action="yes"],
+.ginzzzu-sticker-confirm-dialog button[data-action="confirm"],
+.ginzzzu-sticker-confirm-dialog button[data-button="confirm"] {
+  position: relative;
+  overflow: hidden;
+  color: var(--gs-confirm-ink);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.24), transparent 28%),
+    var(--gs-confirm-paper);
+  border-color: var(--gs-confirm-border);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.18);
+}
+
+.ginzzzu-sticker-delete-dialog button[data-action="yes"] i,
+.ginzzzu-sticker-delete-dialog button[data-action="delete"] i,
+.ginzzzu-sticker-delete-dialog button[data-button="delete"] i,
+.ginzzzu-sticker-confirm-dialog button[data-action="yes"] i,
+.ginzzzu-sticker-confirm-dialog button[data-action="confirm"] i,
+.ginzzzu-sticker-confirm-dialog button[data-button="confirm"] i {
+  color: var(--gs-confirm-ink);
+  opacity: 1;
+}
+
+.ginzzzu-sticker-delete-dialog button[data-action="yes"]::after,
+.ginzzzu-sticker-delete-dialog button[data-action="delete"]::after,
+.ginzzzu-sticker-delete-dialog button[data-button="delete"]::after,
+.ginzzzu-sticker-confirm-dialog button[data-action="yes"]::after,
+.ginzzzu-sticker-confirm-dialog button[data-action="confirm"]::after,
+.ginzzzu-sticker-confirm-dialog button[data-button="confirm"]::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 9px;
+  height: 9px;
+  background: linear-gradient(
+    135deg,
+    transparent 0 47%,
+    var(--gs-confirm-fold-shadow) 48% 51%,
+    var(--gs-confirm-fold-paper) 52% 100%
+  );
+}
+
+.ginzzzu-sticker-delete-dialog button[data-action="yes"]:hover,
+.ginzzzu-sticker-delete-dialog button[data-action="delete"]:hover,
+.ginzzzu-sticker-delete-dialog button[data-button="delete"]:hover,
+.ginzzzu-sticker-confirm-dialog button[data-action="yes"]:hover,
+.ginzzzu-sticker-confirm-dialog button[data-action="confirm"]:hover,
+.ginzzzu-sticker-confirm-dialog button[data-button="confirm"]:hover {
+  color: var(--gs-confirm-ink);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.3), transparent 28%),
+    var(--gs-confirm-hover-paper);
+  border-color: var(--gs-confirm-hover-border);
+}
+
+@media (max-width: 460px) {
+  .ginzzzu-sticker-delete-dialog__body {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .ginzzzu-sticker-delete-dialog .dialog-buttons,
+  .ginzzzu-sticker-delete-dialog footer,
+  .ginzzzu-sticker-confirm-dialog .dialog-buttons,
+  .ginzzzu-sticker-confirm-dialog footer {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Чек-лист */
+.threeo-sticker-checklist-dialog {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  color: rgba(244, 239, 247, 0.96);
+  background: rgba(38, 33, 44, 0.985);
+}
+
+.threeo-sticker-checklist-dialog p {
+  margin: 0;
+  color: rgba(224, 214, 230, 0.68);
+}
+
+.threeo-sticker-checklist-dialog textarea {
+  width: 100%;
+  min-height: 150px;
+  resize: vertical;
+  color: rgba(244, 239, 247, 0.96);
+  background: rgba(24, 20, 28, 0.82);
+  border: 1px solid rgba(224, 207, 235, 0.17);
+  border-radius: 3px;
+  box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.26);
+}
+
+.threeo-sticker-checklist-dialog textarea:focus {
+  outline: none;
+  border-color: rgba(205, 163, 232, 0.58);
+  box-shadow: 0 0 0 2px rgba(156, 100, 191, 0.18);
+}
+
+/* Назначение сцен */
+.threeo-sticker-scenes {
+  display: grid;
+  gap: 8px;
+  min-width: min(500px, 72vw);
+  padding: 14px;
+  color: var(--gs-dialog-ink);
+}
+
+.threeo-sticker-scenes__hint,
+.threeo-sticker-share__hint,
+.threeo-sticker-share__note {
+  margin: 0 0 3px;
+  color: var(--gs-dialog-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.threeo-sticker-scenes__mode,
+.threeo-sticker-scenes__scene,
+.threeo-sticker-share__mode,
+.threeo-sticker-share__user {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.threeo-sticker-scenes__mode,
+.threeo-sticker-share__mode {
+  min-height: 35px;
+  padding: 6px 9px;
+  background: var(--gs-dialog-paper-raised);
+  border: 1px solid var(--gs-dialog-border);
+  border-radius: 3px;
+  box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.14);
+}
+
+.threeo-sticker-scenes__mode:hover,
+.threeo-sticker-scenes__scene:hover,
+.threeo-sticker-share__mode:hover,
+.threeo-sticker-share__user:hover {
+  background: rgba(176, 120, 211, 0.12);
+  border-color: rgba(219, 185, 241, 0.24);
+}
+
+.threeo-sticker-scenes__mode > span,
+.threeo-sticker-share__mode > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+}
+
+.threeo-sticker-scenes__mode i,
+.threeo-sticker-share__mode i {
+  width: 15px;
+  color: rgba(211, 176, 232, 0.86);
+  text-align: center;
+}
+
+.threeo-sticker-scenes input[type="radio"],
+.threeo-sticker-scenes input[type="checkbox"],
+.threeo-sticker-share input[type="radio"],
+.threeo-sticker-share input[type="checkbox"] {
+  flex: 0 0 auto;
+  margin: 0;
+  accent-color: #9d68bb;
+}
+
+.threeo-sticker-scenes__list,
+.threeo-sticker-share__list {
+  display: grid;
+  gap: 4px;
+  padding: 6px;
+  overflow-y: auto;
+  background: rgba(18, 15, 21, 0.52);
+  border: 1px solid var(--gs-dialog-border);
+  border-radius: 3px;
+  scrollbar-width: thin;
+}
+
+.threeo-sticker-scenes__list {
+  max-height: min(390px, 48vh);
+  margin-top: 2px;
+}
+
+.threeo-sticker-scenes__search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 5px 9px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid var(--gs-dialog-border);
+  border-radius: 3px;
+}
+
+.threeo-sticker-scenes__search i {
+  flex: 0 0 auto;
+  color: rgba(211, 176, 232, 0.86);
+}
+
+.threeo-sticker-scenes__search input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 24px;
+  margin: 0;
+  padding: 0 2px;
+  color: var(--gs-dialog-ink);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.threeo-sticker-scenes__search input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.threeo-sticker-scenes__folder {
+  display: grid;
+  gap: 3px;
+}
+
+.threeo-sticker-scenes__folder + .threeo-sticker-scenes__folder {
+  margin-top: 4px;
+  padding-top: 5px;
+  border-top: 1px solid rgba(224, 207, 235, 0.08);
+}
+
+.threeo-sticker-scenes__folder-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 4px 7px 3px calc(7px + var(--threeo-scene-folder-indent, 0px));
+  color: rgba(232, 215, 242, 0.74);
+  font-size: 11px;
+}
+
+.threeo-sticker-scenes__folder-title i {
+  flex: 0 0 14px;
+  color: rgba(201, 161, 225, 0.82);
+  text-align: center;
+}
+
+.threeo-sticker-scenes__folder-title span {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.threeo-sticker-scenes__folder-scenes {
+  display: grid;
+  gap: 3px;
+  margin-left: var(--threeo-scene-folder-indent, 0px);
+}
+
+.threeo-sticker-scenes__folder[hidden],
+.threeo-sticker-scenes__scene[hidden],
+.threeo-sticker-scenes__empty[hidden] {
+  display: none !important;
+}
+
+.threeo-sticker-share__list {
+  max-height: min(330px, 42vh);
+}
+
+.threeo-sticker-scenes__scene,
+.threeo-sticker-share__user {
+  min-height: 32px;
+  padding: 5px 7px;
+  background: rgba(255, 255, 255, 0.022);
+  border: 1px solid transparent;
+  border-radius: 3px;
+  font-size: 12px;
+}
+
+.threeo-sticker-scenes__scene > span:not(.threeo-sticker-scenes__current),
+.threeo-sticker-share__user > span:not(.threeo-sticker-share__status) {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.threeo-sticker-scenes__current,
+.threeo-sticker-share__status {
+  flex: 0 0 auto;
+  padding: 2px 6px;
+  color: rgba(236, 219, 247, 0.8);
+  background: rgba(142, 91, 174, 0.2);
+  border: 1px solid rgba(215, 178, 238, 0.16);
+  border-radius: 3px;
+  font-size: 9.5px;
+}
+
+.threeo-sticker-share__status.is-online {
+  color: rgba(199, 239, 207, 0.9);
+  background: rgba(51, 122, 68, 0.2);
+  border-color: rgba(113, 199, 133, 0.2);
+}
+
+.threeo-sticker-scenes__empty,
+.threeo-sticker-share__empty {
+  padding: 18px 10px;
+  color: rgba(224, 214, 230, 0.5);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Показ игрокам */
+.threeo-sticker-share {
+  display: grid;
+  gap: 8px;
+  min-width: min(500px, 76vw);
+  padding: 14px;
+  color: var(--gs-dialog-ink);
+}
+
+.threeo-sticker-share__note {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 3px;
+  padding: 7px 9px;
+  background: var(--gs-dialog-paper-raised);
+  border: 1px solid var(--gs-dialog-border);
+  border-radius: 3px;
+}
+
+
+.threeo-sticker-share__content-settings {
+  display: grid;
+  gap: 7px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(232, 219, 240, 0.1);
+}
+
+.threeo-sticker-share__content-settings h3,
+.threeo-sticker-share__section-title {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.96);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.threeo-sticker-share__content-modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.threeo-sticker-share__content-mode {
+  display: block;
+  margin: 0;
+  cursor: pointer;
+}
+
+.threeo-sticker-share__content-mode input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.threeo-sticker-share__content-mode span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 7px 10px;
+  color: rgba(255, 255, 255, 0.92);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.1), transparent 48%),
+    rgba(91, 80, 101, 0.82);
+  border: 1px solid rgba(232, 219, 240, 0.3);
+  border-radius: 3px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    1px 2px 4px rgba(0, 0, 0, 0.18);
+  text-align: center;
+}
+
+.threeo-sticker-share__content-mode:hover span {
+  color: #fff;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.13), transparent 48%),
+    rgba(111, 93, 123, 0.88);
+  border-color: rgba(232, 208, 246, 0.48);
+}
+
+.threeo-sticker-share__content-mode input:checked + span {
+  color: #fff;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.14), transparent 48%),
+    rgba(128, 95, 148, 0.82);
+  border-color: rgba(230, 199, 248, 0.64);
+  box-shadow:
+    inset 0 -3px 0 rgba(105, 61, 132, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    1px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.threeo-sticker-share__content-mode i {
+  color: rgba(245, 224, 255, 0.96);
+}
+
+.threeo-sticker-share__content-hint {
+  margin: 0;
+  color: var(--gs-dialog-muted);
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.threeo-sticker-share__section-title {
+  margin-top: 2px;
+}
+
+/* Выбор шаблона и автораскладки */
+.ginzzzu-sticker-choice-dialog__intro {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  margin: 10px 14px 0;
+  padding: 4px 2px 2px;
+  color: var(--gs-dialog-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.ginzzzu-sticker-choice-dialog__intro > i {
+  margin-top: 0;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 16px;
+}
+
+.ginzzzu-sticker-choice-dialog__intro p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.96);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.ginzzzu-sticker-choice-dialog .dialog-buttons,
+.ginzzzu-sticker-choice-dialog footer {
+  display: grid !important;
+  grid-auto-flow: row;
+  align-items: stretch;
+}
+
+.ginzzzu-sticker-template-dialog .dialog-buttons,
+.ginzzzu-sticker-template-dialog footer,
+.ginzzzu-sticker-layout-dialog .dialog-buttons,
+.ginzzzu-sticker-layout-dialog footer {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ginzzzu-sticker-choice-dialog .dialog-buttons button,
+.ginzzzu-sticker-choice-dialog footer button {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: center;
+  min-width: 0;
+  min-height: 54px;
+  padding: 9px 12px;
+  overflow: hidden;
+  text-align: left;
+  white-space: normal;
+}
+
+.ginzzzu-sticker-choice-dialog .dialog-buttons button i,
+.ginzzzu-sticker-choice-dialog footer button i {
+  width: 24px;
+  color: rgba(211, 176, 232, 0.92);
+  font-size: 15px;
+  text-align: center;
+}
+
+
+
+.ginzzzu-sticker-template-dialog .dialog-buttons button:not([data-action="cancel"]),
+.ginzzzu-sticker-template-dialog footer button:not([data-action="cancel"]),
+.ginzzzu-sticker-layout-dialog .dialog-buttons button:not([data-action="cancel"]),
+.ginzzzu-sticker-layout-dialog footer button:not([data-action="cancel"]) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: rgba(41, 35, 29, 0.96);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.06) 22%, transparent 22%),
+    var(--gs-template-paper, rgba(225, 218, 190, 0.98));
+  border: 1px solid rgba(90, 71, 50, 0.16);
+  border-radius: 4px;
+  box-shadow:
+    0 8px 14px rgba(0, 0, 0, 0.18),
+    0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.ginzzzu-sticker-template-dialog .dialog-buttons button:not([data-action="cancel"])::before,
+.ginzzzu-sticker-template-dialog footer button:not([data-action="cancel"])::before,
+.ginzzzu-sticker-layout-dialog .dialog-buttons button:not([data-action="cancel"])::before,
+.ginzzzu-sticker-layout-dialog footer button:not([data-action="cancel"])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.14), transparent 42%);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.ginzzzu-sticker-template-dialog .dialog-buttons button:not([data-action="cancel"])::after,
+.ginzzzu-sticker-template-dialog footer button:not([data-action="cancel"])::after,
+.ginzzzu-sticker-layout-dialog .dialog-buttons button:not([data-action="cancel"])::after,
+.ginzzzu-sticker-layout-dialog footer button:not([data-action="cancel"])::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 14px;
+  height: 14px;
+  background: linear-gradient(135deg,
+    transparent 0 47%,
+    rgba(0, 0, 0, 0.12) 48% 51%,
+    rgba(255, 255, 255, 0.66) 52% 100%);
+  pointer-events: none;
+}
+
+.ginzzzu-sticker-template-dialog .dialog-buttons button:not([data-action="cancel"]):hover,
+.ginzzzu-sticker-template-dialog footer button:not([data-action="cancel"]):hover,
+.ginzzzu-sticker-layout-dialog .dialog-buttons button:not([data-action="cancel"]):hover,
+.ginzzzu-sticker-layout-dialog footer button:not([data-action="cancel"]):hover {
+  color: rgba(26, 22, 18, 0.98);
+  border-color: rgba(115, 87, 57, 0.3);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.08) 22%, transparent 22%),
+    var(--gs-template-paper, rgba(225, 218, 190, 1));
+  transform: translateY(-2px);
+  box-shadow:
+    0 10px 18px rgba(0, 0, 0, 0.2),
+    0 2px 3px rgba(0, 0, 0, 0.1);
+}
+
+.ginzzzu-sticker-template-dialog .dialog-buttons button:not([data-action="cancel"]):focus-visible,
+.ginzzzu-sticker-template-dialog footer button:not([data-action="cancel"]):focus-visible,
+.ginzzzu-sticker-layout-dialog .dialog-buttons button:not([data-action="cancel"]):focus-visible,
+.ginzzzu-sticker-layout-dialog footer button:not([data-action="cancel"]):focus-visible {
+  border-color: rgba(144, 111, 171, 0.5);
+  box-shadow:
+    0 0 0 2px rgba(214, 183, 236, 0.2),
+    0 10px 18px rgba(0, 0, 0, 0.18);
+}
+
+.ginzzzu-sticker-template-dialog .dialog-buttons button:not([data-action="cancel"]) i,
+.ginzzzu-sticker-template-dialog footer button:not([data-action="cancel"]) i,
+.ginzzzu-sticker-layout-dialog .dialog-buttons button:not([data-action="cancel"]) i,
+.ginzzzu-sticker-layout-dialog footer button:not([data-action="cancel"]) i {
+  color: currentColor;
+  opacity: 0.72;
+}
+
+.ginzzzu-sticker-template-dialog .dialog-buttons button:nth-child(1),
+.ginzzzu-sticker-template-dialog footer button:nth-child(1) { --gs-template-paper: rgba(208, 213, 224, 0.98); }
+.ginzzzu-sticker-template-dialog .dialog-buttons button:nth-child(2),
+.ginzzzu-sticker-template-dialog footer button:nth-child(2) { --gs-template-paper: rgba(226, 214, 189, 0.98); }
+.ginzzzu-sticker-template-dialog .dialog-buttons button:nth-child(3),
+.ginzzzu-sticker-template-dialog footer button:nth-child(3) { --gs-template-paper: rgba(218, 207, 230, 0.98); }
+.ginzzzu-sticker-template-dialog .dialog-buttons button:nth-child(4),
+.ginzzzu-sticker-template-dialog footer button:nth-child(4) { --gs-template-paper: rgba(212, 220, 233, 0.98); }
+.ginzzzu-sticker-template-dialog .dialog-buttons button:nth-child(5),
+.ginzzzu-sticker-template-dialog footer button:nth-child(5) { --gs-template-paper: rgba(214, 227, 204, 0.98); }
+.ginzzzu-sticker-template-dialog .dialog-buttons button:nth-child(6),
+.ginzzzu-sticker-template-dialog footer button:nth-child(6) { --gs-template-paper: rgba(226, 216, 197, 0.98); }
+.ginzzzu-sticker-template-dialog .dialog-buttons button:nth-child(7),
+.ginzzzu-sticker-template-dialog footer button:nth-child(7) { --gs-template-paper: rgba(219, 211, 224, 0.98); }
+.ginzzzu-sticker-template-dialog .dialog-buttons button:nth-child(8),
+.ginzzzu-sticker-template-dialog footer button:nth-child(8) { --gs-template-paper: rgba(223, 214, 228, 0.98); }
+.ginzzzu-sticker-template-dialog .dialog-buttons button:nth-child(9),
+.ginzzzu-sticker-template-dialog footer button:nth-child(9) { --gs-template-paper: rgba(212, 222, 202, 0.98); }
+
+.ginzzzu-sticker-layout-dialog .dialog-buttons button:nth-child(1),
+.ginzzzu-sticker-layout-dialog footer button:nth-child(1) { --gs-template-paper: rgba(214, 206, 228, 0.98); }
+.ginzzzu-sticker-layout-dialog .dialog-buttons button:nth-child(2),
+.ginzzzu-sticker-layout-dialog footer button:nth-child(2) { --gs-template-paper: rgba(219, 212, 196, 0.98); }
+.ginzzzu-sticker-layout-dialog .dialog-buttons button:nth-child(3),
+.ginzzzu-sticker-layout-dialog footer button:nth-child(3) { --gs-template-paper: rgba(208, 216, 230, 0.98); }
+.ginzzzu-sticker-layout-dialog .dialog-buttons button:nth-child(4),
+.ginzzzu-sticker-layout-dialog footer button:nth-child(4) { --gs-template-paper: rgba(220, 210, 224, 0.98); }
+.ginzzzu-sticker-layout-dialog .dialog-buttons button:nth-child(5),
+.ginzzzu-sticker-layout-dialog footer button:nth-child(5) { --gs-template-paper: rgba(226, 217, 196, 0.98); }
+
+.ginzzzu-sticker-choice-dialog .dialog-buttons button[data-action="cancel"],
+.ginzzzu-sticker-choice-dialog footer button[data-action="cancel"] {
+  grid-column: 1 / -1;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  min-height: 38px;
+  color: var(--gs-dialog-muted);
+  background: rgba(25, 21, 29, 0.72);
+  text-align: center;
+}
+
+.ginzzzu-sticker-template-dialog,
+.ginzzzu-sticker-layout-dialog,
+.application.ginzzzu-sticker-choice-dialog,
+dialog.application.ginzzzu-sticker-choice-dialog,
+.ginzzzu-sticker-choice-dialog.window-app {
+  width: min(780px, calc(100vw - 32px)) !important;
+  max-width: min(780px, calc(100vw - 32px)) !important;
+  min-width: 0 !important;
+}
+
+.ginzzzu-sticker-layout-dialog .window-content,
+.ginzzzu-sticker-template-dialog .window-content,
+.application.ginzzzu-sticker-choice-dialog .window-content,
+dialog.application.ginzzzu-sticker-choice-dialog .window-content,
+.ginzzzu-sticker-choice-dialog.window-app .window-content {
+  width: auto !important;
+  min-width: 0 !important;
+}
+
+@media (max-width: 860px) {
+  .ginzzzu-sticker-template-dialog .dialog-buttons,
+  .ginzzzu-sticker-template-dialog footer,
+  .ginzzzu-sticker-layout-dialog .dialog-buttons,
+  .ginzzzu-sticker-layout-dialog footer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .threeo-sticker-scenes,
+  .threeo-sticker-share {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .threeo-sticker-share__content-modes {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .ginzzzu-sticker-template-dialog .dialog-buttons,
+  .ginzzzu-sticker-template-dialog footer,
+  .ginzzzu-sticker-layout-dialog .dialog-buttons,
+  .ginzzzu-sticker-layout-dialog footer {
+    grid-template-columns: 1fr;
+  }
+
+  .ginzzzu-sticker-choice-dialog .dialog-buttons button,
+  .ginzzzu-sticker-choice-dialog footer button {
+    min-height: 46px;
+  }
+}
