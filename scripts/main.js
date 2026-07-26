@@ -1189,7 +1189,7 @@ Hooks.on("getSceneControlButtons", registerStickerSceneControls);
 Hooks.on("renderSceneControls", bindPlayerStickerPrimaryControl);
 
 Hooks.once("ready", async () => {
-  console.info("Ginzzzu's Stickers | build 1.0.1");
+  console.info("Ginzzzu's Stickers | build 1.0.2");
   registerShareSocket();
 
   if (!isGM()) {
