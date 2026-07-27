@@ -1,4 +1,6 @@
 # Ginzzzu’s Stickers
+[![Downloads](https://img.shields.io/github/downloads/Ginzzzu/ginzzzu-stickers/total)](https://github.com/Ginzzzu/ginzzzu-stickers/releases)
+![Downloads Latest](https://img.shields.io/github/downloads/Ginzzzu/ginzzzu-stickers/latest/total)
 
 [Русская версия](README.ru.md)
 
