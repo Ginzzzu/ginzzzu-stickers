@@ -8,6 +8,14 @@
 
 Use stickers to prepare sessions, keep NPC notes, track clues and tasks, organize locations and encounters, attach information to scenes or tokens, and reveal either the entire sticker or only selected parts to players.
 
+<p align="center">
+  <img
+    src=".github/assets/ginzzzu-stickers-preview.jpg"
+    alt="Ginzzzu’s Stickers"
+    width="900"
+  >
+</p>
+
 ## Highlights
 
 ### Create and organize stickers
