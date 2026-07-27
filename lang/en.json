@@ -114,7 +114,30 @@
         "STOP_SHARE_YES": "Remove from players",
         "CLEAR_TOKENS_TITLE": "Remove token bindings",
         "CLEAR_TOKENS_CONTENT": "<p>Remove all token bindings from sticker <strong>{name}</strong>?</p><p class=\"hint\">Token-based visibility conditions and connector lines will stop working.</p>",
-        "CLEAR_TOKENS_YES": "Remove bindings"
+        "CLEAR_TOKENS_YES": "Remove bindings",
+        "TEMPLATE_SAVE_TITLE": "Save Template",
+        "TEMPLATE_NAME_LABEL": "Template name",
+        "TEMPLATE_NAME_HINT": "The new template will appear in the sticker creation menu. If a custom template with the same name already exists, it can be replaced.",
+        "TEMPLATE_SAVE": "Save Template",
+        "TEMPLATE_OVERWRITE_TITLE": "Replace Template",
+        "TEMPLATE_OVERWRITE_CONTENT": "<p>The custom template <strong>{name}</strong> already exists.</p><p class=\"hint\">Replace its content and appearance with the current sticker? Its position and visibility will be preserved.</p>",
+        "TEMPLATE_OVERWRITE_YES": "Replace Template",
+        "TEMPLATE_OVERWRITE_SIMPLE": "Replace the custom template “{name}”?",
+        "TEMPLATE_MANAGER_TITLE": "Manage Templates",
+        "TEMPLATE_MANAGER_CONTENT": "Drag templates to change their order. You can also hide a template from the creation menu, rename it, or delete a custom template.",
+        "TEMPLATE_MANAGER_DRAG": "Drag template",
+        "TEMPLATE_MANAGER_NAME": "Name",
+        "TEMPLATE_MANAGER_VISIBLE": "Show",
+        "TEMPLATE_MANAGER_BUILTIN": "Built-in template",
+        "TEMPLATE_MANAGER_CUSTOM": "Custom template",
+        "TEMPLATE_MANAGER_DELETE": "Delete template",
+        "TEMPLATE_MANAGER_DELETE_TITLE": "Delete Template",
+        "TEMPLATE_MANAGER_DELETE_CONTENT": "<p>Delete custom template <strong>{name}</strong>?</p><p class=\"hint\">Stickers already created from it will not be changed.</p>",
+        "TEMPLATE_MANAGER_DELETE_YES": "Delete",
+        "TEMPLATE_MANAGER_DELETE_SIMPLE": "Delete custom template “{name}”?",
+        "TEMPLATE_MANAGER_HINT": "Create new templates from a finished sticker using “Save as Template”. Every sticker created from a template starts as a screen sticker and can be anchored to the map later if needed.",
+        "TEMPLATE_MANAGER_SAVE": "Save",
+        "TEMPLATE_MANAGER_CANCEL": "Cancel"
       },
       "COLORS": {
         "PARCHMENT": "Parchment",
@@ -154,7 +177,8 @@
         "SHARE_CONTENT_FULL": "Player content: full sticker",
         "SHARE_CONTENT_PARTIAL": "Player content: selected parts",
         "CLEAR_TOKENS": "Remove All Bindings",
-        "LABELS_CLEAR": "Clear labels"
+        "LABELS_CLEAR": "Clear labels",
+        "SAVE_AS_TEMPLATE": "Save as Template"
       },
       "CONTROLS": {
         "GROUP": "GM Stickers",
@@ -165,7 +189,8 @@
         "OPEN_JOURNAL": "Open Sticker Journal",
         "AUTO_LAYOUT": "Automatically Arrange Stickers",
         "CATALOG": "Open Sticker List",
-        "TOKEN_CONNECTORS": "Show token connection lines"
+        "TOKEN_CONNECTORS": "Show token connection lines",
+        "TEMPLATES": "Manage Templates"
       },
       "TOOLTIPS": {
         "LOCK": "Lock Position",
@@ -236,7 +261,10 @@
         "PLAYER_TRIGGER_NEEDS_RECIPIENTS": "This mode needs players who are allowed to receive the sticker.",
         "CANVAS_PLACE_PROMPT": "Click the map to anchor the sticker. Hold Alt to bypass grid snapping; press Esc to cancel.",
         "CANVAS_PLACED": "Sticker anchored to the map.",
-        "RETURNED_TO_SCREEN": "Sticker returned to the screen."
+        "RETURNED_TO_SCREEN": "Sticker returned to the screen.",
+        "TEMPLATE_CREATED": "Template “{name}” created.",
+        "TEMPLATE_UPDATED": "Template “{name}” updated.",
+        "TEMPLATE_MANAGER_SAVED": "Template order and settings saved."
       },
       "ERRORS": {
         "GM_ONLY_JOURNAL": "Only a GM can create the sticker journal.",
@@ -264,7 +292,13 @@
         "TOKEN_NAVIGATE_FAILED": "Could not go to the linked token.",
         "JOURNAL_NOT_FOUND": "The selected journal could not be found.",
         "CANVAS_SCENE_REQUIRED": "Open the Scene where the sticker should be placed first.",
-        "JOURNAL_TRANSFER_ID_COLLISION": "The selected journal already contains a page with the same internal ID. The transfer was cancelled to avoid damaging data."
+        "JOURNAL_TRANSFER_ID_COLLISION": "The selected journal already contains a page with the same internal ID. The transfer was cancelled to avoid damaging data.",
+        "TEMPLATE_NAME_REQUIRED": "Enter a template name.",
+        "TEMPLATE_BUILTIN_OVERWRITE": "A built-in template cannot be overwritten as a custom template.",
+        "TEMPLATE_BUILTIN_NAME": "The name “{name}” is already used by a built-in template. Choose another name.",
+        "TEMPLATE_NAME_DUPLICATE": "The template name “{name}” is used more than once.",
+        "TEMPLATE_LIST_EMPTY": "You cannot delete every template.",
+        "TEMPLATE_MANAGER_FAILED": "Could not save template settings."
       },
       "LOG": {
         "JOURNAL_CREATED": "ThreeO | Sticker service journal created",
@@ -315,7 +349,8 @@
         "TOKEN_VISIBILITY_REFRESH_FAILED": "Could not refresh token-dependent stickers",
         "TOKEN_MAINTENANCE_FAILED": "Could not maintain token bindings",
         "SAVE_CANVAS_POSITION_FAILED": "ThreeO | Failed to save map sticker position",
-        "TOKEN_CONNECTORS_FAILED": "Failed to change token connection line visibility."
+        "TOKEN_CONNECTORS_FAILED": "Failed to change token connection line visibility.",
+        "TEMPLATE_MANAGER_FAILED": "Ginzzzu's Stickers | Failed to update templates"
       },
       "FONT_SIZES": {
         "SMALL": "Small",
@@ -517,7 +552,8 @@
           "SCENE": "Scenes",
           "SESSION": "Sessions",
           "COMBAT": "Combat",
-          "LOCATION": "Locations"
+          "LOCATION": "Locations",
+          "TEMPLATES": "Templates"
         },
         "ROOT_CONTENT": "<p>Service section for Ginzzzu’s Stickers. It contains sticker pages that can be displayed on screen or anchored to the canvas. The subsections match the available sticker templates.</p>"
       },

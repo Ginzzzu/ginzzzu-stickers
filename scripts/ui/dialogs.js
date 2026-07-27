@@ -4,8 +4,6 @@ import {
   escapeHTML,
   getCanvasPlacements,
   getStickerSceneIds,
-  getStickerTemplate,
-  getStickerTemplateDefinitions,
   i18n,
   sanitizePlacementMode,
   sanitizeSceneIds,
@@ -18,15 +16,22 @@ export function createStickerDialogs({
   updateSticker,
   refreshStickerCatalog,
   applyAutomaticLayout,
-  getLayerStickerElements
+  getLayerStickerElements,
+  ensureStickerTemplates,
+  getStickerTemplates,
+  resolveStickerTemplate,
+  getDefaultStickerTemplate
 }) {
   async function chooseStickerTemplate() {
-    const templates = getStickerTemplateDefinitions();
+    await ensureStickerTemplates();
+    const templates = getStickerTemplates({ visibleOnly: true });
+    const defaultTemplate = getDefaultStickerTemplate();
+    if (!templates.length) return null;
     const buttons = templates.map(template => ({
-      action: template.key,
-      label: template.label,
+      action: template.id,
+      label: template.name,
       icon: template.icon,
-      default: template.key === "blank"
+      default: template.id === defaultTemplate?.id
     }));
     buttons.push({
       action: "cancel",
@@ -59,24 +64,37 @@ export function createStickerDialogs({
           content: `<div class="ginzzzu-sticker-choice-dialog__intro"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i><p>${escapeHTML(i18n("DIALOG.TEMPLATE_CONTENT"))}</p></div>`,
           classes: ["ginzzzu-sticker-choice-dialog", "ginzzzu-sticker-template-dialog"],
           buttons: legacyButtons,
-          default: "blank",
+          default: defaultTemplate?.id || templates[0]?.id,
           close: () => resolve(null)
         }).render(true);
       });
     }
 
-    return "blank";
+    return defaultTemplate?.id || templates[0]?.id || null;
   }
 
   async function createStickerFromTemplate(templateKey = null) {
+    await ensureStickerTemplates();
     const selectedKey = templateKey || await chooseStickerTemplate();
     if (!selectedKey || selectedKey === "cancel") return null;
-    const template = getStickerTemplate(selectedKey);
+    const template = resolveStickerTemplate(selectedKey)
+      || resolveStickerTemplate("blank")
+      || getDefaultStickerTemplate();
+    if (!template) return null;
     return createSticker({
-      name: template.title,
+      name: template.stickerName,
       content: template.content,
       color: template.color,
-      labels: template.labels
+      fontSize: template.fontSize,
+      highlightColor: template.highlightColor,
+      labels: template.labels,
+      placementMode: "screen",
+      scope: "global",
+      sceneIds: [],
+      canvasPlacements: {},
+      tokenBinding: null,
+      width: template.width,
+      height: template.height
     });
   }
 

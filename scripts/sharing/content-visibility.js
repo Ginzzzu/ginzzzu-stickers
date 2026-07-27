@@ -244,8 +244,9 @@ export function createContentVisibility({
 
     const meta = page.getFlag(NS, FLAGS.page) || {};
     const share = sanitizeShareConfig(shareOverride || meta.share);
-    content.classList.toggle("has-content-visibility-controls", share.contentMode === "partial");
-    if (share.contentMode !== "partial" || stickerElement.classList.contains("is-editing")) return;
+    const showControls = share.enabled && share.contentMode === "partial";
+    content.classList.toggle("has-content-visibility-controls", showControls);
+    if (!showControls || stickerElement.classList.contains("is-editing")) return;
 
     const publicSections = new Set(share.publicSectionIds);
     const publicItems = new Set(share.publicChecklistItemIds);

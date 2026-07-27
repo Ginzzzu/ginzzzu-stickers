@@ -39,6 +39,7 @@ export const PLACEMENT_MODES = new Set(["screen", "canvas"]);
 
 export const SETTINGS = Object.freeze({
   journalId: "stickerJournalId",
+  templateJournalId: "stickerTemplateJournalId",
   baseWidth: "stickerBaseWidth",
   canvasSize: "canvasStickerSize",
   visible: "stickersVisible",
@@ -54,6 +55,8 @@ export const SETTINGS = Object.freeze({
 export const FLAGS = Object.freeze({
   journal: "stickerJournal",
   page: "sticker",
+  template: "stickerTemplate",
+  templateSection: "stickerTemplateSection",
   category: "stickerCategory",
   section: "stickerSection"
 });

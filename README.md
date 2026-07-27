@@ -4,27 +4,61 @@
 
 **Ginzzzu’s Stickers** is a system-independent module for **Foundry Virtual Tabletop 14** that turns Journal pages into interactive sticky notes displayed directly in the game interface.
 
-Use stickers to prepare sessions, keep NPC notes, track clues and tasks, organize locations and encounters, attach notes to scenes or tokens, and reveal either the entire sticker or only selected parts to players.
+Use stickers to prepare sessions, keep NPC notes, track clues and tasks, organize locations and encounters, attach information to scenes or tokens, and reveal either the entire sticker or only selected parts to players.
 
 ## Highlights
 
 ### Create and organize stickers
 
 - Create a blank sticker or start from a built-in template:
-  - Important
-  - Tasks
-  - NPC
-  - Clues
-  - Scene Plan
-  - Session Prep
-  - Combat
-  - Location
+  1. Location
+  2. NPC
+  3. Combat
+  4. Session Prep
+  5. Blank Sticker
+  6. Scene Plan
+  7. Clues
+  8. Tasks
+  9. Important
 - Edit the title and content directly on the sticker.
 - Save with `Ctrl+S`, the confirmation button, or by clicking outside the editor.
 - Change sticker color, bold-text marker color, text size, width, and height.
 - Add checklists and Foundry document links.
 - Assign up to five semantic labels to a sticker.
 - Collapse, lock, duplicate, hide, restore, or delete stickers.
+
+### Custom sticker templates
+
+The GM can create reusable templates from any finished sticker:
+
+- Open the sticker’s three-dot menu and choose **Save as Template**.
+- Enter a separate template name. The sticker title itself is also preserved for stickers created from that template.
+- Saving under the name of an existing custom template offers to replace its content and appearance after confirmation.
+- Built-in templates cannot be overwritten, renamed, or deleted.
+- Open **Manage Templates** from the Stickers controls to:
+  - change template order by dragging;
+  - hide templates from the **Create Sticker** menu;
+  - rename custom templates;
+  - delete custom templates after confirmation.
+- Deleting a template does not change stickers that were already created from it.
+
+A custom template stores:
+
+- sticker title and content;
+- color and marker settings;
+- font size;
+- labels and icon;
+- width and height.
+
+A template does **not** store:
+
+- screen or map coordinates;
+- scene assignments;
+- token or actor bindings;
+- sharing state or recipients;
+- collapsed, locked, or other temporary workspace state.
+
+Checklist completion is cleared when a template is saved. Every sticker created from any template starts as an **On Screen** sticker and can be anchored to the map afterward if needed.
 
 ### Screen and map placement
 
@@ -34,6 +68,8 @@ A sticker can be placed in one of two modes:
 - **On Map** — is anchored to scene coordinates and moves and scales with the canvas.
 
 Use the placement icon before the sticker title to switch between the two modes.
+
+Map stickers remain above the game canvas but below Foundry’s right sidebar and other interface panels. Screen stickers remain interface overlays.
 
 ### Scene assignment
 
@@ -62,7 +98,7 @@ Use the placement icon before the sticker title to switch between the two modes.
 - Share:
   - the full sticker; or
   - only selected sections and checklist items.
-- Reveal or hide sections directly from the GM sticker.
+- Reveal or hide sections directly from the GM sticker while sharing is active in partial mode.
 - Hidden content is filtered before it is sent to players.
 - Players may collapse or locally dismiss a shared sticker.
 - The GM can show it again or remove it from all recipients.
@@ -121,12 +157,22 @@ Data/modules/ginzzzu-stickers
 4. Select an existing Journal or create a dedicated service Journal.
 5. Choose how new and existing sticker pages should be organized.
 
-Ordinary pages in the selected Journal are not modified. The module manages only pages marked as stickers and its own service section pages.
+Ordinary pages in the selected Journal are not modified. The module manages only pages marked as stickers, template pages, and its own service section pages.
+
+### Service Journal and template storage
+
+- Sticker pages can be organized into service sections according to their labels.
+- Built-in and custom templates are stored as separate Journal pages under the dedicated **Templates** section.
+- Template pages are not shown as normal stickers and are never sent to players.
+- When existing stickers are moved to another Journal through the module settings, only sticker pages are moved. Template pages remain in their original service Journal, and the module continues using that Journal as template storage.
+- Do not delete the Journal that stores templates unless those templates are no longer needed.
 
 ## Quick start
 
+### Create and use a sticker
+
 1. Select **Stickers** in the scene controls.
-2. Click **Create Sticker** and choose a template.
+2. Click **Create Sticker** and choose a visible template.
 3. Double-click the title or content to edit.
 4. Use the quick-action row:
    - placement icon — switch between screen and map placement;
@@ -134,19 +180,27 @@ Ordinary pages in the selected Journal are not modified. The module manages only
    - chain — configure token or actor bindings;
    - scene icon — assign scenes;
    - label icons — add or remove labels.
-5. Open the three-dot menu for appearance, checklist, Journal, duplication, visibility, and deletion commands.
+5. Open the three-dot menu for appearance, checklist, Journal, duplication, template, visibility, and deletion commands.
 6. Use **Sticker List** to search and manage the whole collection.
 7. Use **Automatic Layout** to clean up the current workspace.
+
+### Create and manage a custom template
+
+1. Prepare and format an ordinary sticker.
+2. Open its three-dot menu and choose **Save as Template**.
+3. Enter the template name and confirm.
+4. Open **Manage Templates** to reorder it, hide it from the creation menu, rename it, or delete it.
+5. Create a new sticker from the template. It appears as an On Screen sticker and can then be anchored to the map manually.
 
 ## GM and player access
 
 ### Game Master
 
-The GM can create and edit stickers, manage scenes and bindings, share content, control partial visibility, and organize the sticker Journal.
+The GM can create and edit stickers, create and manage templates, assign scenes, configure bindings, share content, control partial visibility, and organize the sticker Journal.
 
 ### Players
 
-Players receive read-only copies explicitly shared with them. They can collapse a sticker, interact with visible checklist items, or hide the copy locally. They do not receive access to hidden sections, unrelated GM notes, or the service Journal.
+Players cannot create stickers or manage templates. They receive only read-only copies explicitly shared with them. They can collapse a sticker, interact with visible checklist items, or hide the copy locally. They do not receive access to hidden sections, unrelated GM notes, templates, or the service Journal.
 
 ## Compatibility
 

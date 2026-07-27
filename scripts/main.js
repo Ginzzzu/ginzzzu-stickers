@@ -51,6 +51,7 @@ import {
   writeWorldLayout
 } from "./data/layout-store.js";
 import { createStickerRepository } from "./data/sticker-repository.js";
+import { createStickerTemplateRepository } from "./data/sticker-templates.js";
 import { createStickerCanvasController } from "./canvas/sticker-canvas.js";
 import { createStickerEditor } from "./editor/sticker-editor.js";
 import { createStickerRenderer } from "./ui/sticker-renderer.js";
@@ -62,6 +63,7 @@ import { createStickerSceneControls } from "./ui/scene-controls.js";
 import { createStickerDialogs } from "./ui/dialogs.js";
 import { createStickerMenu } from "./ui/sticker-menu.js";
 import { createStickerCatalog } from "./ui/sticker-catalog.js";
+import { createStickerTemplateManager } from "./ui/template-manager.js";
 import { registerJournalSectionDecorators } from "./ui/journal-sections.js";
 
 let stickerRepository;
@@ -74,6 +76,8 @@ let stickerSceneControls;
 let stickerDialogs;
 let stickerMenu;
 let stickerCatalog;
+let stickerTemplates;
+let stickerTemplateManager;
 let tokenConnectors;
 
 registerJournalSectionDecorators();
@@ -237,15 +241,17 @@ stickerRepository = createStickerRepository({
   isStickerShared,
   scheduleShareBroadcast,
   validateTokenBindingAgainstWorld,
-  createInitialScreenLayout: () => stickerCanvas?.createCenteredLayout?.()
+  createInitialScreenLayout: options => stickerCanvas?.createCenteredLayout?.(options)
 });
 
 const {
   getRawFlag,
   getJournalFlag,
   getPageFlag,
+  getTemplateFlag,
   isStickerJournal,
   isStickerPage,
+  isStickerTemplatePage,
   activateStickerJournal,
   getJournalOrganization,
   configureJournalOrganization,
@@ -329,13 +335,54 @@ const {
   bindSizeResize
 } = stickerCanvas;
 
+stickerTemplates = createStickerTemplateRepository({
+  ensureJournal,
+  getJournalFromWorld,
+  getTemplateFlag,
+  isStickerTemplatePage,
+  resolveStickerPage,
+  getStickerTemplateSize: page => getStickerTemplateSize(page)
+});
+
+const {
+  getStickerTemplates,
+  resolveStickerTemplate,
+  getDefaultStickerTemplate,
+  ensureStickerTemplates,
+  findTemplateByName,
+  createCustomTemplate,
+  overwriteCustomTemplate,
+  deleteCustomTemplate,
+  applyTemplateManagerChanges
+} = stickerTemplates;
+
+stickerTemplateManager = createStickerTemplateManager({
+  resolveStickerPage,
+  ensureStickerTemplates,
+  getStickerTemplates,
+  findTemplateByName,
+  createCustomTemplate,
+  overwriteCustomTemplate,
+  deleteCustomTemplate,
+  applyTemplateManagerChanges
+});
+
+const {
+  saveStickerAsTemplate,
+  openTemplateManager
+} = stickerTemplateManager;
+
 stickerDialogs = createStickerDialogs({
   createSticker,
   resolveStickerPage,
   updateSticker,
   refreshStickerCatalog: (...args) => stickerCatalog?.refreshStickerCatalog(...args),
   applyAutomaticLayout: (...args) => applyAutomaticLayout(...args),
-  getLayerStickerElements
+  getLayerStickerElements,
+  ensureStickerTemplates,
+  getStickerTemplates,
+  resolveStickerTemplate,
+  getDefaultStickerTemplate
 });
 
 const {
@@ -374,6 +421,7 @@ stickerMenu = createStickerMenu({
   stopStickerShare,
   addChecklistToSticker: (...args) => stickerEditor?.addChecklistToSticker(...args),
   duplicateSticker: (...args) => duplicateSticker(...args),
+  saveStickerAsTemplate,
   confirmStickerDeletion,
   deleteSticker
 });
@@ -570,7 +618,8 @@ stickerSceneControls = createStickerSceneControls({
   openAutomaticLayoutDialog,
   openStickerCatalog,
   areTokenConnectorsVisible,
-  setTokenConnectorsVisible
+  setTokenConnectorsVisible,
+  openTemplateManager
 });
 
 const {
@@ -586,7 +635,35 @@ const {
 
 
 
+function getStickerTemplateSize(page) {
+  const meta = page?.getFlag?.(NS, FLAGS.page) || {};
+  if (sanitizePlacementMode(meta.placementMode) === "canvas") {
+    const size = getCanvasStickerSize();
+    return { width: size.width, height: size.height };
+  }
 
+  const worldLayout = getWorldLayout();
+  const layout = worldLayout[page?.id];
+  if (layout && typeof layout === "object") {
+    const resolved = denormalizeLayout(layout);
+    return { width: resolved.width, height: resolved.height };
+  }
+
+  const element = page?.id ? getStickerElement(page.id) : null;
+  if (element) {
+    const width = Number.parseFloat(element.style.width) || element.offsetWidth || getBaseWidth();
+    const height = Number(element.dataset.expandedHeight)
+      || Number.parseFloat(element.style.height)
+      || element.offsetHeight
+      || DEFAULT_HEIGHT;
+    return {
+      width: Math.max(MIN_WIDTH, Math.round(width)),
+      height: Math.max(MIN_HEIGHT, Math.round(height))
+    };
+  }
+
+  return { width: getBaseWidth(), height: DEFAULT_HEIGHT };
+}
 
 async function duplicateSticker(pageOrId) {
   const page = resolveStickerPage(pageOrId);
@@ -1056,6 +1133,7 @@ const publicApi = {
     if (!journal) throw new Error(i18n("ERRORS.JOURNAL_NOT_FOUND"));
     await game.settings.set(NS, SETTINGS.journalId, journal.id);
     await activateStickerJournal(journal, options);
+    await ensureStickerTemplates();
     await runMaintenance();
     await renderStickers();
     await refreshSceneControls();
@@ -1063,6 +1141,7 @@ const publicApi = {
   },
   createJournal: async () => {
     const journal = await createStickerJournal();
+    await ensureStickerTemplates();
     await renderStickers();
     await refreshSceneControls();
     return journal;
@@ -1074,6 +1153,10 @@ const publicApi = {
   create: createSticker,
   createFromTemplate: createStickerFromTemplate,
   chooseTemplate: chooseStickerTemplate,
+  getTemplates: getStickerTemplates,
+  ensureTemplates: ensureStickerTemplates,
+  saveAsTemplate: saveStickerAsTemplate,
+  manageTemplates: openTemplateManager,
   addChecklist: addChecklistToSticker,
   update: updateSticker,
   delete: deleteSticker,
@@ -1189,7 +1272,7 @@ Hooks.on("getSceneControlButtons", registerStickerSceneControls);
 Hooks.on("renderSceneControls", bindPlayerStickerPrimaryControl);
 
 Hooks.once("ready", async () => {
-  console.info("Ginzzzu's Stickers | build 1.0.2");
+  console.info("Ginzzzu's Stickers | build 1.1.0");
   registerShareSocket();
 
   if (!isGM()) {
@@ -1208,8 +1291,12 @@ Hooks.once("ready", async () => {
   try {
     bindEditorOutsideSave();
     initializeTokenConnectors();
-    if (shouldBootstrapJournal()) await ensureJournal();
-    else await ensureJournal({ create: false });
+    if (shouldBootstrapJournal()) {
+      await ensureJournal();
+      await ensureStickerTemplates();
+    } else {
+      await ensureJournal({ create: false });
+    }
     await runMaintenance();
     await renderStickers({ animate: consumeSceneEntranceAnimation() });
     scheduleTokenConnectorRefresh();
@@ -1354,14 +1441,27 @@ Hooks.on("deleteJournalEntryPage", page => {
 
 Hooks.on("deleteJournalEntry", journal => {
   if (!isGM() || !isStickerJournal(journal)) return;
-  closeStickerMenu();
-  clearStickerSelection();
-  disposeAllEditorStates();
-  document.getElementById(LAYER_ID)?.replaceChildren();
-  document.getElementById(CANVAS_LAYER_ID)?.replaceChildren();
-  clearTokenConnectors();
-  game.settings.set(NS, SETTINGS.journalId, "").catch(error => {
-    console.error(i18n("LOG.CLEAR_JOURNAL_ID_FAILED"), error);
-  });
-  scheduleShareBroadcast();
+  const activeJournalId = String(game.settings.get(NS, SETTINGS.journalId) || "");
+  const templateJournalId = String(game.settings.get(NS, SETTINGS.templateJournalId) || "");
+  const deletedActiveJournal = activeJournalId === journal.id;
+  const deletedTemplateJournal = templateJournalId === journal.id;
+
+  if (deletedActiveJournal) {
+    closeStickerMenu();
+    clearStickerSelection();
+    disposeAllEditorStates();
+    document.getElementById(LAYER_ID)?.replaceChildren();
+    document.getElementById(CANVAS_LAYER_ID)?.replaceChildren();
+    clearTokenConnectors();
+    game.settings.set(NS, SETTINGS.journalId, "").catch(error => {
+      console.error(i18n("LOG.CLEAR_JOURNAL_ID_FAILED"), error);
+    });
+    scheduleShareBroadcast();
+  }
+
+  if (deletedTemplateJournal) {
+    game.settings.set(NS, SETTINGS.templateJournalId, "").catch(error => {
+      console.error(i18n("LOG.CLEAR_JOURNAL_ID_FAILED"), error);
+    });
+  }
 });

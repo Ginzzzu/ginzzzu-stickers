@@ -56,12 +56,21 @@ export function createStickerRepository({
       || null;
   }
 
+  function getTemplateFlag(page) {
+    return page?.getFlag?.(NS, FLAGS.template)
+      || null;
+  }
+
   function isStickerJournal(journal) {
     return !!getJournalFlag(journal)?.enabled;
   }
 
   function isStickerPage(page) {
     return page?.type === "text" && !!getPageFlag(page);
+  }
+
+  function isStickerTemplatePage(page) {
+    return page?.type === "text" && !!getTemplateFlag(page);
   }
 
   const journalOrganization = createJournalOrganizationService({
@@ -301,7 +310,9 @@ export function createStickerRepository({
     tokenConnectorMode = null,
     placementMode = "screen",
     canvasPlacements = {},
-    centerOnScreen = true
+    centerOnScreen = true,
+    width = null,
+    height = null
   } = {}) {
     if (!isGM()) {
       ui.notifications?.warn?.(i18n("ERRORS.GM_ONLY_STICKERS"));
@@ -364,7 +375,7 @@ export function createStickerRepository({
 
     let initialLayoutCreated = false;
     if (normalizedPlacementMode === "screen" && centerOnScreen !== false) {
-      const initialLayout = createInitialScreenLayout?.();
+      const initialLayout = createInitialScreenLayout?.({ width, height });
       if (initialLayout && typeof initialLayout === "object") {
         const worldLayout = getWorldLayout();
         worldLayout[pageId] = initialLayout;
@@ -614,8 +625,10 @@ export function createStickerRepository({
     getRawFlag,
     getJournalFlag,
     getPageFlag,
+    getTemplateFlag,
     isStickerJournal,
     isStickerPage,
+    isStickerTemplatePage,
     activateStickerJournal,
     getJournalOrganization,
     configureJournalOrganization,

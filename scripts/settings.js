@@ -5,6 +5,7 @@
   const I18N_ROOT = "GINZZU_STICKERS.STICKERS";
   const SETTINGS = {
     journalId: "stickerJournalId",
+    templateJournalId: "stickerTemplateJournalId",
     baseWidth: "stickerBaseWidth",
     canvasSize: "canvasStickerSize",
     visible: "stickersVisible",
@@ -229,6 +230,13 @@
     game.settings.register(NS, SETTINGS.journalId, {
       name: `${I18N_ROOT}.JOURNAL_SETTINGS.SETTING_NAME`,
       hint: `${I18N_ROOT}.JOURNAL_SETTINGS.SETTING_HINT`,
+      scope: "world",
+      config: false,
+      type: String,
+      default: ""
+    });
+
+    game.settings.register(NS, SETTINGS.templateJournalId, {
       scope: "world",
       config: false,
       type: String,

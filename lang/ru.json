@@ -114,7 +114,30 @@
         "STOP_SHARE_YES": "Убрать у игроков",
         "CLEAR_TOKENS_TITLE": "Удалить связи с токенами",
         "CLEAR_TOKENS_CONTENT": "<p>Удалить все связи стикера <strong>{name}</strong>?</p><p class=\"hint\">Условия показа и линии к связанным токенам перестанут действовать.</p>",
-        "CLEAR_TOKENS_YES": "Удалить связи"
+        "CLEAR_TOKENS_YES": "Удалить связи",
+        "TEMPLATE_SAVE_TITLE": "Сохранение шаблона",
+        "TEMPLATE_NAME_LABEL": "Название шаблона",
+        "TEMPLATE_NAME_HINT": "Новый шаблон появится в меню создания стикера. Если пользовательский шаблон с таким названием уже существует, его можно заменить.",
+        "TEMPLATE_SAVE": "Сохранить шаблон",
+        "TEMPLATE_OVERWRITE_TITLE": "Замена шаблона",
+        "TEMPLATE_OVERWRITE_CONTENT": "<p>Пользовательский шаблон <strong>{name}</strong> уже существует.</p><p class=\"hint\">Заменить его содержимое и оформление текущим стикером? Положение в списке и видимость сохранятся.</p>",
+        "TEMPLATE_OVERWRITE_YES": "Заменить шаблон",
+        "TEMPLATE_OVERWRITE_SIMPLE": "Заменить пользовательский шаблон «{name}»?",
+        "TEMPLATE_MANAGER_TITLE": "Управление шаблонами",
+        "TEMPLATE_MANAGER_CONTENT": "Меняйте порядок шаблонов перетаскиванием. Здесь также можно скрыть шаблон из меню создания, переименовать или удалить пользовательский шаблон.",
+        "TEMPLATE_MANAGER_DRAG": "Перетащить шаблон",
+        "TEMPLATE_MANAGER_NAME": "Название",
+        "TEMPLATE_MANAGER_VISIBLE": "Показывать",
+        "TEMPLATE_MANAGER_BUILTIN": "Стандартный шаблон",
+        "TEMPLATE_MANAGER_CUSTOM": "Пользовательский шаблон",
+        "TEMPLATE_MANAGER_DELETE": "Удалить шаблон",
+        "TEMPLATE_MANAGER_DELETE_TITLE": "Удаление шаблона",
+        "TEMPLATE_MANAGER_DELETE_CONTENT": "<p>Удалить пользовательский шаблон <strong>{name}</strong>?</p><p class=\"hint\">Созданные ранее стикеры не изменятся.</p>",
+        "TEMPLATE_MANAGER_DELETE_YES": "Удалить",
+        "TEMPLATE_MANAGER_DELETE_SIMPLE": "Удалить пользовательский шаблон «{name}»?",
+        "TEMPLATE_MANAGER_HINT": "Новые шаблоны создаются из меню готового стикера командой «Сохранить как шаблон». Любой созданный по шаблону стикер появляется на экране; при необходимости его можно затем закрепить на карте.",
+        "TEMPLATE_MANAGER_SAVE": "Сохранить",
+        "TEMPLATE_MANAGER_CANCEL": "Отмена"
       },
       "COLORS": {
         "PARCHMENT": "Пергамент",
@@ -154,7 +177,8 @@
         "SHARE_CONTENT_FULL": "Содержимое для игроков: весь стикер",
         "SHARE_CONTENT_PARTIAL": "Содержимое для игроков: частично",
         "CLEAR_TOKENS": "Удалить все связи",
-        "LABELS_CLEAR": "Очистить метки"
+        "LABELS_CLEAR": "Очистить метки",
+        "SAVE_AS_TEMPLATE": "Сохранить как шаблон"
       },
       "CONTROLS": {
         "GROUP": "Стикеры мастера",
@@ -165,7 +189,8 @@
         "OPEN_JOURNAL": "Открыть журнал стикеров",
         "AUTO_LAYOUT": "Автоматически разложить стикеры",
         "CATALOG": "Открыть список стикеров",
-        "TOKEN_CONNECTORS": "Показывать линии связей"
+        "TOKEN_CONNECTORS": "Показывать линии связей",
+        "TEMPLATES": "Управление шаблонами"
       },
       "TOOLTIPS": {
         "LOCK": "Заблокировать положение",
@@ -236,7 +261,10 @@
         "PLAYER_TRIGGER_NEEDS_RECIPIENTS": "Для этого режима нужно назначить игроков, которым разрешён показ.",
         "CANVAS_PLACE_PROMPT": "Щёлкните по карте, чтобы закрепить стикер. Alt — без привязки к сетке, Esc — отмена.",
         "CANVAS_PLACED": "Стикер закреплён на карте.",
-        "RETURNED_TO_SCREEN": "Стикер возвращён на экран."
+        "RETURNED_TO_SCREEN": "Стикер возвращён на экран.",
+        "TEMPLATE_CREATED": "Шаблон «{name}» создан.",
+        "TEMPLATE_UPDATED": "Шаблон «{name}» обновлён.",
+        "TEMPLATE_MANAGER_SAVED": "Порядок и настройки шаблонов сохранены."
       },
       "ERRORS": {
         "GM_ONLY_JOURNAL": "Создавать журнал стикеров может только мастер.",
@@ -264,7 +292,13 @@
         "TOKEN_NAVIGATE_FAILED": "Не удалось перейти к связанному токену.",
         "JOURNAL_NOT_FOUND": "Выбранный журнал не найден.",
         "CANVAS_SCENE_REQUIRED": "Сначала откройте сцену, на которой нужно разместить стикер.",
-        "JOURNAL_TRANSFER_ID_COLLISION": "В выбранном журнале уже есть страница с таким же внутренним идентификатором. Перенос отменён, чтобы не повредить данные."
+        "JOURNAL_TRANSFER_ID_COLLISION": "В выбранном журнале уже есть страница с таким же внутренним идентификатором. Перенос отменён, чтобы не повредить данные.",
+        "TEMPLATE_NAME_REQUIRED": "Введите название шаблона.",
+        "TEMPLATE_BUILTIN_OVERWRITE": "Стандартный шаблон нельзя перезаписать как пользовательский.",
+        "TEMPLATE_BUILTIN_NAME": "Название «{name}» уже используется стандартным шаблоном. Выберите другое название.",
+        "TEMPLATE_NAME_DUPLICATE": "Название шаблона «{name}» уже занято, придумайте новое.",
+        "TEMPLATE_LIST_EMPTY": "Нельзя удалить все шаблоны.",
+        "TEMPLATE_MANAGER_FAILED": "Не удалось сохранить настройки шаблонов."
       },
       "LOG": {
         "JOURNAL_CREATED": "ТриО | Создан служебный журнал стикеров",
@@ -315,7 +349,8 @@
         "TOKEN_VISIBILITY_REFRESH_FAILED": "Не удалось обновить стикеры по токенам",
         "TOKEN_MAINTENANCE_FAILED": "Не удалось обслужить привязки токенов",
         "SAVE_CANVAS_POSITION_FAILED": "ТриО | Не удалось сохранить положение стикера на карте",
-        "TOKEN_CONNECTORS_FAILED": "Не удалось изменить отображение линий связей."
+        "TOKEN_CONNECTORS_FAILED": "Не удалось изменить отображение линий связей.",
+        "TEMPLATE_MANAGER_FAILED": "Ginzzzu’s Stickers | Не удалось изменить шаблоны"
       },
       "FONT_SIZES": {
         "SMALL": "Мелкий",
@@ -517,7 +552,8 @@
           "SCENE": "Сцены",
           "SESSION": "Сессии",
           "COMBAT": "Бои",
-          "LOCATION": "Локации"
+          "LOCATION": "Локации",
+          "TEMPLATES": "Шаблоны"
         },
         "ROOT_CONTENT": "<p>Служебный блок модуля Ginzzzu’s Stickers. Здесь хранятся страницы-стикеры, которые можно выводить на экран или закреплять на карте. Подразделы соответствуют шаблонам стикеров.</p>"
       },

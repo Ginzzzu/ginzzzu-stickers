@@ -12,7 +12,8 @@ export function createStickerSceneControls({
   openAutomaticLayoutDialog,
   openStickerCatalog,
   areTokenConnectorsVisible,
-  setTokenConnectorsVisible
+  setTokenConnectorsVisible,
+  openTemplateManager
 }) {
   function getNextControlOrder(record) {
     const orders = Object.values(record || {})
@@ -245,11 +246,25 @@ export function createStickerSceneControls({
             });
           }
         },
+        templates: {
+          name: "templates",
+          title: i18n("CONTROLS.TEMPLATES"),
+          icon: "fa-solid fa-layer-group",
+          order: 7,
+          button: true,
+          visible: true,
+          onChange: () => {
+            openTemplateManager().catch(error => {
+              console.error(i18n("LOG.TEMPLATE_MANAGER_FAILED"), error);
+              ui.notifications?.error?.(i18n("ERRORS.TEMPLATE_MANAGER_FAILED"));
+            });
+          }
+        },
         openJournal: {
           name: "openJournal",
           title: i18n("CONTROLS.OPEN_JOURNAL"),
           icon: "fa-solid fa-book-open",
-          order: 7,
+          order: 8,
           button: true,
           visible: true,
           onChange: () => {

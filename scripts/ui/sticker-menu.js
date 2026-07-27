@@ -51,6 +51,7 @@ export function createStickerMenu({
   stopStickerShare,
   addChecklistToSticker,
   duplicateSticker,
+  saveStickerAsTemplate,
   confirmStickerDeletion,
   deleteSticker
 }) {
@@ -395,6 +396,11 @@ export function createStickerMenu({
       icon: "fa-solid fa-copy",
       label: i18n("MENU.DUPLICATE")
     });
+    const saveTemplateButton = createMenuButton({
+      action: "save-template",
+      icon: "fa-solid fa-bookmark",
+      label: i18n("MENU.SAVE_AS_TEMPLATE")
+    });
     const hideButton = createMenuButton({
       action: "hide",
       icon: "fa-solid fa-eye-slash",
@@ -428,6 +434,7 @@ export function createStickerMenu({
       checklistButton,
       journalButton,
       duplicateButton,
+      saveTemplateButton,
       hideButton,
       deleteButton
     );
@@ -502,6 +509,8 @@ export function createStickerMenu({
           page.sheet?.render?.(true);
         } else if (action === "duplicate") {
           await duplicateSticker(page);
+        } else if (action === "save-template") {
+          await saveStickerAsTemplate(page);
         } else if (action === "hide") {
           await updateSticker(page, { visible: false });
           ui.notifications?.info?.(i18n("NOTIFICATIONS.HIDDEN"));

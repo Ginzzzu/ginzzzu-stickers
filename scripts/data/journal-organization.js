@@ -110,6 +110,13 @@ function isSectionPage(page) {
   return !!getSectionFlag(page)?.key;
 }
 
+function isStickerTemplatePage(page) {
+  const flag = page?.getFlag?.(NS, FLAGS.template)
+    || foundry.utils.getProperty(page?._source, `flags.${NS}.${FLAGS.template}`)
+    || null;
+  return page?.type === "text" && !!flag;
+}
+
 function sanitizePageId(value) {
   return String(value || "").trim() || null;
 }
@@ -422,12 +429,18 @@ export function createJournalOrganizationService({ isStickerPage, getStickerPage
 
   async function removeStickerSections(journal) {
     if (!journal) return { sectionsRemoved: 0, categoriesRemoved: 0 };
-    const sectionIds = getJournalPages(journal).filter(isSectionPage).map(page => page.id);
+    const pages = getJournalPages(journal);
+    const hasTemplates = pages.some(isStickerTemplatePage);
+    const root = pages.find(page => getSectionFlag(page)?.key === "root") || null;
+    const sectionIds = pages
+      .filter(isSectionPage)
+      .filter(page => !(hasTemplates && page.id === root?.id))
+      .map(page => page.id);
     if (sectionIds.length) await journal.deleteEmbeddedDocuments(PAGE_DOCUMENT_NAME, sectionIds);
     const categoriesRemoved = await cleanupLegacyCategories(journal);
 
     const organization = getJournalOrganization(journal);
-    organization.rootPageId = null;
+    organization.rootPageId = hasTemplates ? (root?.id || null) : null;
     organization.sectionPageIds = {};
     await writeJournalOrganization(journal, organization);
     return {

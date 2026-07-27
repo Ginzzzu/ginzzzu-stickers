@@ -299,34 +299,46 @@ export function createStickerCanvasController({
     );
   }
 
-  function createCenteredLayout() {
+  function createCenteredLayout({ width = null, height = null } = {}) {
     const base = denormalizeLayout(createDefaultLayout(0));
+    const viewportWidth = Math.max(1, window.innerWidth - (SAFE_MARGIN * 2));
+    const viewportHeight = Math.max(1, window.innerHeight - (SAFE_MARGIN * 2));
+    const resolvedWidth = clamp(
+      Number(width) || base.width,
+      Math.min(MIN_WIDTH, viewportWidth),
+      viewportWidth
+    );
+    const resolvedHeight = clamp(
+      Number(height) || base.height,
+      Math.min(MIN_HEIGHT, viewportHeight),
+      viewportHeight
+    );
     const workspace = getAutomaticLayoutWorkspace();
-    const limits = getWorkspaceLimits(workspace, base.width, base.height);
+    const limits = getWorkspaceLimits(workspace, resolvedWidth, resolvedHeight);
     let placement = {
       left: clamp(
-        workspace.left + ((workspace.width - base.width) / 2),
+        workspace.left + ((workspace.width - resolvedWidth) / 2),
         workspace.left,
         limits.maxLeft
       ),
       top: clamp(
-        workspace.top + ((workspace.height - base.height) / 2),
+        workspace.top + ((workspace.height - resolvedHeight) / 2),
         workspace.top,
         limits.maxTop
       )
     };
     placement = adjustAutomaticPlacementForSceneNavigation(
       placement,
-      base.width,
-      base.height,
+      resolvedWidth,
+      resolvedHeight,
       workspace
     );
 
     return normalizeLayout(
       placement.left,
       placement.top,
-      base.width,
-      base.height
+      resolvedWidth,
+      resolvedHeight
     );
   }
 
