@@ -300,7 +300,7 @@ export function createStickerRepository({
     name = i18n("DEFAULTS.NEW_TITLE"),
     content = i18n("DEFAULTS.NEW_CONTENT"),
     color = null,
-    scope = "global",
+    scope = "scene",
     sceneId = null,
     sceneIds = [],
     fontSize = "normal",
@@ -311,6 +311,8 @@ export function createStickerRepository({
     placementMode = "screen",
     canvasPlacements = {},
     centerOnScreen = true,
+    screenPosition = null,
+    sourcePageUuid = null,
     width = null,
     height = null
   } = {}) {
@@ -333,6 +335,7 @@ export function createStickerRepository({
     );
     const normalizedLabels = sanitizeLabels(labels);
     const normalizedPlacementMode = sanitizePlacementMode(placementMode);
+    const normalizedSourcePageUuid = String(sourcePageUuid || "").trim();
     const journalPlacement = await prepareStickerPagePlacement(journal, normalizedLabels);
     const pageId = foundry.utils.randomID();
 
@@ -367,7 +370,8 @@ export function createStickerRepository({
             canvasPlacements: sanitizeCanvasPlacements(canvasPlacements),
             share: sanitizeShareConfig(null),
             tokenBinding: sanitizeTokenBinding(tokenBinding),
-            tokenConnectorMode: sanitizeTokenConnectorMode(tokenConnectorMode, getDefaultTokenConnectorMode())
+            tokenConnectorMode: sanitizeTokenConnectorMode(tokenConnectorMode, getDefaultTokenConnectorMode()),
+            ...(normalizedSourcePageUuid ? { sourcePageUuid: normalizedSourcePageUuid } : {})
           }
         }
       }
@@ -375,7 +379,11 @@ export function createStickerRepository({
 
     let initialLayoutCreated = false;
     if (normalizedPlacementMode === "screen" && centerOnScreen !== false) {
-      const initialLayout = createInitialScreenLayout?.({ width, height });
+      const initialLayout = createInitialScreenLayout?.({
+        width,
+        height,
+        position: screenPosition
+      });
       if (initialLayout && typeof initialLayout === "object") {
         const worldLayout = getWorldLayout();
         worldLayout[pageId] = initialLayout;

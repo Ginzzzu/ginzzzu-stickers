@@ -342,6 +342,47 @@ export function createStickerCanvasController({
     );
   }
 
+  function createLayoutAtClientPoint({ position = null, width = null, height = null } = {}) {
+    const clientX = Number(position?.x);
+    const clientY = Number(position?.y);
+    if (!Number.isFinite(clientX) || !Number.isFinite(clientY)) {
+      return createCenteredLayout({ width, height });
+    }
+
+    const base = denormalizeLayout(createDefaultLayout(0));
+    const viewportWidth = Math.max(1, window.innerWidth - (SAFE_MARGIN * 2));
+    const viewportHeight = Math.max(1, window.innerHeight - (SAFE_MARGIN * 2));
+    const resolvedWidth = clamp(
+      Number(width) || base.width,
+      Math.min(MIN_WIDTH, viewportWidth),
+      viewportWidth
+    );
+    const resolvedHeight = clamp(
+      Number(height) || base.height,
+      Math.min(MIN_HEIGHT, viewportHeight),
+      viewportHeight
+    );
+    const workspace = getAutomaticLayoutWorkspace();
+    const limits = getWorkspaceLimits(workspace, resolvedWidth, resolvedHeight);
+    let placement = {
+      left: clamp(clientX - (resolvedWidth / 2), workspace.left, limits.maxLeft),
+      top: clamp(clientY - 24, workspace.top, limits.maxTop)
+    };
+    placement = adjustAutomaticPlacementForSceneNavigation(
+      placement,
+      resolvedWidth,
+      resolvedHeight,
+      workspace
+    );
+
+    return normalizeLayout(
+      placement.left,
+      placement.top,
+      resolvedWidth,
+      resolvedHeight
+    );
+  }
+
   function ensureLayer() {
     if (!isGM()) return null;
 
@@ -1137,6 +1178,7 @@ export function createStickerCanvasController({
     denormalizeLayout,
     createDefaultLayout,
     createCenteredLayout,
+    createLayoutAtClientPoint,
     ensureLayer,
     ensureCanvasLayer,
     getCanvasViewElement,

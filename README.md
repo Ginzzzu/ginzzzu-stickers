@@ -2,6 +2,9 @@
 [![Downloads](https://img.shields.io/github/downloads/Ginzzzu/ginzzzu-stickers/total)](https://github.com/Ginzzzu/ginzzzu-stickers/releases)
 ![Downloads Latest](https://img.shields.io/github/downloads/Ginzzzu/ginzzzu-stickers/latest/total)
 
+[![Downloads](https://img.shields.io/github/downloads/Ginzzzu/ginzzzu-stickers/total)](https://github.com/Ginzzzu/ginzzzu-stickers/releases)
+![Downloads Latest](https://img.shields.io/github/downloads/Ginzzzu/ginzzzu-stickers/latest/total)
+
 [Русская версия](README.ru.md)
 
 **Ginzzzu’s Stickers** is a system-independent module for **Foundry Virtual Tabletop 14** that turns Journal pages into interactive sticky notes displayed directly in the game interface.
@@ -70,7 +73,17 @@ A template does **not** store:
 
 Checklist completion is cleared when a template is saved. Every sticker created from any template starts as an **On Screen** sticker and can be anchored to the map afterward if needed.
 
+### Create a sticker by dragging a Journal page
+
+- Drag any Journal page directly onto the game canvas.
+- The module creates an independent On Screen sticker at the drop point instead of Foundry's standard scene Note and configuration dialog.
+- The copied sticker is stored in the configured sticker Journal and assigned to the current Scene.
+- Text pages copy their content, image pages display the image, and PDF, video, or other page types create a link to the original page.
+- The original Journal page is never modified and remains in its original Journal.
+
 ### Screen and map placement
+
+New stickers are created as **On Screen** stickers assigned to the currently viewed Scene by default. They can later be made global or assigned to other Scenes.
 
 A sticker can be placed in one of two modes:
 

@@ -65,6 +65,7 @@ import { createStickerMenu } from "./ui/sticker-menu.js";
 import { createStickerCatalog } from "./ui/sticker-catalog.js";
 import { createStickerTemplateManager } from "./ui/template-manager.js";
 import { registerJournalSectionDecorators } from "./ui/journal-sections.js";
+import { registerJournalPageDropIntegration } from "./integrations/journal-page-drop.js";
 
 let stickerRepository;
 let stickerCanvas;
@@ -241,7 +242,9 @@ stickerRepository = createStickerRepository({
   isStickerShared,
   scheduleShareBroadcast,
   validateTokenBindingAgainstWorld,
-  createInitialScreenLayout: options => stickerCanvas?.createCenteredLayout?.(options)
+  createInitialScreenLayout: options => options?.position
+    ? stickerCanvas?.createLayoutAtClientPoint?.(options)
+    : stickerCanvas?.createCenteredLayout?.(options)
 });
 
 const {
@@ -632,6 +635,10 @@ const {
   bindPlayerStickerPrimaryControl,
   registerStickerSceneControls
 } = stickerSceneControls;
+
+registerJournalPageDropIntegration({
+  createSticker
+});
 
 
 
@@ -1272,7 +1279,7 @@ Hooks.on("getSceneControlButtons", registerStickerSceneControls);
 Hooks.on("renderSceneControls", bindPlayerStickerPrimaryControl);
 
 Hooks.once("ready", async () => {
-  console.info("Ginzzzu's Stickers | build 1.1.0");
+  console.info("Ginzzzu's Stickers | build 1.2.0");
   registerShareSocket();
 
   if (!isGM()) {
