@@ -2,9 +2,6 @@
 [![Downloads](https://img.shields.io/github/downloads/Ginzzzu/ginzzzu-stickers/total)](https://github.com/Ginzzzu/ginzzzu-stickers/releases)
 ![Downloads Latest](https://img.shields.io/github/downloads/Ginzzzu/ginzzzu-stickers/latest/total)
 
-[![Downloads](https://img.shields.io/github/downloads/Ginzzzu/ginzzzu-stickers/total)](https://github.com/Ginzzzu/ginzzzu-stickers/releases)
-![Downloads Latest](https://img.shields.io/github/downloads/Ginzzzu/ginzzzu-stickers/latest/total)
-
 [Русская версия](README.ru.md)
 
 **Ginzzzu’s Stickers** is a system-independent module for **Foundry Virtual Tabletop 14** that turns Journal pages into interactive sticky notes displayed directly in the game interface.
