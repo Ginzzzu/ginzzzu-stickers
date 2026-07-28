@@ -29,6 +29,7 @@ import {
 import {
   clamp,
   escapeHTML,
+  getCanvasSizes,
   getCanvasPlacements,
   getStickerSceneIds,
   getStickerTokenBinding,
@@ -299,6 +300,8 @@ const {
   ensureLayer,
   ensureCanvasLayer,
   getCanvasViewElement,
+  getCanvasStickerSizeForMeta,
+  setCanvasStickerSizeDataset,
   canvasPointToClient,
   clientPointToCanvas,
   isCanvasGridless,
@@ -334,6 +337,7 @@ const {
   bringToFront,
   bindMove,
   bindCanvasMove,
+  bindCanvasSizeResize,
   bindHeightResize,
   bindSizeResize
 } = stickerCanvas;
@@ -556,10 +560,12 @@ stickerRenderer = createStickerRenderer({
   isPageVisibleForCurrentScene,
   createDefaultLayout,
   prepareStickerEntrance,
+  setCanvasStickerSizeDataset,
   applyCanvasStickerTransform,
   isStickerShared,
   getTokenBindingSummary,
   bindCanvasMove,
+  bindCanvasSizeResize,
   applyLayoutToElement,
   bindMove,
   bindHeightResize,
@@ -645,7 +651,7 @@ registerJournalPageDropIntegration({
 function getStickerTemplateSize(page) {
   const meta = page?.getFlag?.(NS, FLAGS.page) || {};
   if (sanitizePlacementMode(meta.placementMode) === "canvas") {
-    const size = getCanvasStickerSize();
+    const size = getCanvasStickerSizeForMeta(meta);
     return { width: size.width, height: size.height };
   }
 
@@ -691,6 +697,7 @@ async function duplicateSticker(pageOrId) {
     tokenConnectorMode: getStickerTokenConnectorMode(meta),
     placementMode: sanitizePlacementMode(meta.placementMode),
     centerOnScreen: false,
+    canvasSizes: getCanvasSizes(meta),
     canvasPlacements: Object.fromEntries(
       Object.entries(getCanvasPlacements(meta)).map(([sceneId, position]) => {
         const gridSize = Number(game.scenes?.get(sceneId)?.grid?.size);
@@ -1279,7 +1286,7 @@ Hooks.on("getSceneControlButtons", registerStickerSceneControls);
 Hooks.on("renderSceneControls", bindPlayerStickerPrimaryControl);
 
 Hooks.once("ready", async () => {
-  console.info("Ginzzzu's Stickers | build 1.2.0");
+  console.info("Ginzzzu's Stickers | build 1.2.1");
   registerShareSocket();
 
   if (!isGM()) {

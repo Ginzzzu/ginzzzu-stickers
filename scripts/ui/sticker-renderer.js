@@ -36,10 +36,12 @@ export function createStickerRenderer({
   isPageVisibleForCurrentScene,
   createDefaultLayout,
   prepareStickerEntrance,
+  setCanvasStickerSizeDataset,
   applyCanvasStickerTransform,
   isStickerShared,
   getTokenBindingSummary,
   bindCanvasMove,
+  bindCanvasSizeResize,
   applyLayoutToElement,
   bindMove,
   bindHeightResize,
@@ -318,6 +320,7 @@ export function createStickerRenderer({
       element.dataset.canvasX = String(canvasPlacement.x);
       element.dataset.canvasY = String(canvasPlacement.y);
     }
+    if (placementMode === "canvas") setCanvasStickerSizeDataset(element, meta);
     element.classList.toggle("is-locked", meta.locked === true);
     element.classList.toggle("is-selected", stickerModuleState.selection.ids.has(page.id));
     element.setAttribute("aria-selected", stickerModuleState.selection.ids.has(page.id) ? "true" : "false");
@@ -481,6 +484,7 @@ export function createStickerRenderer({
       element.classList.toggle("is-collapsed", savedLayout.collapsed === true);
       applyCanvasStickerTransform(element);
       bindCanvasMove(element, header, page);
+      bindCanvasSizeResize(element, resizeCorner, page);
     } else {
       applyLayoutToElement(element, layout);
       bindMove(element, header);

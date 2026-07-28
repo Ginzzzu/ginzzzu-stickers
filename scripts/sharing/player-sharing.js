@@ -16,6 +16,7 @@ import { moduleState } from "../core/state.js";
 import {
   clamp,
   escapeHTML,
+  getCanvasSizes,
   getCanvasPlacements,
   getStickerLabelName,
   getStickerSceneIds,
@@ -26,6 +27,7 @@ import {
   isGM,
   normalizeStickerContentMarkup,
   sanitizeCanvasPlacements,
+  sanitizeCanvasSizes,
   sanitizeColor,
   sanitizeFontSize,
   sanitizeHighlightColor,
@@ -477,6 +479,7 @@ export function createPlayerSharing({
   function buildSharedStickerPayload(page) {
     const meta = page?.getFlag?.(NS, FLAGS.page) || {};
     const canvasSize = getCanvasStickerSize();
+    const canvasSizes = getCanvasSizes(meta);
     const placementMode = sanitizePlacementMode(meta.placementMode);
     const canvasPlacements = getCanvasPlacements(meta);
     return {
@@ -492,8 +495,10 @@ export function createPlayerSharing({
       canvasPlacements,
       placement: {
         mode: placementMode,
-        positions: canvasPlacements
+        positions: canvasPlacements,
+        sizes: canvasSizes
       },
+      canvasSizes,
       canvasSize: { width: canvasSize.width, height: canvasSize.height },
       scope: sanitizeScope(meta.scope),
       sceneIds: getStickerSceneIds(meta),
@@ -516,19 +521,28 @@ export function createPlayerSharing({
     if (Object.keys(nested).length) return nested;
     return sanitizeCanvasPlacements(payload?.canvasPlacements);
   }
+
+  function getSharedPayloadCanvasSizes(payload) {
+    const nested = sanitizeCanvasSizes(payload?.placement?.sizes);
+    if (Object.keys(nested).length) return nested;
+    return sanitizeCanvasSizes(payload?.canvasSizes);
+  }
   
   function normalizeSharedStickerPayload(payload) {
     if (!payload || typeof payload !== "object") return null;
     const placementMode = getSharedPayloadPlacementMode(payload);
     const canvasPlacements = getSharedPayloadCanvasPlacements(payload);
+    const canvasSizes = getSharedPayloadCanvasSizes(payload);
     return {
       ...payload,
       placementMode,
       canvasAnchored: placementMode === "canvas",
       canvasPlacements,
+      canvasSizes,
       placement: {
         mode: placementMode,
-        positions: canvasPlacements
+        positions: canvasPlacements,
+        sizes: canvasSizes
       }
     };
   }
@@ -659,7 +673,16 @@ export function createPlayerSharing({
     });
   }
   
-  function getPlayerCanvasStickerSize(_payload = null) {
+  function getPlayerCanvasStickerSize(payload = null, sceneId = canvas?.scene?.id) {
+    const custom = sceneId ? getSharedPayloadCanvasSizes(payload)[sceneId] : null;
+    if (custom) return custom;
+
+    const legacyWidth = Number(payload?.canvasSize?.width);
+    const legacyHeight = Number(payload?.canvasSize?.height);
+    if (Number.isFinite(legacyWidth) && Number.isFinite(legacyHeight)) {
+      return { width: legacyWidth, height: legacyHeight };
+    }
+
     const configured = getCanvasStickerSize();
     return {
       width: configured.width,
@@ -684,9 +707,11 @@ export function createPlayerSharing({
     }
     element.dataset.canvasX = String(placement.x);
     element.dataset.canvasY = String(placement.y);
+    const custom = getSharedPayloadCanvasSizes(payload)[canvas?.scene?.id] || null;
     const size = getPlayerCanvasStickerSize(payload);
     element.dataset.canvasWidth = String(size.width);
     element.dataset.canvasHeight = String(size.height);
+    element.dataset.canvasSizeCustom = custom ? "true" : "false";
     return true;
   }
   
@@ -699,9 +724,10 @@ export function createPlayerSharing({
       element.hidden = true;
       return;
     }
-    const size = getPlayerCanvasStickerSize();
-    const width = size.width;
-    const expandedHeight = size.height;
+    const configured = getCanvasStickerSize();
+    const custom = element.dataset.canvasSizeCustom === "true";
+    const width = custom ? Number(element.dataset.canvasWidth) : configured.width;
+    const expandedHeight = custom ? Number(element.dataset.canvasHeight) : configured.height;
     const collapsed = element.classList.contains("is-collapsed");
     const displayHeight = collapsed ? COLLAPSED_HEIGHT : expandedHeight;
     element.dataset.canvasWidth = String(width);
@@ -1080,6 +1106,7 @@ export function createPlayerSharing({
     buildSharedStickerPayload,
     getSharedPayloadPlacementMode,
     getSharedPayloadCanvasPlacements,
+    getSharedPayloadCanvasSizes,
     normalizeSharedStickerPayload,
     getSharedPayloadsForUser,
     emitShareSocket,

@@ -4,6 +4,8 @@ import {
   CANVAS_LAYER_ID,
   CANVAS_SCALE_MAX,
   CANVAS_SCALE_MIN,
+  CANVAS_STICKER_MAX_HEIGHT,
+  CANVAS_STICKER_MAX_WIDTH,
   CANVAS_STICKER_SIZES,
   COLLAPSED_HEIGHT,
   DEFAULT_HEIGHT,
@@ -20,6 +22,8 @@ import {
 import { moduleState } from "../core/state.js";
 import {
   clamp,
+  getCanvasSize,
+  getCanvasSizes,
   getCanvasPlacements,
   getLayoutAnchorState,
   getStickerSceneIds,
@@ -44,6 +48,38 @@ export function createStickerCanvasController({
   function getCanvasStickerSize() {
     const key = String(game.settings.get(NS, SETTINGS.canvasSize) || "normal");
     return CANVAS_STICKER_SIZES[key] || CANVAS_STICKER_SIZES.normal;
+  }
+
+  function getCanvasStickerSizeForMeta(meta, sceneId = canvas?.scene?.id) {
+    return getCanvasSize(meta, sceneId) || getCanvasStickerSize();
+  }
+
+  function setCanvasStickerSizeDataset(element, meta, sceneId = canvas?.scene?.id) {
+    if (!element) return getCanvasStickerSizeForMeta(meta, sceneId);
+    const customSize = getCanvasSize(meta, sceneId);
+    const size = customSize || getCanvasStickerSize();
+    element.dataset.canvasWidth = String(size.width);
+    element.dataset.canvasHeight = String(size.height);
+    element.dataset.canvasSizeCustom = customSize ? "true" : "false";
+    return size;
+  }
+
+  function getCanvasStickerElementSize(element) {
+    if (element?.dataset?.canvasSizeCustom !== "true") {
+      const configured = getCanvasStickerSize();
+      if (element) {
+        element.dataset.canvasWidth = String(configured.width);
+        element.dataset.canvasHeight = String(configured.height);
+      }
+      return configured;
+    }
+
+    const width = Number(element?.dataset?.canvasWidth);
+    const height = Number(element?.dataset?.canvasHeight);
+    return {
+      width: clamp(width, MIN_WIDTH, CANVAS_STICKER_MAX_WIDTH),
+      height: clamp(height, MIN_HEIGHT, CANVAS_STICKER_MAX_HEIGHT)
+    };
   }
 
   function getViewportLimits(width, height) {
@@ -509,7 +545,7 @@ export function createStickerCanvasController({
       element.hidden = true;
       return;
     }
-    const size = getCanvasStickerSize();
+    const size = getCanvasStickerElementSize(element);
     const scale = getCanvasStickerScale();
     element.hidden = false;
     element.style.width = `${size.width}px`;
@@ -1065,6 +1101,140 @@ export function createStickerCanvasController({
     });
   }
 
+  function bindCanvasSizeResize(element, handle, page) {
+    handle.addEventListener("pointerdown", event => {
+      if (event.button !== 0 || !isGM()) return;
+      if (element.classList.contains("is-locked") || element.classList.contains("is-collapsed")) return;
+
+      const sceneId = canvas?.scene?.id;
+      const startCanvasX = Number(element.dataset.canvasX);
+      const startCanvasY = Number(element.dataset.canvasY);
+      if (!sceneId || !Number.isFinite(startCanvasX) || !Number.isFinite(startCanvasY)) return;
+
+      event.preventDefault();
+      event.stopPropagation();
+      bringToFront(element);
+      handle.setPointerCapture?.(event.pointerId);
+
+      const scale = getCanvasStickerScale();
+      const startWasCustom = element.dataset.canvasSizeCustom === "true";
+      const startSize = getCanvasStickerElementSize(element);
+      const startAnchorClient = canvasPointToClient({ x: startCanvasX, y: startCanvasY });
+      const startX = event.clientX;
+      const startY = event.clientY;
+      let latest = {
+        width: startSize.width,
+        height: startSize.height,
+        x: startCanvasX,
+        y: startCanvasY
+      };
+      let didResize = false;
+
+      element.classList.add("is-resizing");
+      document.body.classList.add("threeo-sticker-interacting");
+
+      const onMove = moveEvent => {
+        const deltaX = (moveEvent.clientX - startX) / scale;
+        const deltaY = (moveEvent.clientY - startY) / scale;
+        const nextWidth = clamp(
+          startSize.width + deltaX,
+          MIN_WIDTH,
+          CANVAS_STICKER_MAX_WIDTH
+        );
+        const nextHeight = clamp(
+          startSize.height + deltaY,
+          MIN_HEIGHT,
+          CANVAS_STICKER_MAX_HEIGHT
+        );
+        const widthDelta = nextWidth - startSize.width;
+        const shiftedAnchor = startAnchorClient
+          ? clientPointToCanvas({
+            x: startAnchorClient.x + ((widthDelta * scale) / 2),
+            y: startAnchorClient.y
+          })
+          : null;
+        const nextX = Number.isFinite(shiftedAnchor?.x)
+          ? shiftedAnchor.x
+          : startCanvasX + (widthDelta / 2);
+
+        latest = {
+          width: Math.round(nextWidth * 100) / 100,
+          height: Math.round(nextHeight * 100) / 100,
+          x: Math.round(nextX * 100) / 100,
+          y: startCanvasY
+        };
+        didResize = Math.abs(latest.width - startSize.width) >= 0.5
+          || Math.abs(latest.height - startSize.height) >= 0.5;
+
+        element.dataset.canvasWidth = String(latest.width);
+        element.dataset.canvasHeight = String(latest.height);
+        element.dataset.canvasSizeCustom = "true";
+        element.dataset.canvasX = String(latest.x);
+        element.dataset.canvasY = String(latest.y);
+        applyCanvasStickerTransform(element);
+      };
+
+      const onEnd = async endEvent => {
+        handle.releasePointerCapture?.(endEvent.pointerId);
+        handle.removeEventListener("pointermove", onMove);
+        handle.removeEventListener("pointerup", onEnd);
+        handle.removeEventListener("pointercancel", onEnd);
+        element.classList.remove("is-resizing");
+        document.body.classList.remove("threeo-sticker-interacting");
+
+        if (!didResize) {
+          element.dataset.canvasWidth = String(startSize.width);
+          element.dataset.canvasHeight = String(startSize.height);
+          element.dataset.canvasSizeCustom = startWasCustom ? "true" : "false";
+          element.dataset.canvasX = String(startCanvasX);
+          element.dataset.canvasY = String(startCanvasY);
+          applyCanvasStickerTransform(element);
+          return;
+        }
+
+        const stickerPage = resolveStickerPage(page || element.dataset.pageId);
+        if (!stickerPage) {
+          element.dataset.canvasWidth = String(startSize.width);
+          element.dataset.canvasHeight = String(startSize.height);
+          element.dataset.canvasSizeCustom = startWasCustom ? "true" : "false";
+          element.dataset.canvasX = String(startCanvasX);
+          element.dataset.canvasY = String(startCanvasY);
+          applyCanvasStickerTransform(element);
+          return;
+        }
+        const meta = stickerPage.getFlag(NS, FLAGS.page) || {};
+        moduleState.editor.locallyUpdatingPageIds.add(stickerPage.id);
+        try {
+          await updateSticker(stickerPage, {
+            canvasPlacements: {
+              ...getCanvasPlacements(meta),
+              [sceneId]: { x: latest.x, y: latest.y }
+            },
+            canvasSizes: {
+              ...getCanvasSizes(meta),
+              [sceneId]: { width: latest.width, height: latest.height }
+            }
+          });
+          refreshStickerCatalog();
+        } catch (error) {
+          element.dataset.canvasWidth = String(startSize.width);
+          element.dataset.canvasHeight = String(startSize.height);
+          element.dataset.canvasSizeCustom = startWasCustom ? "true" : "false";
+          element.dataset.canvasX = String(startCanvasX);
+          element.dataset.canvasY = String(startCanvasY);
+          applyCanvasStickerTransform(element);
+          console.error(i18n("LOG.SAVE_SIZE_FAILED"), error);
+        } finally {
+          moduleState.editor.locallyUpdatingPageIds.delete(stickerPage.id);
+        }
+      };
+
+      handle.addEventListener("pointermove", onMove);
+      handle.addEventListener("pointerup", onEnd);
+      handle.addEventListener("pointercancel", onEnd);
+    });
+  }
+
   function bindHeightResize(element, handle) {
     handle.addEventListener("pointerdown", event => {
       if (event.button !== 0) return;
@@ -1165,6 +1335,9 @@ export function createStickerCanvasController({
   return {
     getBaseWidth,
     getCanvasStickerSize,
+    getCanvasStickerSizeForMeta,
+    setCanvasStickerSizeDataset,
+    getCanvasStickerElementSize,
     getViewportLimits,
     isVisibleInterfaceElement,
     getFirstVisibleInterfaceRect,
@@ -1217,6 +1390,7 @@ export function createStickerCanvasController({
     bringToFront,
     bindMove,
     bindCanvasMove,
+    bindCanvasSizeResize,
     bindHeightResize,
     bindSizeResize
   };

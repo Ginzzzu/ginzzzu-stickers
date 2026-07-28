@@ -1,7 +1,7 @@
 export const NS = "ginzzzu-stickers";
 export const LEGACY_NS = "ginzzzu-threeO";
 export const I18N_ROOT = "GINZZU_STICKERS.STICKERS";
-export const SCHEMA_VERSION = 7;
+export const SCHEMA_VERSION = 8;
 
 export const LAYER_ID = "threeo-stickers-layer";
 export const CANVAS_LAYER_ID = "threeo-canvas-stickers-layer";
@@ -28,6 +28,8 @@ export const PLAYER_DISMISS_STORAGE_PREFIX = `${NS}.dismissedPlayerShares`;
 export const PLAYER_VISIBILITY_STORAGE_PREFIX = `${NS}.playerSceneVisibility`;
 export const CANVAS_SCALE_MIN = 0.55;
 export const CANVAS_SCALE_MAX = 1;
+export const CANVAS_STICKER_MAX_WIDTH = 4096;
+export const CANVAS_STICKER_MAX_HEIGHT = 4096;
 
 export const CANVAS_STICKER_SIZES = Object.freeze({
   compact: Object.freeze({ width: 220, height: 160 }),

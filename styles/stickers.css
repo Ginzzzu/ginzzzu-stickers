@@ -114,6 +114,8 @@
 
 .threeo-sticker.is-canvas-anchored {
   transform-origin: 0 0;
+  max-width: none;
+  max-height: none;
   will-change: left, top, transform;
   box-shadow:
     3px 5px 9px rgba(0, 0, 0, 0.19),
@@ -840,7 +842,6 @@ body.threeo-sticker-group-moving .threeo-sticker.is-selected {
 .threeo-sticker.is-locked .threeo-sticker__resize,
 .threeo-sticker.is-locked .threeo-sticker__resize-corner,
 .threeo-sticker.is-canvas-anchored .threeo-sticker__resize,
-.threeo-sticker.is-canvas-anchored .threeo-sticker__resize-corner,
 .threeo-sticker.is-collapsed .threeo-sticker__resize,
 .threeo-sticker.is-collapsed .threeo-sticker__resize-corner {
   display: none;

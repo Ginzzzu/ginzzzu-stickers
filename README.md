@@ -1,4 +1,5 @@
 # Ginzzzu’s Stickers
+
 [![Downloads](https://img.shields.io/github/downloads/Ginzzzu/ginzzzu-stickers/total)](https://github.com/Ginzzzu/ginzzzu-stickers/releases)
 ![Downloads Latest](https://img.shields.io/github/downloads/Ginzzzu/ginzzzu-stickers/latest/total)
 
@@ -7,14 +8,6 @@
 **Ginzzzu’s Stickers** is a system-independent module for **Foundry Virtual Tabletop 14** that turns Journal pages into interactive sticky notes displayed directly in the game interface.
 
 Use stickers to prepare sessions, keep NPC notes, track clues and tasks, organize locations and encounters, attach information to scenes or tokens, and reveal either the entire sticker or only selected parts to players.
-
-<p align="center">
-  <img
-    src=".github/assets/ginzzzu-stickers-preview.jpg"
-    alt="Ginzzzu’s Stickers"
-    width="900"
-  >
-</p>
 
 ## Highlights
 
@@ -86,6 +79,8 @@ A sticker can be placed in one of two modes:
 
 - **On Screen** — stays in the interface while the map is panned or zoomed.
 - **On Map** — is anchored to scene coordinates and moves and scales with the canvas.
+
+On Map stickers use the configured map-sticker size when first placed. The GM can then drag the existing folded corner in the lower-right to resize each sticker manually. The custom width and height are saved separately for each Scene and continue to scale with the canvas.
 
 Use the placement icon before the sticker title to switch between the two modes.
 

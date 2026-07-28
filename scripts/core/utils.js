@@ -3,9 +3,13 @@ import {
   ALLOWED_FONT_SIZES,
   ALLOWED_HIGHLIGHT_COLORS,
   ALLOWED_LABELS,
+  CANVAS_STICKER_MAX_HEIGHT,
+  CANVAS_STICKER_MAX_WIDTH,
   CHECKLIST_CLASS,
   I18N_ROOT,
   MAX_STICKER_LABELS,
+  MIN_HEIGHT,
+  MIN_WIDTH,
   NS,
   PLACEMENT_MODES,
   SETTINGS,
@@ -64,6 +68,31 @@ export function getCanvasPlacements(meta) {
 export function getCanvasPlacement(meta, sceneId = canvas?.scene?.id) {
   if (!sceneId) return null;
   return getCanvasPlacements(meta)[sceneId] || null;
+}
+
+export function sanitizeCanvasSizes(sizes) {
+  if (!sizes || typeof sizes !== "object" || Array.isArray(sizes)) return {};
+  const normalized = {};
+  for (const [sceneId, size] of Object.entries(sizes)) {
+    const id = String(sceneId || "").trim();
+    const width = Number(size?.width);
+    const height = Number(size?.height);
+    if (!id || !Number.isFinite(width) || !Number.isFinite(height)) continue;
+    normalized[id] = {
+      width: Math.round(clamp(width, MIN_WIDTH, CANVAS_STICKER_MAX_WIDTH) * 100) / 100,
+      height: Math.round(clamp(height, MIN_HEIGHT, CANVAS_STICKER_MAX_HEIGHT) * 100) / 100
+    };
+  }
+  return normalized;
+}
+
+export function getCanvasSizes(meta) {
+  return sanitizeCanvasSizes(meta?.canvasSizes);
+}
+
+export function getCanvasSize(meta, sceneId = canvas?.scene?.id) {
+  if (!sceneId) return null;
+  return getCanvasSizes(meta)[sceneId] || null;
 }
 
 export function sanitizeSceneIds(sceneIds, legacySceneId = null) {

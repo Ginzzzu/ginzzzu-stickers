@@ -14,6 +14,7 @@ import {
   isGM,
   normalizeStickerContentMarkup,
   sanitizeCanvasPlacements,
+  sanitizeCanvasSizes,
   sanitizeColor,
   sanitizeFontSize,
   sanitizeHighlightColor,
@@ -310,6 +311,7 @@ export function createStickerRepository({
     tokenConnectorMode = null,
     placementMode = "screen",
     canvasPlacements = {},
+    canvasSizes = {},
     centerOnScreen = true,
     screenPosition = null,
     sourcePageUuid = null,
@@ -368,6 +370,7 @@ export function createStickerRepository({
             labels: normalizedLabels,
             placementMode: normalizedPlacementMode,
             canvasPlacements: sanitizeCanvasPlacements(canvasPlacements),
+            canvasSizes: sanitizeCanvasSizes(canvasSizes),
             share: sanitizeShareConfig(null),
             tokenBinding: sanitizeTokenBinding(tokenBinding),
             tokenConnectorMode: sanitizeTokenConnectorMode(tokenConnectorMode, getDefaultTokenConnectorMode()),
@@ -469,6 +472,10 @@ export function createStickerRepository({
       currentMeta.canvasPlacements = sanitizeCanvasPlacements(changes.canvasPlacements);
       metaChanged = true;
     }
+    if (Object.hasOwn(changes, "canvasSizes")) {
+      currentMeta.canvasSizes = sanitizeCanvasSizes(changes.canvasSizes);
+      metaChanged = true;
+    }
 
     if (Object.hasOwn(changes, "scope") || Object.hasOwn(changes, "sceneIds") || Object.hasOwn(changes, "sceneId")) {
       let nextScope = Object.hasOwn(changes, "scope")
@@ -558,6 +565,7 @@ export function createStickerRepository({
         labels: sanitizeLabels(current.labels),
         placementMode: sanitizePlacementMode(current.placementMode),
         canvasPlacements: sanitizeCanvasPlacements(current.canvasPlacements),
+        canvasSizes: sanitizeCanvasSizes(current.canvasSizes),
         share: sanitizeShareConfig(current.share),
         tokenBinding: validateTokenBindingAgainstWorld(current.tokenBinding),
         tokenConnectorMode: getStickerTokenConnectorMode(current)
@@ -565,6 +573,9 @@ export function createStickerRepository({
 
       normalized.canvasPlacements = Object.fromEntries(
         Object.entries(normalized.canvasPlacements).filter(([sceneId]) => validSceneIds.has(sceneId))
+      );
+      normalized.canvasSizes = Object.fromEntries(
+        Object.entries(normalized.canvasSizes).filter(([sceneId]) => validSceneIds.has(sceneId))
       );
 
       let validAssignedSceneIds = getStickerSceneIds(current).filter(sceneId => validSceneIds.has(sceneId));

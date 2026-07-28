@@ -3,6 +3,7 @@ import { moduleState } from "../core/state.js";
 import {
   escapeHTML,
   getCanvasPlacements,
+  getCanvasSizes,
   getStickerSceneIds,
   i18n,
   sanitizePlacementMode,
@@ -507,6 +508,9 @@ export function createStickerDialogs({
         sceneIds: [...assigned],
         canvasPlacements: Object.fromEntries(
           Object.entries(getCanvasPlacements(meta)).filter(([sceneId]) => assigned.has(sceneId))
+        ),
+        canvasSizes: Object.fromEntries(
+          Object.entries(getCanvasSizes(meta)).filter(([sceneId]) => assigned.has(sceneId))
         )
       };
     }
