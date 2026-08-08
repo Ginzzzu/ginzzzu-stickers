@@ -38,6 +38,21 @@ Use stickers to prepare sessions, keep NPC notes, track clues and tasks, organiz
 - Assign up to five semantic labels to a sticker.
 - Collapse, lock, duplicate, hide, restore, or delete stickers.
 
+### Markdown-style typing shortcuts
+
+While editing a sticker, common Markdown markers typed at the start of a line are converted immediately into the existing rich-text format:
+
+- `# `, `## `, `### `, `#### ` → headings;
+- `- ` or `* ` → bulleted list;
+- `1. ` → numbered list;
+- `> ` → block quote;
+- `- [ ] ` → interactive checklist item;
+- `- [x] ` → checked interactive checklist item.
+
+The module still stores normal HTML rather than Markdown, so these shortcuts work with partial sharing, Foundry document links, checklists, templates, and the existing autosave system.
+
+Type `- [ ] ` or `- [x] ` normally: `- ` first starts a bullet item, and completing `[ ] ` or `[x] ` immediately promotes that item to the interactive checklist format.
+
 ### Custom sticker templates
 
 The GM can create reusable templates from any finished sticker:

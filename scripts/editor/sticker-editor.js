@@ -11,6 +11,7 @@ import {
   MAX_STICKER_LABELS
 } from "../core/constants.js";
 import { moduleState } from "../core/state.js";
+import { createMarkdownShortcutController } from "./markdown-shortcuts.js";
 import {
   buildChecklistHTML,
   escapeHTML,
@@ -30,6 +31,9 @@ export function createStickerEditor({
   decorateMasterContentVisibility
 }) {
   let outsideSaveBound = false;
+  const markdownShortcuts = createMarkdownShortcutController({
+    onChange: element => markEditorChanged(element)
+  });
   function renderStickerLabelMarkers(container, labels) {
     if (!container) return;
     container.replaceChildren();
@@ -825,6 +829,7 @@ export function createStickerEditor({
       content.innerHTML = rawContent;
       content.setAttribute("contenteditable", "true");
       content.setAttribute("spellcheck", "true");
+      markdownShortcuts.bind(element, content);
       content.focus({ preventScroll: true });
       placeCaretAtEnd(content);
     }
