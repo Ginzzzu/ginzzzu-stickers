@@ -112,6 +112,11 @@
     border-color 160ms ease;
 }
 
+.threeo-sticker.is-compact {
+  min-width: min(160px, calc(100vw - 24px));
+  min-height: min(48px, calc(100vh - 24px));
+}
+
 .threeo-sticker.is-canvas-anchored {
   transform-origin: 0 0;
   max-width: none;
@@ -238,6 +243,57 @@
   min-height: 22px;
   margin-top: 2px;
   padding: 0 7px 3px;
+  transition:
+    max-height 180ms ease,
+    min-height 180ms ease,
+    opacity 140ms ease,
+    padding 180ms ease,
+    margin 180ms ease;
+}
+
+.threeo-sticker.is-compact:not(.is-collapsed) .threeo-sticker__header {
+  min-height: 28px;
+}
+
+.threeo-sticker.is-compact:not(.is-collapsed) .threeo-sticker__header-main {
+  min-height: 28px;
+  padding: 3px 7px;
+}
+
+.threeo-sticker.is-compact:not(.is-collapsed) .threeo-sticker__quickbar {
+  max-height: 0;
+  min-height: 0;
+  margin-top: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.threeo-sticker.is-compact:not(.is-collapsed) .threeo-sticker__header:is(:hover, :focus-within) {
+  min-height: 51px;
+}
+
+.threeo-sticker.is-compact:not(.is-collapsed) .threeo-sticker__header:is(:hover, :focus-within) .threeo-sticker__header-main {
+  padding-bottom: 0;
+}
+
+.threeo-sticker.is-compact:not(.is-collapsed) .threeo-sticker__header:is(:hover, :focus-within) .threeo-sticker__quickbar {
+  max-height: 28px;
+  min-height: 22px;
+  margin-top: 2px;
+  padding: 0 7px 3px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.threeo-sticker.is-compact .threeo-sticker__content {
+  padding: 5px 8px 10px;
+}
+
+.threeo-sticker.is-compact .threeo-sticker__drop-hint {
+  inset: 32px 7px 10px;
 }
 
 .threeo-sticker__quick-actions {
@@ -412,6 +468,13 @@
 
 .threeo-sticker__content > :last-child {
   margin-bottom: 0;
+}
+
+.threeo-sticker__content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 2px;
+  display: block;
 }
 
 .threeo-sticker__content .threeo-checklist {
@@ -908,6 +971,7 @@ body.threeo-sticker-group-moving .threeo-sticker.is-selected {
 @media (prefers-reduced-motion: reduce) {
   .threeo-sticker,
   .threeo-sticker__header,
+  .threeo-sticker__quickbar,
   .threeo-sticker__content,
   .threeo-sticker__status {
     transition: none !important;

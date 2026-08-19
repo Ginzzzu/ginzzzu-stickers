@@ -34,9 +34,19 @@ Use stickers to prepare sessions, keep NPC notes, track clues and tasks, organiz
 - Edit the title and content directly on the sticker.
 - Save with `Ctrl+S`, the confirmation button, or by clicking outside the editor.
 - Change sticker color, bold-text marker color, text size, width, and height.
+- Switch between **Standard** (full header) and **Compact** (minimal header) view modes.
 - Add checklists and Foundry document links.
 - Assign up to five semantic labels to a sticker.
 - Collapse, lock, duplicate, hide, restore, or delete stickers.
+
+### Compact view (Minimal UI)
+
+For DM-only reference images, PDF cutouts, or stickers that should occupy minimal screen space:
+
+- **Slim single-row header:** In idle state, the header is reduced to a slim ~28px bar showing only the placement toggle, title, lock, and menu.
+- **Hover-revealed quick actions:** Hovering over or focusing on the header smoothly expands the quick-action row (player sharing, scene assignments, token links, and label markers).
+- **Optimized for images and cutouts:** Supports smaller dimensions down to 160 × 48 px with tighter content padding and responsive image scaling (`max-width: 100%`).
+- **Global and per-sticker control:** Set the world default in module settings (**Sticker Header Style: Default**) or toggle between Standard and Compact view on any individual sticker via its three-dot menu (**Header View**).
 
 ### Markdown-style typing shortcuts
 
@@ -73,6 +83,7 @@ A custom template stores:
 - sticker title and content;
 - color and marker settings;
 - font size;
+- header view mode (standard or compact);
 - labels and icon;
 - width and height.
 

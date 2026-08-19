@@ -2,6 +2,7 @@ import {
   ALLOWED_COLORS,
   ALLOWED_FONT_SIZES,
   ALLOWED_LABELS,
+  ALLOWED_UI_MODES,
   AUTO_LAYOUT_GAP,
   AUTO_LAYOUT_UI_GAP,
   CANVAS_LAYER_ID,
@@ -13,7 +14,9 @@ import {
   LAYER_ID,
   MENU_ID,
   MIN_HEIGHT,
+  MIN_HEIGHT_COMPACT,
   MIN_WIDTH,
+  MIN_WIDTH_COMPACT,
   NS,
   PLACEMENT_MODES,
   PLAYER_CANVAS_LAYER_ID,
@@ -44,7 +47,8 @@ import {
   sanitizePlacementMode,
   sanitizeScope,
   sanitizeTokenBinding,
-  sanitizeTokenConnectorMode
+  sanitizeTokenConnectorMode,
+  sanitizeUiMode
 } from "./core/utils.js";
 import { moduleState } from "./core/state.js";
 import {
@@ -664,14 +668,17 @@ function getStickerTemplateSize(page) {
 
   const element = page?.id ? getStickerElement(page.id) : null;
   if (element) {
+    const isCompact = element.classList.contains("is-compact");
+    const minW = isCompact ? MIN_WIDTH_COMPACT : MIN_WIDTH;
+    const minH = isCompact ? MIN_HEIGHT_COMPACT : MIN_HEIGHT;
     const width = Number.parseFloat(element.style.width) || element.offsetWidth || getBaseWidth();
     const height = Number(element.dataset.expandedHeight)
       || Number.parseFloat(element.style.height)
       || element.offsetHeight
       || DEFAULT_HEIGHT;
     return {
-      width: Math.max(MIN_WIDTH, Math.round(width)),
-      height: Math.max(MIN_HEIGHT, Math.round(height))
+      width: Math.max(minW, Math.round(width)),
+      height: Math.max(minH, Math.round(height))
     };
   }
 
@@ -693,6 +700,7 @@ async function duplicateSticker(pageOrId) {
     fontSize: sanitizeFontSize(meta.fontSize),
     highlightColor: sanitizeHighlightColor(meta.highlightColor),
     labels: sanitizeLabels(meta.labels),
+    uiMode: sanitizeUiMode(meta.uiMode),
     tokenBinding: getStickerTokenBinding(meta),
     tokenConnectorMode: getStickerTokenConnectorMode(meta),
     placementMode: sanitizePlacementMode(meta.placementMode),
@@ -797,13 +805,15 @@ async function collectOnScreen() {
   const elements = Array.from(layer.querySelectorAll(`.${STICKER_CLASS}`));
 
   elements.forEach((element, index) => {
+    const isCompact = element.classList.contains("is-compact");
+    const minH = isCompact ? MIN_HEIGHT_COMPACT : MIN_HEIGHT;
     const rect = getElementRect(element);
     const collapsed = element.classList.contains("is-collapsed");
     const expandedHeight = collapsed
       ? (Number(element.dataset.expandedHeight) || DEFAULT_HEIGHT)
       : rect.height;
     const width = Math.min(rect.width, Math.max(1, window.innerWidth - SAFE_MARGIN * 2));
-    const height = Math.min(expandedHeight, Math.max(MIN_HEIGHT, window.innerHeight - SAFE_MARGIN * 2));
+    const height = Math.min(expandedHeight, Math.max(minH, window.innerHeight - SAFE_MARGIN * 2));
     const displayHeight = collapsed ? COLLAPSED_HEIGHT : height;
     const fallback = denormalizeLayout(createDefaultLayout(index));
     const limits = getViewportLimits(width, displayHeight);
@@ -860,7 +870,7 @@ function getAutomaticLayoutEntries(elements, { collapse = false } = {}) {
 function planGridLayout(entries) {
   const gap = AUTO_LAYOUT_GAP;
   const workspace = getAutomaticLayoutWorkspace();
-  const maxWidth = Math.max(...entries.map(entry => entry.width), MIN_WIDTH);
+  const maxWidth = Math.max(...entries.map(entry => entry.width), MIN_WIDTH_COMPACT);
   const maxHeight = Math.max(...entries.map(entry => entry.displayHeight), COLLAPSED_HEIGHT);
   const columns = Math.max(1, Math.floor((workspace.width + gap) / (maxWidth + gap)));
 
@@ -937,7 +947,7 @@ function planCollapsedTopLayout(entries) {
   const navigationRect = getSceneNavigationInterfaceRect();
   const minimumEntryWidth = Math.min(
     ...entries.map(entry => entry.width),
-    MIN_WIDTH
+    MIN_WIDTH_COMPACT
   );
 
   const workspace = { ...baseWorkspace };
@@ -1272,9 +1282,12 @@ const publicApi = {
     TOKEN_BINDING_MODES: Object.freeze([...TOKEN_BINDING_MODES]),
     TOKEN_CONNECTOR_MODES: Object.freeze([...TOKEN_CONNECTOR_MODES]),
     TOKEN_TARGET_KINDS: Object.freeze([...TOKEN_TARGET_KINDS]),
+    UI_MODES: Object.freeze([...ALLOWED_UI_MODES]),
     EDGE_SNAP_DISTANCE,
     MIN_WIDTH,
-    MIN_HEIGHT
+    MIN_WIDTH_COMPACT,
+    MIN_HEIGHT,
+    MIN_HEIGHT_COMPACT
   })
 };
 
@@ -1286,7 +1299,7 @@ Hooks.on("getSceneControlButtons", registerStickerSceneControls);
 Hooks.on("renderSceneControls", bindPlayerStickerPrimaryControl);
 
 Hooks.once("ready", async () => {
-  console.info("Ginzzzu's Stickers | build 1.3.0");
+  console.info("Ginzzzu's Stickers | build 1.4.0");
   registerShareSocket();
 
   if (!isGM()) {

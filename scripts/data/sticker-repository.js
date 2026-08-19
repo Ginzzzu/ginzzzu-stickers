@@ -26,7 +26,8 @@ import {
   sanitizeTokenBinding,
   getDefaultTokenConnectorMode,
   getStickerTokenConnectorMode,
-  sanitizeTokenConnectorMode
+  sanitizeTokenConnectorMode,
+  sanitizeUiMode
 } from "../core/utils.js";
 import { createJournalOrganizationService } from "./journal-organization.js";
 import { getWorldLayout, writeWorldLayout } from "./layout-store.js";
@@ -307,6 +308,7 @@ export function createStickerRepository({
     fontSize = "normal",
     highlightColor = "yellow",
     labels = [],
+    uiMode = null,
     tokenBinding = null,
     tokenConnectorMode = null,
     placementMode = "screen",
@@ -337,6 +339,8 @@ export function createStickerRepository({
     );
     const normalizedLabels = sanitizeLabels(labels);
     const normalizedPlacementMode = sanitizePlacementMode(placementMode);
+    const defaultUiMode = game.settings.get(NS, SETTINGS.defaultUiMode) || "standard";
+    const normalizedUiMode = sanitizeUiMode(uiMode || defaultUiMode);
     const normalizedSourcePageUuid = String(sourcePageUuid || "").trim();
     const journalPlacement = await prepareStickerPagePlacement(journal, normalizedLabels);
     const pageId = foundry.utils.randomID();
@@ -368,6 +372,7 @@ export function createStickerRepository({
             fontSize: sanitizeFontSize(fontSize),
             highlightColor: sanitizeHighlightColor(highlightColor),
             labels: normalizedLabels,
+            uiMode: normalizedUiMode,
             placementMode: normalizedPlacementMode,
             canvasPlacements: sanitizeCanvasPlacements(canvasPlacements),
             canvasSizes: sanitizeCanvasSizes(canvasSizes),
@@ -450,6 +455,10 @@ export function createStickerRepository({
     }
     if (Object.hasOwn(changes, "labels")) {
       currentMeta.labels = sanitizeLabels(changes.labels);
+      metaChanged = true;
+    }
+    if (Object.hasOwn(changes, "uiMode")) {
+      currentMeta.uiMode = sanitizeUiMode(changes.uiMode);
       metaChanged = true;
     }
     if (Object.hasOwn(changes, "share")) {
@@ -563,6 +572,7 @@ export function createStickerRepository({
         fontSize: sanitizeFontSize(current.fontSize),
         highlightColor: sanitizeHighlightColor(current.highlightColor),
         labels: sanitizeLabels(current.labels),
+        uiMode: sanitizeUiMode(current.uiMode),
         placementMode: sanitizePlacementMode(current.placementMode),
         canvasPlacements: sanitizeCanvasPlacements(current.canvasPlacements),
         canvasSizes: sanitizeCanvasSizes(current.canvasSizes),

@@ -23,7 +23,8 @@ import {
   sanitizeHighlightColor,
   sanitizeLabels,
   sanitizePlacementMode,
-  sanitizeScope
+  sanitizeScope,
+  sanitizeUiMode
 } from "../core/utils.js";
 import { getWorldLayout, writeWorldLayout } from "../data/layout-store.js";
 
@@ -312,6 +313,9 @@ export function createStickerRenderer({
     element.dataset.fontSize = sanitizeFontSize(meta.fontSize);
     element.dataset.highlightColor = sanitizeHighlightColor(meta.highlightColor);
     element.dataset.labels = sanitizeLabels(meta.labels).join(" ");
+    const uiMode = sanitizeUiMode(meta.uiMode);
+    element.dataset.uiMode = uiMode;
+    element.classList.toggle("is-compact", uiMode === "compact");
     const placementMode = sanitizePlacementMode(meta.placementMode);
     const canvasPlacement = placementMode === "canvas" ? getCanvasPlacement(meta) : null;
     element.dataset.placementMode = placementMode;

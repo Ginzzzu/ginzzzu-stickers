@@ -3,13 +3,16 @@ import {
   ALLOWED_FONT_SIZES,
   ALLOWED_HIGHLIGHT_COLORS,
   ALLOWED_LABELS,
+  ALLOWED_UI_MODES,
   CANVAS_STICKER_MAX_HEIGHT,
   CANVAS_STICKER_MAX_WIDTH,
   CHECKLIST_CLASS,
   I18N_ROOT,
   MAX_STICKER_LABELS,
   MIN_HEIGHT,
+  MIN_HEIGHT_COMPACT,
   MIN_WIDTH,
+  MIN_WIDTH_COMPACT,
   NS,
   PLACEMENT_MODES,
   SETTINGS,
@@ -43,6 +46,10 @@ export function sanitizeScope(scope) {
 
 export function sanitizePlacementMode(mode) {
   return PLACEMENT_MODES.has(mode) ? mode : "screen";
+}
+
+export function sanitizeUiMode(mode) {
+  return ALLOWED_UI_MODES.has(mode) ? mode : "standard";
 }
 
 export function sanitizeCanvasPlacements(placements) {
@@ -79,8 +86,8 @@ export function sanitizeCanvasSizes(sizes) {
     const height = Number(size?.height);
     if (!id || !Number.isFinite(width) || !Number.isFinite(height)) continue;
     normalized[id] = {
-      width: Math.round(clamp(width, MIN_WIDTH, CANVAS_STICKER_MAX_WIDTH) * 100) / 100,
-      height: Math.round(clamp(height, MIN_HEIGHT, CANVAS_STICKER_MAX_HEIGHT) * 100) / 100
+      width: Math.round(clamp(width, MIN_WIDTH_COMPACT, CANVAS_STICKER_MAX_WIDTH) * 100) / 100,
+      height: Math.round(clamp(height, MIN_HEIGHT_COMPACT, CANVAS_STICKER_MAX_HEIGHT) * 100) / 100
     };
   }
   return normalized;

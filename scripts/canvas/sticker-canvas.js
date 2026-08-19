@@ -13,7 +13,9 @@ import {
   FLAGS,
   LAYER_ID,
   MIN_HEIGHT,
+  MIN_HEIGHT_COMPACT,
   MIN_WIDTH,
+  MIN_WIDTH_COMPACT,
   NS,
   SAFE_MARGIN,
   SETTINGS,
@@ -221,7 +223,7 @@ export function createStickerCanvasController({
       workspace.bottom = Math.min(workspace.bottom, Math.floor(hotbarRect.top - AUTO_LAYOUT_UI_GAP));
     }
 
-    const minimumWidth = Math.min(MIN_WIDTH, Math.max(1, window.innerWidth - SAFE_MARGIN * 2));
+    const minimumWidth = Math.min(MIN_WIDTH_COMPACT, Math.max(1, window.innerWidth - SAFE_MARGIN * 2));
     const minimumHeight = Math.min(COLLAPSED_HEIGHT, Math.max(1, window.innerHeight - SAFE_MARGIN * 2));
     if (workspace.right - workspace.left < minimumWidth) {
       workspace.left = SAFE_MARGIN;
@@ -281,12 +283,12 @@ export function createStickerCanvasController({
     const viewportHeight = Math.max(1, window.innerHeight - (SAFE_MARGIN * 2));
     const width = clamp(
       Number(layout?.width) || getBaseWidth(),
-      Math.min(220, viewportWidth),
+      Math.min(MIN_WIDTH_COMPACT, viewportWidth),
       viewportWidth
     );
     const height = clamp(
       Number(layout?.height) || DEFAULT_HEIGHT,
-      Math.min(MIN_HEIGHT, viewportHeight),
+      Math.min(MIN_HEIGHT_COMPACT, viewportHeight),
       viewportHeight
     );
     const collapsed = layout?.collapsed === true;
@@ -317,7 +319,7 @@ export function createStickerCanvasController({
   function createDefaultLayout(index) {
     const viewportWidth = Math.max(1, window.innerWidth - (SAFE_MARGIN * 2));
     const viewportHeight = Math.max(1, window.innerHeight - (SAFE_MARGIN * 2));
-    const width = clamp(getBaseWidth(), Math.min(220, viewportWidth), viewportWidth);
+    const width = clamp(getBaseWidth(), Math.min(MIN_WIDTH_COMPACT, viewportWidth), viewportWidth);
     const height = clamp(DEFAULT_HEIGHT, Math.min(MIN_HEIGHT, viewportHeight), viewportHeight);
     const gap = 18;
     const columns = Math.max(1, Math.floor((viewportWidth + gap) / (width + gap)));
@@ -341,12 +343,12 @@ export function createStickerCanvasController({
     const viewportHeight = Math.max(1, window.innerHeight - (SAFE_MARGIN * 2));
     const resolvedWidth = clamp(
       Number(width) || base.width,
-      Math.min(MIN_WIDTH, viewportWidth),
+      Math.min(MIN_WIDTH_COMPACT, viewportWidth),
       viewportWidth
     );
     const resolvedHeight = clamp(
       Number(height) || base.height,
-      Math.min(MIN_HEIGHT, viewportHeight),
+      Math.min(MIN_HEIGHT_COMPACT, viewportHeight),
       viewportHeight
     );
     const workspace = getAutomaticLayoutWorkspace();
@@ -390,12 +392,12 @@ export function createStickerCanvasController({
     const viewportHeight = Math.max(1, window.innerHeight - (SAFE_MARGIN * 2));
     const resolvedWidth = clamp(
       Number(width) || base.width,
-      Math.min(MIN_WIDTH, viewportWidth),
+      Math.min(MIN_WIDTH_COMPACT, viewportWidth),
       viewportWidth
     );
     const resolvedHeight = clamp(
       Number(height) || base.height,
-      Math.min(MIN_HEIGHT, viewportHeight),
+      Math.min(MIN_HEIGHT_COMPACT, viewportHeight),
       viewportHeight
     );
     const workspace = getAutomaticLayoutWorkspace();
@@ -1134,16 +1136,19 @@ export function createStickerCanvasController({
       document.body.classList.add("threeo-sticker-interacting");
 
       const onMove = moveEvent => {
+        const isCompact = element.classList.contains("is-compact");
+        const minW = isCompact ? MIN_WIDTH_COMPACT : MIN_WIDTH;
+        const minH = isCompact ? MIN_HEIGHT_COMPACT : MIN_HEIGHT;
         const deltaX = (moveEvent.clientX - startX) / scale;
         const deltaY = (moveEvent.clientY - startY) / scale;
         const nextWidth = clamp(
           startSize.width + deltaX,
-          MIN_WIDTH,
+          minW,
           CANVAS_STICKER_MAX_WIDTH
         );
         const nextHeight = clamp(
           startSize.height + deltaY,
-          MIN_HEIGHT,
+          minH,
           CANVAS_STICKER_MAX_HEIGHT
         );
         const widthDelta = nextWidth - startSize.width;
@@ -1251,8 +1256,10 @@ export function createStickerCanvasController({
       document.body.classList.add("threeo-sticker-interacting");
 
       const onMove = moveEvent => {
-        const maxHeight = Math.max(MIN_HEIGHT, window.innerHeight - start.top - SAFE_MARGIN);
-        let nextHeight = clamp(start.height + moveEvent.clientY - startY, MIN_HEIGHT, maxHeight);
+        const isCompact = element.classList.contains("is-compact");
+        const minH = isCompact ? MIN_HEIGHT_COMPACT : MIN_HEIGHT;
+        const maxHeight = Math.max(minH, window.innerHeight - start.top - SAFE_MARGIN);
+        let nextHeight = clamp(start.height + moveEvent.clientY - startY, minH, maxHeight);
         const bottom = start.top + nextHeight;
         const viewportBottom = window.innerHeight - SAFE_MARGIN;
         if (Math.abs(bottom - viewportBottom) <= EDGE_SNAP_DISTANCE) nextHeight = maxHeight;
@@ -1297,10 +1304,13 @@ export function createStickerCanvasController({
       document.body.classList.add("threeo-sticker-interacting");
 
       const onMove = moveEvent => {
-        const maxWidth = Math.max(MIN_WIDTH, window.innerWidth - start.left - SAFE_MARGIN);
-        const maxHeight = Math.max(MIN_HEIGHT, window.innerHeight - start.top - SAFE_MARGIN);
-        let nextWidth = clamp(start.width + moveEvent.clientX - startX, MIN_WIDTH, maxWidth);
-        let nextHeight = clamp(start.height + moveEvent.clientY - startY, MIN_HEIGHT, maxHeight);
+        const isCompact = element.classList.contains("is-compact");
+        const minW = isCompact ? MIN_WIDTH_COMPACT : MIN_WIDTH;
+        const minH = isCompact ? MIN_HEIGHT_COMPACT : MIN_HEIGHT;
+        const maxWidth = Math.max(minW, window.innerWidth - start.left - SAFE_MARGIN);
+        const maxHeight = Math.max(minH, window.innerHeight - start.top - SAFE_MARGIN);
+        let nextWidth = clamp(start.width + moveEvent.clientX - startX, minW, maxWidth);
+        let nextHeight = clamp(start.height + moveEvent.clientY - startY, minH, maxHeight);
         const viewportRight = window.innerWidth - SAFE_MARGIN;
         const viewportBottom = window.innerHeight - SAFE_MARGIN;
 

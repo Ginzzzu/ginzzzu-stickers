@@ -2,12 +2,14 @@ import {
   ALLOWED_COLORS,
   ALLOWED_FONT_SIZES,
   ALLOWED_HIGHLIGHT_COLORS,
+  ALLOWED_UI_MODES,
   COLLAPSED_HEIGHT,
   DEFAULT_HEIGHT,
   FLAGS,
   MENU_ID,
   MENU_WIDTH,
   MIN_HEIGHT,
+  MIN_HEIGHT_COMPACT,
   NS,
   SAFE_MARGIN,
   SETTINGS,
@@ -25,7 +27,8 @@ import {
   sanitizeFontSize,
   sanitizeHighlightColor,
   sanitizeScope,
-  sanitizeTokenConnectorMode
+  sanitizeTokenConnectorMode,
+  sanitizeUiMode
 } from "../core/utils.js";
 import { getWorldLayout, waitForLayoutWrites, writeWorldLayout } from "../data/layout-store.js";
 
@@ -150,9 +153,10 @@ export function createStickerMenu({
       };
     }
 
+    const minH = element.classList.contains("is-compact") ? MIN_HEIGHT_COMPACT : MIN_HEIGHT;
     const expandedHeight = clamp(
       Number(element.dataset.expandedHeight) || Number(layout.height) || DEFAULT_HEIGHT,
-      Math.min(MIN_HEIGHT, Math.max(1, window.innerHeight - SAFE_MARGIN * 2)),
+      Math.min(minH, Math.max(1, window.innerHeight - SAFE_MARGIN * 2)),
       Math.max(1, window.innerHeight - SAFE_MARGIN * 2)
     );
     layout = {
@@ -296,6 +300,26 @@ export function createStickerMenu({
       fontSizeGroup.append(fontButton);
     }
 
+    const uiModeLabel = document.createElement("div");
+    uiModeLabel.className = "threeo-sticker-menu__label";
+    uiModeLabel.textContent = i18n("MENU.UI_MODE_LABEL");
+
+    const uiModeGroup = document.createElement("div");
+    uiModeGroup.className = "threeo-sticker-menu__ui-modes";
+    uiModeGroup.setAttribute("role", "group");
+    uiModeGroup.setAttribute("aria-label", i18n("MENU.UI_MODE_LABEL"));
+    const currentUiMode = sanitizeUiMode(meta.uiMode);
+    for (const mode of ALLOWED_UI_MODES) {
+      const modeButton = document.createElement("button");
+      modeButton.type = "button";
+      modeButton.className = "threeo-sticker-menu__ui-mode";
+      modeButton.dataset.uiMode = mode;
+      modeButton.textContent = i18n(`UI_MODES.${mode.toUpperCase()}`);
+      modeButton.setAttribute("aria-pressed", mode === currentUiMode ? "true" : "false");
+      if (mode === currentUiMode) modeButton.classList.add("is-selected");
+      uiModeGroup.append(modeButton);
+    }
+
     const divider = document.createElement("div");
     divider.className = "threeo-sticker-menu__divider";
 
@@ -421,6 +445,8 @@ export function createStickerMenu({
       highlightPalette,
       fontLabel,
       fontSizeGroup,
+      uiModeLabel,
+      uiModeGroup,
       divider,
       ...(scopeButton ? [scopeButton] : []),
       ...(tokenBindingButton ? [tokenBindingButton] : []),
@@ -447,9 +473,10 @@ export function createStickerMenu({
     menu.addEventListener("click", async event => {
       const swatch = event.target.closest(".threeo-sticker-menu__swatch");
       const fontButton = event.target.closest(".threeo-sticker-menu__font-size[data-font-size]");
+      const uiModeButton = event.target.closest(".threeo-sticker-menu__ui-mode[data-ui-mode]");
       const connectorModeButton = event.target.closest(".threeo-sticker-menu__connector-mode");
       const actionButton = event.target.closest(".threeo-sticker-menu__item");
-      if (!swatch && !fontButton && !connectorModeButton && !actionButton) return;
+      if (!swatch && !fontButton && !uiModeButton && !connectorModeButton && !actionButton) return;
       event.preventDefault();
       event.stopPropagation();
 
@@ -471,6 +498,13 @@ export function createStickerMenu({
           const fontSize = sanitizeFontSize(fontButton.dataset.fontSize);
           closeStickerMenu();
           await updateSticker(page, { fontSize });
+          return;
+        }
+
+        if (uiModeButton) {
+          const uiMode = sanitizeUiMode(uiModeButton.dataset.uiMode);
+          closeStickerMenu();
+          await updateSticker(page, { uiMode });
           return;
         }
 

@@ -205,6 +205,49 @@
   font-size: 15px;
 }
 
+.threeo-sticker-menu__ui-modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 0 4px 7px;
+}
+
+.threeo-sticker-menu__ui-mode {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 31px;
+  margin: 0;
+  padding: 0 4px;
+  color: rgba(240, 233, 245, 0.82);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(226, 208, 238, 0.13);
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: none;
+  cursor: pointer;
+  transition: color 120ms ease, background 120ms ease, border-color 120ms ease;
+}
+
+.threeo-sticker-menu__ui-mode:hover,
+.threeo-sticker-menu__ui-mode:focus-visible {
+  color: #fff;
+  background: rgba(190, 145, 221, 0.14);
+  border-color: rgba(224, 190, 246, 0.3);
+  outline: none;
+}
+
+.threeo-sticker-menu__ui-mode.is-selected {
+  color: #fff;
+  background: rgba(156, 99, 195, 0.32);
+  border-color: rgba(226, 194, 247, 0.34);
+  box-shadow: none;
+}
+
 .threeo-sticker-menu__connector-modes {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -14,7 +14,8 @@ import {
   sanitizeColor,
   sanitizeFontSize,
   sanitizeHighlightColor,
-  sanitizeLabels
+  sanitizeLabels,
+  sanitizeUiMode
 } from "../core/utils.js";
 
 const TEMPLATE_SCHEMA_VERSION = 1;
@@ -199,6 +200,7 @@ export function createStickerTemplateRepository({
       fontSize: sanitizeFontSize(meta.fontSize),
       highlightColor: sanitizeHighlightColor(meta.highlightColor),
       labels,
+      uiMode: meta.uiMode ? sanitizeUiMode(meta.uiMode) : null,
       width: sanitizeTemplateDimension(meta.width, null),
       height: sanitizeTemplateDimension(meta.height, null),
       visible: meta.visible !== false,
@@ -497,6 +499,7 @@ export function createStickerTemplateRepository({
       fontSize: sanitizeFontSize(meta.fontSize),
       highlightColor: sanitizeHighlightColor(meta.highlightColor),
       labels,
+      uiMode: sanitizeUiMode(meta.uiMode),
       width: sanitizeTemplateDimension(size.width, MIN_WIDTH),
       height: sanitizeTemplateDimension(size.height, DEFAULT_HEIGHT)
     };
@@ -550,6 +553,7 @@ export function createStickerTemplateRepository({
             fontSize: sourceData.fontSize,
             highlightColor: sourceData.highlightColor,
             labels: sourceData.labels,
+            uiMode: sourceData.uiMode,
             width: sourceData.width,
             height: sourceData.height
           }
@@ -585,6 +589,7 @@ export function createStickerTemplateRepository({
       fontSize: sourceData.fontSize,
       highlightColor: sourceData.highlightColor,
       labels: sourceData.labels,
+      uiMode: sourceData.uiMode,
       width: sourceData.width,
       height: sourceData.height
     };

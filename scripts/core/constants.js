@@ -8,7 +8,9 @@ export const CANVAS_LAYER_ID = "threeo-canvas-stickers-layer";
 export const STICKER_CLASS = "threeo-sticker";
 export const DEFAULT_HEIGHT = 220;
 export const MIN_WIDTH = 220;
+export const MIN_WIDTH_COMPACT = 160;
 export const MIN_HEIGHT = 100;
+export const MIN_HEIGHT_COMPACT = 48;
 export const COLLAPSED_HEIGHT = 36;
 export const SAFE_MARGIN = 12;
 export const EDGE_SNAP_DISTANCE = 16;
@@ -38,12 +40,14 @@ export const CANVAS_STICKER_SIZES = Object.freeze({
 });
 
 export const PLACEMENT_MODES = new Set(["screen", "canvas"]);
+export const ALLOWED_UI_MODES = new Set(["standard", "compact"]);
 
 export const SETTINGS = Object.freeze({
   journalId: "stickerJournalId",
   templateJournalId: "stickerTemplateJournalId",
   baseWidth: "stickerBaseWidth",
   canvasSize: "canvasStickerSize",
+  defaultUiMode: "stickerDefaultUiMode",
   visible: "stickersVisible",
   layoutByWorld: "stickerLayoutByWorld",
   lastColor: "stickerLastColor",

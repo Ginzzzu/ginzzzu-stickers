@@ -89,6 +89,7 @@ export function createStickerDialogs({
       fontSize: template.fontSize,
       highlightColor: template.highlightColor,
       labels: template.labels,
+      uiMode: template.uiMode || null,
       placementMode: "screen",
       scope: "scene",
       sceneIds: canvas?.scene?.id ? [canvas.scene.id] : [],

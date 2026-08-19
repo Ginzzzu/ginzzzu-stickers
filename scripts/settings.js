@@ -8,6 +8,7 @@
     templateJournalId: "stickerTemplateJournalId",
     baseWidth: "stickerBaseWidth",
     canvasSize: "canvasStickerSize",
+    defaultUiMode: "stickerDefaultUiMode",
     visible: "stickersVisible",
     layoutByWorld: "stickerLayoutByWorld",
     lastColor: "stickerLastColor",
@@ -266,6 +267,19 @@
       },
       default: "normal",
       onChange: () => globalThis.GinzzzuStickers?.refreshCanvasPlacement?.()
+    });
+
+    game.settings.register(NS, SETTINGS.defaultUiMode, {
+      name: `${I18N_ROOT}.SETTINGS.DEFAULT_UI_MODE.NAME`,
+      hint: `${I18N_ROOT}.SETTINGS.DEFAULT_UI_MODE.HINT`,
+      scope: "world",
+      config: true,
+      type: String,
+      choices: {
+        standard: t("SETTINGS.DEFAULT_UI_MODE.STANDARD"),
+        compact: t("SETTINGS.DEFAULT_UI_MODE.COMPACT")
+      },
+      default: "standard"
     });
 
     game.settings.register(NS, SETTINGS.visible, {

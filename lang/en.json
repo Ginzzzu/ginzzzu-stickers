@@ -23,6 +23,12 @@
           "NORMAL": "Normal — 280 × 200",
           "LARGE": "Large — 340 × 240"
         },
+        "DEFAULT_UI_MODE": {
+          "NAME": "Sticker Header Style: Default",
+          "HINT": "Header appearance for newly created stickers. Standard mode shows quick actions below the title; Compact mode keeps the header slim and expands actions on hover.",
+          "STANDARD": "Standard (Full Header)",
+          "COMPACT": "Compact (Minimal Header)"
+        },
         "TOKEN_CONNECTORS": {
           "DEFAULT_MODE_NAME": "Token lines: default mode",
           "DEFAULT_MODE_HINT": "Determines how the line to a token is displayed for newly linked stickers.",
@@ -157,6 +163,7 @@
         "HIDE": "Hide from Desktop",
         "DELETE": "Delete Sticker",
         "FONT_SIZE_LABEL": "Text Size",
+        "UI_MODE_LABEL": "Header View",
         "LABELS_LABEL": "Labels and Icons",
         "ADD_CHECKLIST": "Add Checklist",
         "MANAGE_SCENES": "Assign Scenes",
@@ -356,6 +363,10 @@
         "SMALL": "Small",
         "NORMAL": "Normal",
         "LARGE": "Large"
+      },
+      "UI_MODES": {
+        "STANDARD": "Standard",
+        "COMPACT": "Compact"
       },
       "CATALOG": {
         "TITLE": "Sticker List",
