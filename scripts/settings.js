@@ -10,6 +10,7 @@
     canvasSize: "canvasStickerSize",
     defaultUiMode: "stickerDefaultUiMode",
     visible: "stickersVisible",
+    autoShowOnSceneChange: "autoShowStickersOnSceneChange",
     layoutByWorld: "stickerLayoutByWorld",
     lastColor: "stickerLastColor",
     tokenConnectorsVisible: "tokenConnectorsVisible",
@@ -287,6 +288,15 @@
       config: false,
       type: Boolean,
       default: true
+    });
+
+    game.settings.register(NS, SETTINGS.autoShowOnSceneChange, {
+      name: `${I18N_ROOT}.SETTINGS.AUTO_SHOW_ON_SCENE_CHANGE.NAME`,
+      hint: `${I18N_ROOT}.SETTINGS.AUTO_SHOW_ON_SCENE_CHANGE.HINT`,
+      scope: "client",
+      config: true,
+      type: Boolean,
+      default: false
     });
 
     game.settings.register(NS, SETTINGS.layoutByWorld, {

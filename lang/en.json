@@ -29,6 +29,10 @@
           "STANDARD": "Standard (Full Header)",
           "COMPACT": "Compact (Minimal Header)"
         },
+        "AUTO_SHOW_ON_SCENE_CHANGE": {
+          "NAME": "Automatically show stickers when changing scene",
+          "HINT": "If you temporarily hide all GM stickers, automatically show them again after switching to a different scene. Individually hidden stickers stay hidden."
+        },
         "TOKEN_CONNECTORS": {
           "DEFAULT_MODE_NAME": "Token lines: default mode",
           "DEFAULT_MODE_HINT": "Determines how the line to a token is displayed for newly linked stickers.",

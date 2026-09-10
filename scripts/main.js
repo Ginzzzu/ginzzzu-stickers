@@ -767,6 +767,17 @@ async function showAllHiddenStickers() {
 
 
 
+function getCurrentSceneId() {
+  return globalThis.canvas?.scene?.id || game.scenes?.current?.id || null;
+}
+
+function consumeSceneChange() {
+  const currentSceneId = getCurrentSceneId();
+  const previousSceneId = moduleState.canvas.lastSceneId;
+  moduleState.canvas.lastSceneId = currentSceneId;
+  return Boolean(previousSceneId && currentSceneId && previousSceneId !== currentSceneId);
+}
+
 async function setStickersVisible(visible, { animate = true } = {}) {
   if (!isGM()) return false;
   const next = visible !== false;
@@ -1299,7 +1310,7 @@ Hooks.on("getSceneControlButtons", registerStickerSceneControls);
 Hooks.on("renderSceneControls", bindPlayerStickerPrimaryControl);
 
 Hooks.once("ready", async () => {
-  console.info("Ginzzzu's Stickers | build 1.4.0");
+  console.info("Ginzzzu's Stickers | build 1.5.0");
   registerShareSocket();
 
   if (!isGM()) {
@@ -1314,6 +1325,8 @@ Hooks.once("ready", async () => {
     }, { passive: true });
     return;
   }
+
+  moduleState.canvas.lastSceneId = getCurrentSceneId();
 
   try {
     bindEditorOutsideSave();
@@ -1347,7 +1360,16 @@ Hooks.on("canvasReady", () => {
     });
     return;
   }
-  renderStickers({ animate: consumeSceneEntranceAnimation() }).then(() => {
+  const sceneChanged = consumeSceneChange();
+  const shouldAutoShow = sceneChanged
+    && game.settings.get(NS, SETTINGS.autoShowOnSceneChange) === true
+    && game.settings.get(NS, SETTINGS.visible) === false;
+
+  const renderPromise = shouldAutoShow
+    ? renderStickers({ animate: false }).then(() => setStickersVisible(true, { animate: true }))
+    : renderStickers({ animate: consumeSceneEntranceAnimation() });
+
+  renderPromise.then(() => {
     scheduleCanvasStickerTransformRefresh();
     scheduleTokenConnectorRefresh();
   }).catch(error => {

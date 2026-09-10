@@ -49,6 +49,7 @@ export const SETTINGS = Object.freeze({
   canvasSize: "canvasStickerSize",
   defaultUiMode: "stickerDefaultUiMode",
   visible: "stickersVisible",
+  autoShowOnSceneChange: "autoShowStickersOnSceneChange",
   layoutByWorld: "stickerLayoutByWorld",
   lastColor: "stickerLastColor",
   tokenConnectorsVisible: "tokenConnectorsVisible",

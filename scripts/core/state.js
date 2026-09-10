@@ -16,7 +16,8 @@ export const moduleState = {
   canvas: {
     transformFrame: 0,
     activePlacementCleanup: null,
-    lastAnimatedSceneId: null
+    lastAnimatedSceneId: null,
+    lastSceneId: null
   },
   player: {
     canvasTransformFrame: 0,

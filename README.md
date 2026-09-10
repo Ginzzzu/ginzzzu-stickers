@@ -63,6 +63,20 @@ The module still stores normal HTML rather than Markdown, so these shortcuts wor
 
 Type `- [ ] ` or `- [x] ` normally: `- ` first starts a bullet item, and completing `[ ] ` or `[x] ` immediately promotes that item to the interactive checklist format.
 
+### Scene-change visibility and Macro API
+
+If you temporarily hide all GM stickers to inspect the map, enable **Automatically show stickers when changing scene** in the module settings. The hidden sticker layer will be shown again when you actually switch to a different scene. Stickers hidden individually remain hidden.
+
+The same global visibility control is available to Foundry macros and other modules through the public API:
+
+```js
+await GinzzzuStickers.show();   // Show GM stickers
+await GinzzzuStickers.hide();   // Hide GM stickers
+await GinzzzuStickers.toggle(); // Toggle GM sticker visibility
+```
+
+This controls only the GM sticker layer; it does not reveal individually hidden stickers or change player sharing.
+
 ### Custom sticker templates
 
 The GM can create reusable templates from any finished sticker:
