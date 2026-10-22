@@ -8,6 +8,7 @@
     templateJournalId: "stickerTemplateJournalId",
     baseWidth: "stickerBaseWidth",
     canvasSize: "canvasStickerSize",
+    canvasScale: "canvasStickerScale",
     defaultUiMode: "stickerDefaultUiMode",
     visible: "stickersVisible",
     autoShowOnSceneChange: "autoShowStickersOnSceneChange",
@@ -270,6 +271,17 @@
       onChange: () => globalThis.GinzzzuStickers?.refreshCanvasPlacement?.()
     });
 
+    game.settings.register(NS, SETTINGS.canvasScale, {
+      name: `${I18N_ROOT}.SETTINGS.CANVAS_SCALE.NAME`,
+      hint: `${I18N_ROOT}.SETTINGS.CANVAS_SCALE.HINT`,
+      scope: "client",
+      config: true,
+      type: Number,
+      default: 1.0,
+      range: { min: 0.5, max: 2.0, step: 0.05 },
+      onChange: () => globalThis.GinzzzuStickers?.refreshCanvasPlacement?.()
+    });
+
     game.settings.register(NS, SETTINGS.defaultUiMode, {
       name: `${I18N_ROOT}.SETTINGS.DEFAULT_UI_MODE.NAME`,
       hint: `${I18N_ROOT}.SETTINGS.DEFAULT_UI_MODE.HINT`,
@@ -284,10 +296,11 @@
     });
 
     game.settings.register(NS, SETTINGS.visible, {
-      scope: "client",
+      scope: "world",
       config: false,
       type: Boolean,
-      default: true
+      default: true,
+      onChange: () => globalThis.GinzzzuStickers?.refreshVisibility?.()
     });
 
     game.settings.register(NS, SETTINGS.autoShowOnSceneChange, {

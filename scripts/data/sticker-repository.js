@@ -29,6 +29,8 @@ import {
   sanitizeTokenConnectorMode,
   sanitizeUiMode
 } from "../core/utils.js";
+import { isStickerLevelVisible, sanitizeSceneLevels } from "./scene-levels.js";
+import { migrateStickerSceneLevels } from "./sticker-migrations.js";
 import { createJournalOrganizationService } from "./journal-organization.js";
 import { getWorldLayout, writeWorldLayout } from "./layout-store.js";
 
@@ -295,7 +297,7 @@ export function createStickerRepository({
     if (sanitizePlacementMode(meta.placementMode) === "canvas") {
       if (!currentSceneId || !getCanvasPlacement(meta, currentSceneId)) return false;
     }
-    return isTokenBindingVisibleForGM(meta);
+    return isStickerLevelVisible(meta) && isTokenBindingVisibleForGM(meta);
   }
 
   async function createSticker({
@@ -305,6 +307,7 @@ export function createStickerRepository({
     scope = "scene",
     sceneId = null,
     sceneIds = [],
+    sceneLevels = {},
     fontSize = "normal",
     highlightColor = "yellow",
     labels = [],
@@ -368,6 +371,7 @@ export function createStickerRepository({
             scope: normalizedScope,
             sceneIds: normalizedScope === "scene" ? normalizedSceneIds : [],
             sceneId: normalizedScope === "scene" ? (normalizedSceneIds[0] || null) : null,
+            sceneLevels: sanitizeSceneLevels(sceneLevels, normalizedScope === "scene" ? normalizedSceneIds : []),
             locked: false,
             fontSize: sanitizeFontSize(fontSize),
             highlightColor: sanitizeHighlightColor(highlightColor),
@@ -419,6 +423,11 @@ export function createStickerRepository({
   async function updateSticker(pageOrId, changes = {}) {
     const page = resolveStickerPage(pageOrId);
     if (!page) throw new Error(i18n("ERRORS.PAGE_NOT_FOUND"));
+
+    if (!isGM() || !page.canUserModify?.(game.user, "update")) {
+      ui.notifications?.warn?.(i18n("ERRORS.GM_ONLY_STICKERS"));
+      return null;
+    }
 
     const updateData = {};
 
@@ -518,6 +527,16 @@ export function createStickerRepository({
       }
     }
 
+    if (metaChanged || Object.hasOwn(changes, "sceneLevels")) {
+      const selection = sanitizeSceneLevels(
+        Object.hasOwn(changes, "sceneLevels") ? changes.sceneLevels : currentMeta.sceneLevels,
+        getStickerSceneIds(currentMeta)
+      );
+      // Replace the map so switching back to All Levels removes old scene keys.
+      currentMeta.sceneLevels = foundry.data.operators.ForcedReplacement.create(selection);
+      metaChanged = true;
+    }
+
     if (metaChanged) updateData[`flags.${NS}.${FLAGS.page}`] = currentMeta;
     if (!Object.keys(updateData).length) return page;
 
@@ -552,7 +571,8 @@ export function createStickerRepository({
   }
 
   async function normalizeStickerMetadata() {
-    if (!isGM()) return 0;
+    if (!isGM() || !game.user?.active || game.users.filter(user => user.active && user.isGM)
+      .sort((a, b) => String(a.id).localeCompare(String(b.id)))[0]?.id !== game.user.id) return 0;
 
     const journal = getJournalFromWorld();
     if (!journal) return 0;
@@ -563,8 +583,7 @@ export function createStickerRepository({
     for (const page of getStickerPages(journal)) {
       const current = foundry.utils.deepClone(page.getFlag(NS, FLAGS.page) || {});
       const normalized = {
-        ...current,
-        schemaVersion: SCHEMA_VERSION,
+        ...migrateStickerSceneLevels(current),
         visible: current.visible !== false,
         color: sanitizeColor(current.color),
         scope: sanitizeScope(current.scope),

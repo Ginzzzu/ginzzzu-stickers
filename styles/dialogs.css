@@ -509,7 +509,8 @@
 }
 
 .threeo-sticker-scenes__folder[hidden],
-.threeo-sticker-scenes__scene[hidden],
+.threeo-sticker-scenes [data-scene-row][hidden],
+.threeo-sticker-scenes__levels[hidden],
 .threeo-sticker-scenes__empty[hidden] {
   display: none !important;
 }
@@ -560,6 +561,34 @@
   color: rgba(224, 214, 230, 0.5);
   font-size: 12px;
   text-align: center;
+}
+
+.threeo-sticker-scenes__levels {
+  margin: 2px 7px 8px 29px;
+  padding: 5px 8px;
+  border-left: 1px solid var(--gs-dialog-border);
+  font-size: 12px;
+}
+
+.threeo-sticker-scenes__levels summary {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.threeo-sticker-scenes__levels label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 6px 0;
+}
+
+.threeo-sticker-scenes__level-list {
+  padding-left: 16px;
+}
+
+.threeo-sticker-scenes__levels summary:focus-visible {
+  outline: 1px solid var(--gs-dialog-border);
+  outline-offset: 3px;
 }
 
 /* Показ игрокам */

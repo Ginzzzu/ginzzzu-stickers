@@ -535,7 +535,9 @@ export function createStickerCanvasController({
 
   function getCanvasStickerScale() {
     const raw = Math.abs(Number(canvas?.stage?.scale?.x) || Number(canvas?.stage?.worldTransform?.a) || 1);
-    return clamp(raw, CANVAS_SCALE_MIN, CANVAS_SCALE_MAX);
+    const configured = Number(game?.settings?.get?.(NS, SETTINGS.canvasScale));
+    const multiplier = Number.isFinite(configured) && configured > 0 ? clamp(configured, 0.2, 5) : 1;
+    return clamp(raw, CANVAS_SCALE_MIN, CANVAS_SCALE_MAX) * multiplier;
   }
 
   function applyCanvasStickerTransform(element) {

@@ -1,0 +1,45 @@
+<div class="threeo-sticker-scenes" data-current-scene-id="{{currentSceneId}}" data-placement-mode="{{placementMode}}">
+  <p class="threeo-sticker-scenes__hint">{{hint}}</p>
+  {{#if canvasAnchored}}
+  <input type="hidden" name="scope" value="scene">
+  <div class="threeo-sticker-scenes__mode"><span><i class="fa-solid fa-thumbtack" aria-hidden="true"></i>{{localize "GINZZU_STICKERS.STICKERS.DIALOG.SCENES_CANVAS_ONLY"}}</span></div>
+  {{else}}
+  <label class="threeo-sticker-scenes__mode"><input type="radio" name="scope" value="global" {{checked isGlobal}}><span><i class="fa-solid fa-globe" aria-hidden="true"></i>{{localize "GINZZU_STICKERS.STICKERS.DIALOG.SCENES_GLOBAL"}}</span></label>
+  <label class="threeo-sticker-scenes__mode"><input type="radio" name="scope" value="scene" {{#unless isGlobal}}checked{{/unless}}><span><i class="fa-solid fa-clapperboard" aria-hidden="true"></i>{{localize "GINZZU_STICKERS.STICKERS.DIALOG.SCENES_SELECTED"}}</span></label>
+  {{/if}}
+  <button type="button" data-action="current-scene-level" {{#unless canUseCurrentLevel}}disabled{{/unless}}><i class="fa-solid fa-layer-group" aria-hidden="true"></i>{{localize "GINZZU_STICKERS.STICKERS.DIALOG.LEVELS_CURRENT_ONLY"}}</button>
+  {{#if groups.length}}
+  <label class="threeo-sticker-scenes__search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" data-role="scene-search" placeholder="{{localize 'GINZZU_STICKERS.STICKERS.DIALOG.SCENES_SEARCH'}}" autocomplete="off"></label>
+  {{/if}}
+  <div class="threeo-sticker-scenes__list">
+    {{#each groups}}
+    <section class="threeo-sticker-scenes__folder" data-scene-folder style="--threeo-scene-folder-indent:{{indent}}px">
+      <div class="threeo-sticker-scenes__folder-title" title="{{path}}"><i class="fa-solid {{#if id}}fa-folder-open{{else}}fa-folder-minus{{/if}}" aria-hidden="true"></i><span>{{name}}</span></div>
+      <div class="threeo-sticker-scenes__folder-scenes">
+        {{#each scenes}}
+        <div data-scene-row data-scene-id="{{id}}" data-level-count="{{levelCount}}" data-search="{{search}}">
+          <label class="threeo-sticker-scenes__scene">
+            <input type="checkbox" name="sceneIds" value="{{id}}" {{checked assigned}}>
+            <span>{{name}}</span>
+            {{#if current}}<span class="threeo-sticker-scenes__current">{{localize "GINZZU_STICKERS.STICKERS.DIALOG.SCENES_CURRENT"}}</span>{{/if}}
+            {{#if placementLabel}}<span class="threeo-sticker-scenes__current">{{placementLabel}}</span>{{/if}}
+          </label>
+          <details class="threeo-sticker-scenes__levels" data-level-details {{#unless showLevels}}hidden{{/unless}}>
+            <summary>{{localize "GINZZU_STICKERS.STICKERS.DIALOG.LEVELS_LABEL"}}: <span data-level-summary>{{levelLabel}}</span></summary>
+            <label><input type="radio" name="levels-{{id}}" data-level-mode value="all" {{#unless restricted}}checked{{/unless}}>{{localize "GINZZU_STICKERS.STICKERS.DIALOG.LEVELS_ALL"}}</label>
+            <label><input type="radio" name="levels-{{id}}" data-level-mode value="selected" {{checked restricted}}>{{localize "GINZZU_STICKERS.STICKERS.DIALOG.LEVELS_SELECTED"}}</label>
+            <div class="threeo-sticker-scenes__level-list">
+              {{#each levels}}
+              <label><input type="checkbox" data-level-id value="{{id}}" {{checked checked}} {{#unless ../restricted}}disabled{{/unless}}><span>{{name}}</span>{{#if current}}<span class="threeo-sticker-scenes__current">{{localize "GINZZU_STICKERS.STICKERS.DIALOG.SCENES_CURRENT"}}</span>{{/if}}</label>
+              {{/each}}
+              {{#each missing}}<label><input type="checkbox" data-level-id value="{{this}}" checked><span>{{localize "GINZZU_STICKERS.STICKERS.DIALOG.LEVELS_MISSING"}}</span></label>{{/each}}
+            </div>
+          </details>
+        </div>
+        {{/each}}
+      </div>
+    </section>
+    {{else}}<div class="threeo-sticker-scenes__empty">{{localize "GINZZU_STICKERS.STICKERS.DIALOG.SCENES_EMPTY"}}</div>{{/each}}
+    <div class="threeo-sticker-scenes__empty" data-scene-search-empty hidden>{{localize "GINZZU_STICKERS.STICKERS.DIALOG.SCENES_SEARCH_EMPTY"}}</div>
+  </div>
+</div>

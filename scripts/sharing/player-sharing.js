@@ -12,6 +12,7 @@ import {
   SHARE_SOCKET,
   STICKER_LABEL_ICONS
 } from "../core/constants.js";
+import { isStickerLevelVisible, sanitizeSceneLevels } from "../data/scene-levels.js";
 import { moduleState } from "../core/state.js";
 import {
   clamp,
@@ -502,6 +503,7 @@ export function createPlayerSharing({
       canvasSize: { width: canvasSize.width, height: canvasSize.height },
       scope: sanitizeScope(meta.scope),
       sceneIds: getStickerSceneIds(meta),
+      sceneLevels: sanitizeSceneLevels(meta.sceneLevels, getStickerSceneIds(meta)),
       tokenBinding: getStickerTokenBinding(meta),
       gmSelectedActive: tokenBindingMatchesDocuments(getStickerTokenBinding(meta), getControlledTokenDocuments()),
       revision: getStickerShare(meta).revision,
@@ -535,6 +537,7 @@ export function createPlayerSharing({
     const canvasSizes = getSharedPayloadCanvasSizes(payload);
     return {
       ...payload,
+      sceneLevels: sanitizeSceneLevels(payload.sceneLevels, sanitizeSceneIds(payload.sceneIds)),
       placementMode,
       canvasAnchored: placementMode === "canvas",
       canvasPlacements,
@@ -594,7 +597,7 @@ export function createPlayerSharing({
     if (getSharedPayloadPlacementMode(payload) === "canvas") {
       if (!sceneId || !getSharedPayloadCanvasPlacements(payload)[sceneId]) return false;
     }
-    return isTokenBindingVisibleForPlayerPayload(payload);
+    return isStickerLevelVisible(payload) && isTokenBindingVisibleForPlayerPayload(payload);
   }
   
   function ensurePlayerShareLayer() {

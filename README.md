@@ -134,14 +134,20 @@ Use the placement icon before the sticker title to switch between the two modes.
 
 Map stickers remain above the game canvas but below Foundry’s right sidebar and other interface panels. Screen stickers remain interface overlays.
 
-### Scene assignment
+### Scene and level assignment
 
-- Show a sticker on every scene or only on selected scenes.
-- Search scenes by name.
-- Browse scenes grouped by Foundry folders.
-- Map stickers store a separate position for each assigned scene.
+- Show a sticker on every scene and level, or choose scenes and their individual Foundry VTT 14 levels.
+- Open **Assign Scenes and Levels**, select a scene, then expand **Levels** to choose **All Levels** or **Selected Levels**. Level controls stay collapsed until needed, including on scenes with one level.
+- **Only Current Scene and Level** fills the selection for the currently viewed location; click **Save** to apply it. For map stickers, removing a scene also removes its saved position and size there.
+- Search by scene, folder, or level name; scenes remain grouped by Foundry folders.
+- Both screen and map stickers follow each user's currently viewed level independently, including stickers shared with players. Scene, token-binding, sharing, and manual visibility rules still apply together.
+- Existing stickers and new stickers default to all levels of their assigned scenes. Global stickers appear on all scenes and levels.
+- The catalog displays scene and level assignments; **Current Scene and Level** filters by the current view. Stickers on other levels remain available in the full catalog for editing their assignments.
+- Renaming or reordering levels preserves assignments. Deleted levels are marked for reassignment; deleting the last selected level never makes the sticker visible everywhere. An empty explicit selection remains hidden in that scene.
+- Duplicates keep level assignments. Map position and size remain shared across levels within each scene, with separate placement for each assigned scene.
+- Changing levels preserves manual visibility and collapsed state; it does not trigger the option to automatically show stickers on scene changes.
 
-### Sticker catalog and workspace tools
+### Sticker catalog### Sticker catalog and workspace tools
 
 - Open a searchable catalog of all stickers.
 - Filter by scene assignment, label, placement type, visibility, collapsed state, or token binding.

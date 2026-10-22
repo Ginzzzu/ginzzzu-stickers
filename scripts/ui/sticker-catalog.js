@@ -1,4 +1,5 @@
 import { CATALOG_ID, FLAGS, NS, STICKER_LABEL_ICONS } from "../core/constants.js";
+import { getSceneLevelLabel, isStickerLevelVisible } from "../data/scene-levels.js";
 import { moduleState } from "../core/state.js";
 import {
   clamp,
@@ -74,8 +75,9 @@ export function createStickerCatalog({
       .map(sceneId => game.scenes?.get(sceneId))
       .filter(Boolean);
     if (!scenes.length) return i18n("CATALOG.SCOPE_UNKNOWN");
-    if (scenes.length === 1) return i18n("CATALOG.SCOPE_SCENE", { scene: scenes[0].name });
-    return i18n("CATALOG.SCOPE_SCENES", { scenes: scenes.map(scene => scene.name).join(", ") });
+    const labels = scenes.map(scene => i18n("CATALOG.SCENE_LEVELS", { scene: scene.name, levels: getSceneLevelLabel(meta, scene) }));
+    if (scenes.length === 1) return i18n("CATALOG.SCOPE_SCENE", { scene: labels[0] });
+    return i18n("CATALOG.SCOPE_SCENES", { scenes: labels.join("; ") });
   }
 
   function getCatalogSceneFilterMatch(page, sceneFilter) {
@@ -423,6 +425,10 @@ export function createStickerCatalog({
         await waitForCanvasScene(targetSceneId);
       }
 
+      if (!isStickerLevelVisible(meta)) {
+        ui.notifications?.warn?.(i18n("CATALOG.NOT_ON_CURRENT_LEVEL"));
+        return false;
+      }
       await setStickersVisible(true, { animate: false });
       const element = await ensureCatalogStickerElement(page);
       if (!element) return false;

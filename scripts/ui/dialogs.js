@@ -1,3 +1,4 @@
+import { getSceneLevels, getSceneLevelLabel, sanitizeSceneLevels } from "../data/scene-levels.js";
 import { FLAGS, NS } from "../core/constants.js";
 import { moduleState } from "../core/state.js";
 import {
@@ -6,6 +7,7 @@ import {
   getCanvasSizes,
   getStickerSceneIds,
   i18n,
+  isGM,
   sanitizePlacementMode,
   sanitizeSceneIds,
   sanitizeScope
@@ -279,100 +281,81 @@ export function createStickerDialogs({
     };
   }
 
-  function buildSceneAssignmentDialogContent(page) {
+  async function buildSceneAssignmentDialogContent(page) {
     const meta = page?.getFlag?.(NS, FLAGS.page) || {};
     const placementMode = sanitizePlacementMode(meta.placementMode);
     const canvasAnchored = placementMode === "canvas";
     const canvasPlacements = getCanvasPlacements(meta);
     const assigned = new Set(getStickerSceneIds(meta));
-    if (canvasAnchored) {
-      for (const sceneId of Object.keys(canvasPlacements)) assigned.add(sceneId);
-    }
-    const isGlobal = !canvasAnchored && sanitizeScope(meta.scope) !== "scene";
-    const currentSceneId = canvas?.scene?.id || "";
+    if (canvasAnchored) for (const id of Object.keys(canvasPlacements)) assigned.add(id);
+    const sceneLevels = sanitizeSceneLevels(meta.sceneLevels, [...assigned]);
+    const currentSceneId = globalThis.canvas?.scene?.id || "";
     const collator = new Intl.Collator(game.i18n?.lang || undefined, { sensitivity: "base" });
-    const scenes = [...(game.scenes || [])];
     const folderGroups = new Map();
-
-    for (const scene of scenes) {
+    for (const scene of game.scenes || []) {
       const folder = getSceneFolderDescriptor(scene);
-      const key = folder.id || "__root__";
-      const group = folderGroups.get(key) || { ...folder, scenes: [] };
-      group.scenes.push(scene);
-      folderGroups.set(key, group);
+      const group = folderGroups.get(folder.id) || { ...folder, indent: folder.depth * 12, scenes: [] };
+      const levels = getSceneLevels(scene);
+      const restricted = Object.hasOwn(sceneLevels, scene.id);
+      group.scenes.push({
+        id: scene.id, name: scene.name || i18n("DEFAULTS.UNTITLED"), assigned: assigned.has(scene.id),
+        current: scene.id === currentSceneId, restricted,
+        showLevels: assigned.has(scene.id) && (levels.length > 0 || restricted),
+        levelCount: levels.length, levelLabel: getSceneLevelLabel(meta, scene),
+        placementLabel: canvasAnchored && assigned.has(scene.id)
+          ? i18n(Object.hasOwn(canvasPlacements, scene.id) ? "DIALOG.SCENES_PLACED" : "DIALOG.SCENES_NOT_PLACED") : "",
+        search: [scene.name, folder.path, ...levels.map(level => level.name)].join(" ").toLocaleLowerCase(game.i18n?.lang || undefined),
+        levels: levels.map(level => ({ id: level.id, name: level.name,
+          checked: sceneLevels[scene.id]?.includes(level.id), current: scene.id === currentSceneId && level.id === globalThis.canvas?.level?.id })),
+        missing: (sceneLevels[scene.id] || []).filter(id => !scene.levels?.has(id))
+      });
+      folderGroups.set(folder.id, group);
     }
+    const groups = [...folderGroups.values()].sort((a, b) => !a.id ? -1 : !b.id ? 1 : collator.compare(a.path, b.path));
+    for (const group of groups) group.scenes.sort((a, b) => collator.compare(a.name, b.name));
+    return foundry.applications.handlebars.renderTemplate('modules/' + NS + '/templates/scene-assignment.hbs', {
+      groups, currentSceneId, placementMode, canvasAnchored,
+      isGlobal: !canvasAnchored && sanitizeScope(meta.scope) !== "scene",
+      canUseCurrentLevel: !!currentSceneId && !!globalThis.canvas?.level?.id,
+      hint: i18n(canvasAnchored ? "DIALOG.SCENES_CONTENT_CANVAS" : "DIALOG.SCENES_CONTENT")
+    });
+  }
 
-    const groups = [...folderGroups.values()]
-      .sort((a, b) => {
-        if (!a.id && b.id) return -1;
-        if (a.id && !b.id) return 1;
-        return collator.compare(a.path, b.path);
-      })
-      .map(group => {
-        group.scenes.sort((a, b) => collator.compare(String(a.name || ""), String(b.name || "")));
-        const sceneRows = group.scenes.map(scene => {
-          const badges = [];
-          if (scene.id === currentSceneId) badges.push(i18n("DIALOG.SCENES_CURRENT"));
-          if (canvasAnchored && assigned.has(scene.id)) {
-            badges.push(Object.hasOwn(canvasPlacements, scene.id)
-              ? i18n("DIALOG.SCENES_PLACED")
-              : i18n("DIALOG.SCENES_NOT_PLACED"));
-          }
-          const searchText = `${scene.name || ""} ${group.path}`.toLocaleLowerCase(game.i18n?.lang || undefined);
-          return `
-            <label class="threeo-sticker-scenes__scene" data-scene-row data-search="${escapeHTML(searchText)}">
-              <input type="checkbox" name="sceneIds" value="${escapeHTML(scene.id)}" ${assigned.has(scene.id) ? "checked" : ""}>
-              <span>${escapeHTML(scene.name || i18n("DEFAULTS.UNTITLED"))}</span>
-              ${badges.map(badge => `<span class="threeo-sticker-scenes__current">${escapeHTML(badge)}</span>`).join("")}
-            </label>
-          `;
-        }).join("");
+  function syncSceneLevelControls(root) {
+    for (const row of root.querySelectorAll('[data-scene-row]')) {
+      const assigned = row.querySelector('input[name="sceneIds"]').checked;
+      const details = row.querySelector('[data-level-details]');
+      const restricted = row.querySelector('[data-level-mode]:checked')?.value === 'selected';
+      details.hidden = !assigned || (Number(row.dataset.levelCount) === 0 && !restricted);
+      const checks = [...row.querySelectorAll('[data-level-id]')];
+      for (const check of checks) check.disabled = !assigned || !restricted;
+      const ids = checks.filter(input => input.checked).map(input => input.value);
+      const scene = game.scenes.get(row.dataset.sceneId);
+      row.querySelector('[data-level-summary]').textContent = getSceneLevelLabel({ scope: 'scene', sceneIds: [scene.id],
+        sceneLevels: restricted ? { [scene.id]: ids } : {} }, scene);
+    }
+  }
 
-        return `
-          <section class="threeo-sticker-scenes__folder" data-scene-folder style="--threeo-scene-folder-indent:${group.depth * 12}px">
-            <div class="threeo-sticker-scenes__folder-title" title="${escapeHTML(group.path)}">
-              <i class="fa-solid ${group.id ? "fa-folder-open" : "fa-folder-minus"}" aria-hidden="true"></i>
-              <span>${escapeHTML(group.name)}</span>
-            </div>
-            <div class="threeo-sticker-scenes__folder-scenes">${sceneRows}</div>
-          </section>
-        `;
-      }).join("");
-
-    const scopeControls = canvasAnchored
-      ? `
-        <input type="hidden" name="scope" value="scene">
-        <div class="threeo-sticker-scenes__mode">
-          <span><i class="fa-solid fa-thumbtack" aria-hidden="true"></i>${escapeHTML(i18n("DIALOG.SCENES_CANVAS_ONLY"))}</span>
-        </div>
-      `
-      : `
-        <label class="threeo-sticker-scenes__mode">
-          <input type="radio" name="scope" value="global" ${isGlobal ? "checked" : ""}>
-          <span><i class="fa-solid fa-globe" aria-hidden="true"></i>${escapeHTML(i18n("DIALOG.SCENES_GLOBAL"))}</span>
-        </label>
-        <label class="threeo-sticker-scenes__mode">
-          <input type="radio" name="scope" value="scene" ${isGlobal ? "" : "checked"}>
-          <span><i class="fa-solid fa-clapperboard" aria-hidden="true"></i>${escapeHTML(i18n("DIALOG.SCENES_SELECTED"))}</span>
-        </label>
-      `;
-
-    return `
-      <div class="threeo-sticker-scenes" data-current-scene-id="${escapeHTML(currentSceneId)}" data-placement-mode="${placementMode}">
-        <p class="threeo-sticker-scenes__hint">${escapeHTML(i18n(canvasAnchored ? "DIALOG.SCENES_CONTENT_CANVAS" : "DIALOG.SCENES_CONTENT"))}</p>
-        ${scopeControls}
-        ${scenes.length ? `
-          <label class="threeo-sticker-scenes__search">
-            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-            <input type="search" data-role="scene-search" placeholder="${escapeHTML(i18n("DIALOG.SCENES_SEARCH"))}" autocomplete="off">
-          </label>
-        ` : ""}
-        <div class="threeo-sticker-scenes__list">
-          ${groups || `<div class="threeo-sticker-scenes__empty">${escapeHTML(i18n("DIALOG.SCENES_EMPTY"))}</div>`}
-          <div class="threeo-sticker-scenes__empty" data-scene-search-empty hidden>${escapeHTML(i18n("DIALOG.SCENES_SEARCH_EMPTY"))}</div>
-        </div>
-      </div>
-    `;
+  function handleCurrentSceneLevel(event) {
+    const button = event.target?.closest?.('[data-action="current-scene-level"]');
+    if (!button) return;
+    const root = button.closest('.threeo-sticker-scenes');
+    const sceneId = globalThis.canvas?.scene?.id, levelId = globalThis.canvas?.level?.id;
+    if (!sceneId || !levelId) return;
+    for (const row of root.querySelectorAll('[data-scene-row]')) {
+      const current = row.dataset.sceneId === sceneId;
+      row.querySelector('input[name="sceneIds"]').checked = current;
+      if (!current) continue;
+      row.querySelector('[data-level-mode][value="selected"]').checked = true;
+      for (const input of row.querySelectorAll('[data-level-id]')) input.checked = input.value === levelId;
+      row.querySelector('details').open = true;
+    }
+    const mode = root.querySelector('input[name="scope"][value="scene"]');
+    if (mode) mode.checked = true;
+    const search = root.querySelector('[data-role="scene-search"]');
+    search.value = '';
+    handleSceneAssignmentSearch({ target: search });
+    syncSceneLevelControls(root);
   }
 
   function handleSceneAssignmentSearch(event) {
@@ -403,6 +386,8 @@ export function createStickerDialogs({
   function handleSceneAssignmentAutoMode(event) {
     const root = event.target?.closest?.(".threeo-sticker-scenes");
     if (!root) return;
+    const levelInput = event.target.closest('[data-level-id]');
+    if (levelInput) levelInput.closest('[data-scene-row]').querySelector('[data-level-mode][value="selected"]').checked = true;
     const canvasAnchored = sanitizePlacementMode(root.dataset.placementMode) === "canvas";
     const globalRadio = root.querySelector('input[name="scope"][value="global"]');
     const sceneRadio = root.querySelector('input[name="scope"][value="scene"]');
@@ -412,15 +397,18 @@ export function createStickerDialogs({
     if (event.target.matches('input[name="sceneIds"]')) {
       if (canvasAnchored) {
         if (!checked.length) event.target.checked = true;
+        syncSceneLevelControls(root);
         return;
       }
       if (checked.length && sceneRadio) sceneRadio.checked = true;
       else if (globalRadio) globalRadio.checked = true;
+      syncSceneLevelControls(root);
       return;
     }
 
     if (event.target === globalRadio && globalRadio?.checked) {
       for (const input of sceneChecks) input.checked = false;
+      syncSceneLevelControls(root);
       return;
     }
 
@@ -429,6 +417,7 @@ export function createStickerDialogs({
       const preferred = sceneChecks.find(input => input.value === currentSceneId) || sceneChecks[0];
       if (preferred) preferred.checked = true;
     }
+    syncSceneLevelControls(root);
   }
 
   function readSceneAssignmentForm(form) {
@@ -438,67 +427,42 @@ export function createStickerDialogs({
     const sceneIds = [...form.querySelectorAll('input[name="sceneIds"]:checked')]
       .map(input => input.value)
       .filter(Boolean);
-    if (canvasAnchored) return sceneIds.length ? { scope: "scene", sceneIds } : null;
+    const sceneLevels = {};
+    for (const row of root.querySelectorAll("[data-scene-row]")) {
+      if (sceneIds.includes(row.dataset.sceneId) && row.querySelector("[data-level-mode]:checked")?.value === "selected") {
+        sceneLevels[row.dataset.sceneId] = [...row.querySelectorAll("[data-level-id]:checked")].map(input => input.value);
+      }
+    }
+    if (canvasAnchored) return sceneIds.length ? { scope: "scene", sceneIds, sceneLevels } : null;
     let scope = sceneIds.length ? "scene" : sanitizeScope(form.elements?.scope?.value);
     if (scope === "scene" && !sceneIds.length) scope = "global";
-    return { scope, sceneIds: scope === "scene" ? sceneIds : [] };
+    return { scope, sceneIds: scope === "scene" ? sceneIds : [], sceneLevels: scope === "scene" ? sceneLevels : {} };
   }
 
   async function openStickerSceneDialog(pageOrId) {
     const page = resolveStickerPage(pageOrId);
     if (!page) throw new Error(i18n("ERRORS.PAGE_NOT_FOUND"));
-    const content = buildSceneAssignmentDialogContent(page);
-    const DialogV2 = globalThis.foundry?.applications?.api?.DialogV2;
-    let result = null;
-
-    document.addEventListener("change", handleSceneAssignmentAutoMode, true);
-    document.addEventListener("input", handleSceneAssignmentSearch, true);
-    try {
-      if (DialogV2?.wait) {
-        result = await DialogV2.wait({
-          classes: ["threeo-sticker-scenes-dialog"],
-          window: { title: i18n("DIALOG.SCENES_TITLE", { name: page.name || i18n("DEFAULTS.UNTITLED") }) },
-          content,
-          buttons: [{
-            action: "save",
-            label: i18n("DIALOG.SCENES_SAVE"),
-            icon: "fa-solid fa-check",
-            default: true,
-            callback: (_event, button) => readSceneAssignmentForm(button.form)
-          }, {
-            action: "cancel",
-            label: i18n("DIALOG.SCENES_CANCEL"),
-            icon: "fa-solid fa-xmark"
-          }],
-          rejectClose: false,
-          modal: true
-        });
-      } else if (globalThis.Dialog) {
-        result = await new Promise(resolve => {
-          new Dialog({
-            title: i18n("DIALOG.SCENES_TITLE", { name: page.name || i18n("DEFAULTS.UNTITLED") }),
-            content,
-            buttons: {
-              save: {
-                icon: '<i class="fa-solid fa-check"></i>',
-                label: i18n("DIALOG.SCENES_SAVE"),
-                callback: html => resolve(readSceneAssignmentForm(html?.[0]?.querySelector("form") || html?.[0]))
-              },
-              cancel: {
-                icon: '<i class="fa-solid fa-xmark"></i>',
-                label: i18n("DIALOG.SCENES_CANCEL"),
-                callback: () => resolve(null)
-              }
-            },
-            default: "save",
-            close: () => resolve(null)
-          }).render(true);
-        });
-      }
-    } finally {
-      document.removeEventListener("change", handleSceneAssignmentAutoMode, true);
-      document.removeEventListener("input", handleSceneAssignmentSearch, true);
+    if (!isGM() || !page.canUserModify?.(game.user, 'update')) {
+      ui.notifications?.warn?.(i18n('ERRORS.GM_ONLY_STICKERS'));
+      return null;
     }
+    const content = await buildSceneAssignmentDialogContent(page);
+    let result = await foundry.applications.api.DialogV2.wait({
+      classes: ['threeo-sticker-scenes-dialog'],
+      position: { width: 560 },
+      window: { title: i18n('DIALOG.SCENES_TITLE', { name: page.name || i18n('DEFAULTS.UNTITLED') }) },
+      content,
+      render: (_event, dialog) => {
+        const root = dialog.element.querySelector('.threeo-sticker-scenes');
+        root.addEventListener('change', handleSceneAssignmentAutoMode);
+        root.addEventListener('input', handleSceneAssignmentSearch);
+        root.addEventListener('click', handleCurrentSceneLevel);
+      },
+      buttons: [{ action: 'save', label: i18n('DIALOG.SCENES_SAVE'), icon: 'fa-solid fa-check', default: true,
+        callback: (_event, button) => readSceneAssignmentForm(button.form)
+      }, { action: 'cancel', label: i18n('DIALOG.SCENES_CANCEL'), icon: 'fa-solid fa-xmark' }],
+      rejectClose: false, modal: true
+    });
 
     if (!result || typeof result !== "object") return null;
     const meta = page.getFlag(NS, FLAGS.page) || {};
@@ -507,6 +471,7 @@ export function createStickerDialogs({
       result = {
         scope: "scene",
         sceneIds: [...assigned],
+        sceneLevels: result.sceneLevels,
         canvasPlacements: Object.fromEntries(
           Object.entries(getCanvasPlacements(meta)).filter(([sceneId]) => assigned.has(sceneId))
         ),
@@ -515,7 +480,8 @@ export function createStickerDialogs({
         )
       };
     }
-    await updateSticker(page, result);
+    const updated = await updateSticker(page, result);
+    if (!updated) return null;
     ui.notifications?.info?.(i18n("NOTIFICATIONS.SCENES_UPDATED"));
     refreshStickerCatalog();
     return result;

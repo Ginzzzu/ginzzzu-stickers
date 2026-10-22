@@ -1,7 +1,7 @@
 export const NS = "ginzzzu-stickers";
 export const LEGACY_NS = "ginzzzu-threeO";
 export const I18N_ROOT = "GINZZU_STICKERS.STICKERS";
-export const SCHEMA_VERSION = 8;
+export const SCHEMA_VERSION = 9;
 
 export const LAYER_ID = "threeo-stickers-layer";
 export const CANVAS_LAYER_ID = "threeo-canvas-stickers-layer";
@@ -47,6 +47,7 @@ export const SETTINGS = Object.freeze({
   templateJournalId: "stickerTemplateJournalId",
   baseWidth: "stickerBaseWidth",
   canvasSize: "canvasStickerSize",
+  canvasScale: "canvasStickerScale",
   defaultUiMode: "stickerDefaultUiMode",
   visible: "stickersVisible",
   autoShowOnSceneChange: "autoShowStickersOnSceneChange",

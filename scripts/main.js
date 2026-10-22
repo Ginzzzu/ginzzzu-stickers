@@ -696,6 +696,7 @@ async function duplicateSticker(pageOrId) {
     color: sanitizeColor(meta.color),
     scope: sanitizeScope(meta.scope),
     sceneIds: getStickerSceneIds(meta),
+    sceneLevels: meta.sceneLevels,
     sceneId: getStickerSceneIds(meta)[0] || null,
     fontSize: sanitizeFontSize(meta.fontSize),
     highlightColor: sanitizeHighlightColor(meta.highlightColor),
@@ -805,6 +806,31 @@ async function setStickersVisible(visible, { animate = true } = {}) {
 async function toggleStickers() {
   const current = game.settings.get(NS, SETTINGS.visible) !== false;
   return setStickersVisible(!current);
+}
+
+function getStickerVisibilityTool() {
+  const controls = ui.controls?.controls;
+  const list = Array.isArray(controls) ? controls : Object.values(controls || {});
+  const group = list.find(c => c?.name === "threeoStickers");
+  if (!group) return null;
+  const tools = Array.isArray(group.tools) ? group.tools : Object.values(group.tools || {});
+  return tools.find(t => t?.name === "visibility") || null;
+}
+
+function refreshStickerVisibility() {
+  if (!isGM()) return;
+  const next = game.settings.get(NS, SETTINGS.visible) !== false;
+  const layers = [ensureLayer(), ensureCanvasLayer()].filter(Boolean);
+  for (const layer of layers) {
+    layer.classList.toggle("is-hidden", !next);
+    layer.setAttribute("aria-hidden", next ? "false" : "true");
+  }
+  scheduleTokenConnectorRefresh();
+  const tool = getStickerVisibilityTool();
+  if (tool && tool.active !== next) {
+    tool.active = next;
+    refreshSceneControls();
+  }
 }
 
 async function collectOnScreen() {
@@ -1203,6 +1229,7 @@ const publicApi = {
   show: () => setStickersVisible(true),
   hide: () => setStickersVisible(false),
   toggle: toggleStickers,
+  refreshVisibility: refreshStickerVisibility,
   collectOnScreen,
   autoLayout: applyAutomaticLayout,
   chooseAutoLayout: openAutomaticLayoutDialog,
@@ -1310,7 +1337,7 @@ Hooks.on("getSceneControlButtons", registerStickerSceneControls);
 Hooks.on("renderSceneControls", bindPlayerStickerPrimaryControl);
 
 Hooks.once("ready", async () => {
-  console.info("Ginzzzu's Stickers | build 1.5.0");
+  console.info("Ginzzzu's Stickers | build 1.7.0");
   registerShareSocket();
 
   if (!isGM()) {
@@ -1360,6 +1387,7 @@ Hooks.on("canvasReady", () => {
     });
     return;
   }
+  refreshStickerCatalog();
   const sceneChanged = consumeSceneChange();
   const shouldAutoShow = sceneChanged
     && game.settings.get(NS, SETTINGS.autoShowOnSceneChange) === true
@@ -1376,6 +1404,15 @@ Hooks.on("canvasReady", () => {
     console.error(i18n("LOG.SCENE_REFRESH_FAILED"), error);
   });
 });
+
+for (const hook of ["createLevel", "updateLevel", "deleteLevel"]) {
+  Hooks.on(hook, level => {
+    if (isGM()) refreshStickerCatalog();
+    if (level.parent?.id !== globalThis.canvas?.scene?.id) return;
+    const refresh = isGM() ? renderStickers() : renderPlayerSharedStickers();
+    refresh.catch(error => console.error(i18n("LOG.SCENE_REFRESH_FAILED"), error));
+  });
+}
 
 Hooks.on("canvasPan", () => {
   if (isGM()) {
